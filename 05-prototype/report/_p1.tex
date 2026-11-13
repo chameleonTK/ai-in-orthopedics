@@ -1,0 +1,267 @@
+\section{Introduction}
+\label{sec:intro}
+
+An orthopedic surgeon may be able to describe a useful software tool long before a production team can build and assess it. AI-assisted coding changes the cost of making that first executable sketch. It does not change the need to decide what the software is for, which source controls its clinical content, what a correct result looks like, or who reviews a consequential output. The six sections of this report follow a single path: choose a tool, define a testable task, select a bounded prototype, trace calculations and research data, collect distinct kinds of evidence, and prepare a decision package for engineering and governance. The report draws on official product documentation, original research, and guidance whose scope is stated where it is used~\cite{anthropic2026how,google2026colab,imdrf2017clinical}.
+
+\subsection{Research questions and learning objectives}
+\begin{enumerate}
+  \item Distinguish the execution and data boundaries of the four named AI-assisted prototyping tools.
+  \item Specify an orthopedic prototype as an intended use with acceptance tests and explicit failure behavior.
+  \item Select candidate administrative, educational, or research workflows without implying clinical endorsement.
+  \item Trace a score, PROM, case report form, or dashboard output to a versioned authoritative source.
+  \item Separate software verification, usability, security, analytical evidence, and clinical validation.
+  \item Assemble a handoff that lets clinicians, engineers, IT, and governance reviewers decide what remains to be done.
+\end{enumerate}
+
+\subsection{Audience and relation to orthopedic work}
+The intended reader is a technically curious orthopedic surgeon or collaborator new to software prototyping. A clinician need not write every line of code to make a decisive contribution: specifying the clinical question, population, source rule, permitted action, and unacceptable failure is part of the design. Conversely, an engineer cannot infer those decisions from a polished prompt or a familiar-looking screen. The source plan's candidates span pre-operative checklists, rehabilitation timelines, follow-up scheduling, resident teaching, journal-club preparation, PROM scoring, research forms, and dashboards. Their consequences differ because a draft agenda, an appointment message, and a score used to steer care travel through different workflows~\cite{ahrq2012cds,fda2026cds,aaos2026proms}.
+
+\subsection{Scope and conventions}
+All worked cases use synthetic records and fictional identifiers. They show how to test an implementation; they are not patient instructions or evidence that the example tool is safe. Product capabilities, data terms, and guidance status are time-sensitive and are marked \chk. United States FDA documents are identified as US examples; IMDRF documents are internationally developed principles rather than automatically applicable law; no Thai device classification or hospital approval is inferred here~\cite{fda2026cds,imdrf2017clinical}. The label ``vibe coding'' is used only to identify a style of prompt-led creation, not as a quality standard. Figure~\ref{fig:scope} shows the boundary that runs through the report.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.65cm and 0.6cm]
+  \node[stage] (idea) {Clinical or workflow idea};
+  \node[stage, right=of idea] (proto) {Synthetic prototype and tests};
+  \node[gatestage, right=of proto] (gate) {Independent review and evidence};
+  \node[stage, right=of gate] (decision) {Governance decision};
+  \draw[rr/arrow] (idea) -- (proto);
+  \draw[rr/arrow] (proto) -- (gate);
+  \draw[rr/arrow] (gate) -- (decision);
+\end{tikzpicture}
+\caption{A generated prototype becomes a decision input only after its specifications and evidence are reviewed. Conceptual diagram, not to scale. Adapted from~\cite{nist2022ssdf,imdrf2017clinical}.}
+\label{fig:scope}
+\end{figure}
+
+\begin{keytakeaways}
+  \item Prototype purpose and failure behavior must be specified before code.
+  \item Synthetic examples demonstrate tests, not patient readiness.
+  \item Clinical and engineering evidence answer different questions.
+  \item Jurisdiction and intended use determine the next review path.
+\end{keytakeaways}
+
+\section{AI-assisted prototyping and ``vibe coding'': the roles of Claude Code, Google Colab, Google AI Studio, and Lovable}
+\label{sec:tools}
+
+\subsection{What the tools produce}
+An AI-assisted prototype is an executable sketch that can be inspected against a specified task. Prompt-led generation may produce code, a notebook, an interface, or a hosted application. These outputs are not equivalent. Claude Code works through a codebase with file and command tools; Google Colab executes Python notebook cells in a hosted runtime; Google AI Studio describes prompt-to-app building and preview; Lovable creates and iterates on web-app projects with editable code and a publication path~\cite{anthropic2026how,google2026colab,google2026studiobuild,lovable2026welcome} \chk. The differences matter because a code diff, a notebook cell, an app preview, and a live URL expose different evidence and different data pathways.
+
+\begin{definition}{Execution surface}
+The environment in which a proposed prototype runs and produces effects: a local codebase, hosted notebook, app preview, or published service. The surface determines which files, accounts, tools, and users can interact with the prototype.
+\end{definition}
+
+Table~\ref{tab:tools} maps each named tool to the review evidence it can expose. The table describes documented functions at the access date, not a comparative performance trial. A product may offer different functions under different plans, accounts, or configurations. In particular, Google-authored announcements support broad AI Studio Build capabilities, but the technical Build documentation was not directly retrievable in the research pass; detailed current data-processing claims are therefore omitted~\cite{google2026studiobuild,google2026studioio} \chk.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Choose a prototype surface for a concrete orthopedic task, then inspect its output. These are proposed exercises using documented product functions, not measured tool comparisons~\cite{anthropic2026how,google2026colab,google2026studiobuild,lovable2026welcome} \chk.}
+\label{tab:tools}
+\begin{tabularx}{\linewidth}{@{}P{2.1cm} Y Y@{}}
+\toprule
+\textbf{Tool} & \textbf{Orthopedic prototype and output} & \textbf{Evidence to inspect} \\
+\midrule
+Claude Code & Add a read-only follow-up-date function to a local project; output code and tests. & Diffs, test logs, permissions, and remote actions \\
+Google Colab & Check PROMIS table lookup or date arithmetic in Python cells; output a visible calculation trace. & Cells, expected values, sharing, and mounted storage \\
+Google AI Studio & Generate a synthetic clinic-form preview; output a form and underlying project. & Preview behavior, code, connected services, and deployment terms \\
+Lovable & Build a resident-quiz or draft-scheduler web interface; output a reviewable app preview. & Code history, error states, access settings, and any live URL \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{A reproducible follow-up-date exercise}
+The team can give each tool the same synthetic acceptance contract: ``Given the invented operative date 2026-11-01 and a clinician-supplied interval of 14 calendar days, show 2026-11-15 as a \emph{draft} follow-up date. If the date or interval is absent or invalid, show \emph{cannot calculate}. Do not book an appointment or send a message.'' The interval is an exercise input, not a recommended follow-up schedule. The expected date is calculated independently; the generated program should not write its own answer key. This is a hands-on demonstration protocol, not an observed clinical deployment.
+
+In \textbf{Colab}, enter the two invented inputs into a Python cell, display the parsed date and computed result, then run a second cell for missing and invalid values. In \textbf{Claude Code}, ask for a function implementing the same contract in a local test project, request tests for the valid and failure cases, and inspect the file diff and command output. In \textbf{Google AI Studio} or \textbf{Lovable}, prompt for a form with the same fields and a visible ``draft only'' label; enter the fixtures in its preview and inspect both the displayed result and generated code. These steps use the documented notebook, coding-agent, and app-building surfaces~\cite{google2026colab,anthropic2026how,google2026studiobuild,lovable2026welcome} \chk.
+
+Record a four-column review sheet: tool and account; artifact produced; valid/invalid test result; unresolved behavior or data access. A screenshot alone cannot show whether a form silently books, stores, or transmits information. Before considering any patient-facing version, an institutional reviewer would need the approved scheduling rule, live-system permissions, data flow, and staff usability observations. The comparison here measures whether each generated artifact meets the \emph{same synthetic contract}; it does not rank products or establish clinical benefit~\cite{fda2023software,lovable2026publish,anthropic2026best} \chk.
+
+A code agent's ability to edit files and run commands creates a useful inspection trail, but it also creates effects that must be bounded. Anthropic distinguishes reversible local checkpoints from remote actions that are not undone by a file checkpoint. Its recommended loop gathers context, acts, and verifies results; that is a tool workflow, not an independent medical safety assessment~\cite{anthropic2026how,anthropic2026best} \chk. A clinician who requests a function should therefore ask what was changed, which tests ran, and what remains untested, rather than treating the final response as proof of correctness.
+
+Colab's notebook cells display intermediate calculations, which can help inspect a transformation. Google's FAQ describes account-private virtual machines, temporary runtime state, sharing, and Drive mounting; code in a notebook with mounted Drive access can read connected files. This makes a synthetic calculation exercise different from one containing institution records. The report does not infer permission for any patient-data use from the phrase ``private runtime''~\cite{google2026colab} \chk.
+
+AI Studio and Lovable can shorten the distance from a description to an app preview. A preview permits visual inspection but cannot by itself establish that a formula, access rule, or clinical message is right. Lovable's documentation describes code and version history and an explicit publishing transition. Its security guide describes a scan, but the scan does not block publication by default; passing it would still be narrower evidence than a clinical evaluation~\cite{lovable2026welcome,lovable2026publish,lovable2026security} \chk. The central trade-off is therefore between speed of constructing a reviewable artifact and the additional review required when a prototype becomes more accessible.
+
+\subsection{Data and publication boundaries}
+A tool's data boundary is not fixed by its brand name. Account type, product terms, connected storage, publication settings, and institution policy can change it. Anthropic's data-use documentation distinguishes consumer from commercial terms and describes different training choices; this dated vendor statement is not authorization to enter patient records~\cite{anthropic2026data} \chk. Colab sharing and Drive mounting can widen access. A Lovable project can become a published URL with visibility settings. The fetched AI Studio announcements establish app-building capability but do not establish all account-specific processing terms~\cite{google2026colab,lovable2026publish,google2026studioio} \chk.
+
+Figure~\ref{fig:boundary} is a conceptual boundary map. It does not rank products. Its purpose is to force a question at each transition: which new person or service can see an input or output? The safest first exercise is entirely synthetic, because no patient-data permission, vendor agreement, or local hospital policy was supplied for this report. Any proposed later use of real information requires the relevant institution's data-governance decision, not an inference from a tutorial~\cite{who2021ethics,anthropic2026data}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.65cm and 0.65cm]
+  \node[stage] (local) {Local code and synthetic fixtures};
+  \node[stage, right=of local] (cloud) {Hosted notebook or app preview};
+  \node[gatestage, right=of cloud] (pub) {Published URL or connected service};
+  \draw[rr/arrow] (local) -- node[above,font=\footnotesize]{check account and data flow} (cloud);
+  \draw[rr/arrow] (cloud) -- node[above,font=\footnotesize]{review access and approval} (pub);
+\end{tikzpicture}
+\caption{Moving from a local demonstration to a connected or published surface changes who may reach the prototype. Conceptual diagram, not to scale. Adapted from~\cite{google2026colab,lovable2026publish,anthropic2026how} \chk.}
+\label{fig:boundary}
+\end{figure}
+
+\subsection{A synthetic comparison task}
+Suppose an orthopedic service wants to test whether a follow-up date can be displayed from an invented operative date and a clinician-authored interval. The team could test date arithmetic in notebook cells, request a form in a web builder, or add a function and test cases to a local codebase. Those are different demonstrations of the same narrow requirement. The inputs should use fabricated IDs, dates, and appointments. The team should inspect the transformation, the displayed result, and the error state. A real booking or patient message is outside this exercise. This comparison is a proposed use of the documented surfaces, not an evaluation of which product is better~\cite{google2026colab,lovable2026welcome,anthropic2026how}.
+
+The term ``working'' must stay narrow. It might mean that a page rendered once or that a test with an invented date passed. It does not mean that source rules were correct, that the interface is understandable to staff, that all date boundaries were exercised, or that the implementation can handle real data. MedCalc-Bench documents separate error categories in medical calculations: rule knowledge, information extraction, and arithmetic. The benchmark does not measure any of the four current app builders, but it explains why a plausible generated answer should not be accepted without a source rule and independent tests~\cite{khandekar2024medcalc}.
+
+\subsection{A comparable demonstration protocol}
+The four tools should be compared through the same written task if a team wishes to choose among them. The comparison should begin with a fixed synthetic specification rather than four different prompts: one permitted input format, one normal fixture, one invalid fixture, one required error state, and an explicit ban on booking or messaging. For each tool the reviewer would save the prompt, generated artifact, visible source code or notebook cells, dependency list, test output, and any manual corrections. This is a proposed evaluation protocol grounded in the tools' documented review surfaces; no comparative orthopedic trial was identified in the research notes~\cite{anthropic2026best,google2026colab,lovable2026welcome} \chk.
+
+The meaning of elapsed time requires care. A quick first preview and a reviewed prototype are different endpoints. If a web builder generates an attractive form in minutes but a clinician must correct date logic, warning text, and permissions, recording only the preview time would hide the substantial work. Conversely, a codebase workflow may look slower at first but expose tests and diffs that make errors easier to locate. These are hypotheses about review effort, not measured results. A meaningful future comparison would hold the task and reviewers constant, then measure defects against the fixed specification, time to correction, and what users understood after inspection. The documentation here supports what can be inspected, not which product would win~\cite{anthropic2026how,google2026colab,lovable2026welcome}.
+
+The comparison must also record where data move. A local function executed with a synthetic fixture, a Colab notebook with mounted Drive, and a published web app do not expose the same resources. The reviewer should document whether a network request occurs, which account owns the project, whether another user can see the preview, and whether the output can be published or sent. Those observations should be repeated for the actual plan and configuration before a product is chosen for institutional work. Vendor data-use terms are not interchangeable, and they do not replace the organization's data decision~\cite{anthropic2026data,google2026colab,lovable2026publish} \chk.
+
+\begin{keytakeaways}
+  \item Tool choice changes the execution and data boundary.
+  \item A working preview demonstrates behavior, not clinical validity.
+  \item Review code, outputs, permissions, and connected data.
+  \item Recheck product features and terms before use.\chk
+  \item Use synthetic inputs until governance approves real data.
+\end{keytakeaways}
+
+\section{The describe--generate--test--refine loop, with requirements and acceptance checks set by clinicians}
+\label{sec:loop}
+
+\subsection{Start with an intended use}
+The describe--generate--test--refine loop is a proposed clinician--developer process, assembled from the source plan and published development frameworks. It is not a trial-proven clinical protocol. Its first artifact is a one-sentence intended use: user, setting, input, output, and permitted action. A separate sentence states what the prototype must not decide. The next artifacts are requirements, independently expected results, generated implementation, test logs, user observations, and a revision record~\cite{anthropic2026how,nist2022ssdf,fda2023software}.
+
+An intended use prevents the prototype from expanding silently. ``Follow-up scheduler'' is underspecified. ``Display a draft date from a synthetic operative date and a clinician-authored interval, without booking or messaging'' is testable. It identifies an operator and a boundary. For a clinical score the same discipline requires units, version, missing-data behavior, and an explicit no-result state. US FDA guidance relates device-software documentation and clinical decision support classification questions to the actual function and intended use; these sources provide an example of why a complete description matters, not a classification of the synthetic scheduler under Thai law~\cite{fda2023software,fda2026cds} \chk.
+
+\begin{definition}{Acceptance test}
+A recorded input, expected output, and pass condition derived from the requirement and an independent source. A generated test that merely repeats the generated code's assumption is weak evidence.
+\end{definition}
+
+Figure~\ref{fig:loop} makes the required artifacts visible. The clinician or designated domain reviewer approves the requirement and expected result before the coding agent implements it. This is a proposed safeguard. Anthropic's best-practices page recommends concrete verification criteria and visible test evidence; NIST's Secure Software Development Framework organizes general development practices; FDA guidance distinguishes the build from evidence for intended use. The figure combines these ideas without claiming that any cited body prescribes this exact six-stage loop~\cite{anthropic2026best,nist2022ssdf,fda2023software}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.55cm and 0.55cm]
+  \node[smallstage] (req) {Requirement and source};
+  \node[smallstage, right=of req] (gen) {Generated implementation};
+  \node[smallstage, right=of gen] (test) {Independent test};
+  \node[smallstage, right=of test] (review) {Human review};
+  \node[smallstage, right=of review] (revise) {Revision log};
+  \draw[rr/arrow] (req) -- (gen);
+  \draw[rr/arrow] (gen) -- (test);
+  \draw[rr/arrow] (test) -- (review);
+  \draw[rr/arrow] (review) -- (revise);
+  \draw[rr/arrow, rounded corners] (revise.south) -- ++(0,-0.45) -| (gen.south);
+\end{tikzpicture}
+\caption{A proposed build loop ties every generated change to an approved requirement and independently expected result. Conceptual diagram, not to scale. Adapted from~\cite{anthropic2026best,nist2022ssdf,fda2023software}.}
+\label{fig:loop}
+\end{figure}
+
+\subsection{A synthetic acceptance case}
+Consider fictional case \code{ORTHO-DEMO-01}. Requirement \code{R1} says: given a fabricated operative date and a clinician-authored review interval, display a draft follow-up date. If either input is absent or the date is invalid, display ``Needs clinician review'' and create no appointment. For the fixture date 2026-11-01 and interval seven calendar days, the expected draft date is 2026-11-08. These numbers are invented for date arithmetic, not recommended follow-up intervals. The expected output is established before code generation and stored with the requirement.
+
+The fixture must be joined by failure cases. An impossible date such as 2026-02-30 must not be silently repaired. An occupied slot must not be booked. A blank interval, contradictory time-zone setting, and unavailable calendar service each require a visible nonbooking state. Table~\ref{tab:trace} records the intended behavior. Its ``expected'' column is a proposed acceptance specification, not the result of a tested product. The implementation should later save actual output, pass/fail, code revision, and reviewer in the test log~\cite{nist2022ssdf,fda2023software}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{A synthetic scheduler requirement becomes multiple independently specified tests; values are illustrative, not clinical intervals. Adapted conceptually from~\cite{anthropic2026best,nist2022ssdf}.}
+\label{tab:trace}
+\begin{tabularx}{\linewidth}{@{}P{2.25cm} P{3.5cm} Y@{}}
+\toprule
+\textbf{Case} & \textbf{Input fixture} & \textbf{Expected prototype behavior} \\
+\midrule
+Normal date & 2026-11-01 plus seven days & Draft 2026-11-08; no booking or message \\
+Missing field & Blank interval & ``Needs clinician review''; no date or action \\
+Invalid date & 2026-02-30 & Reject input; no inferred replacement \\
+Occupied slot & Synthetic conflict & Mark conflict; no automatic overwrite \\
+Service failure & Calendar unavailable & State unavailable; retain no false confirmation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The test design needs three distinct judgments. Functional correctness asks whether the implementation meets the written requirement. Clinical correctness asks whether the requirement and source rule fit the intended orthopedic decision. Usability asks whether an intended user notices an error and can recover. Passing a unit test cannot answer the latter two questions. FDA device-software and human-factors guidance use verification, validation, intended users, and use-related risks in their US device contexts; this report applies the distinctions as an analytical framework for a hypothetical prototype~\cite{fda2023software,fda2026humanfactors} \chk.
+
+The evidence from MedCalc-Bench illustrates the danger of asking a model to create both the formula and its test. The original study assembled 1,047 manually reviewed instances across 55 medical calculation tasks. Under its specified 2024 baseline setup, GPT-4 with one-shot chain-of-thought had a reported 50.9\% accuracy. The authors identify wrong rule knowledge, parameter extraction, and arithmetic as distinct error sources. These results cannot be used as error rates for current coding tools or for this synthetic scheduler; they support the narrower reason to derive expected values from an authoritative source and then test the implementation separately~\cite{khandekar2024medcalc}.
+
+\subsection{Review, revise, and preserve the failure record}
+A revision should record which requirement changed and why. If a test fails, a model may repair the code, but the original failure and the revised output should remain inspectable. If the expected result was wrong, changing the test may be appropriate only after the domain reviewer rechecks the source and records the decision. A screenshot of a page displaying a correct date is weaker evidence than a set of input/output tests, a code revision, and a reviewer. Anthropic's coding guidance emphasizes visible verification evidence; NIST's framework emphasizes development records and response to software defects~\cite{anthropic2026best,nist2022ssdf} \chk.
+
+Use observation of the intended user early. A resident may understand a draft date label differently from a scheduler; a warning can be hidden below the fold; a green status may be interpreted as clinical approval. These are hypothetical risks to test, not observed failures of the example. FDA human-factors guidance asks that intended users, tasks, and environments be considered and that use errors be reduced. That guidance does not make a generic prototype compliant by association; it supplies questions for a structured evaluation~\cite{fda2026humanfactors} \chk.
+
+\subsection{Keep the test oracle independent}
+An acceptance test needs an oracle: a justified expected result against which the program is compared. In the synthetic scheduler, the oracle is a human-approved rule plus independently calculated fixture dates. In a PROM lookup, the oracle can be a published versioned table. Asking one model to invent a clinical rule, implement it, and declare its own output correct creates agreement without independent evidence. The 2024 MedCalc-Bench error categories make that failure path plausible, while FDA device-software guidance distinguishes a written requirement and its verification from validation of the intended use~\cite{khandekar2024medcalc,fda2023software}.
+
+The oracle should be recorded before the implementation is inspected. The record contains the source, rule version, units, input fixture, expected output, acceptable tolerance if a numerical algorithm requires one, and reviewer. No tolerance is needed for a date equality or a table lookup unless the source specification states one. If a later revision changes the expected result, the team should distinguish a corrected source interpretation from a code defect. This is a proposed traceability practice inferred from secure-development and device-software documentation; it is not a claim that the synthetic scheduler has undergone regulated verification~\cite{nist2022ssdf,fda2023software}.
+
+Independent does not mean an engineer works without a clinician. The clinician may have to specify whether an interval counts calendar days, working days, or a procedure-specific schedule; the engineer must then encode that choice and expose it in tests. If the clinical rule is unresolved, the correct prototype behavior is to pause that function instead of allowing the model to fill the gap. The same rule applies to units and missing values in a calculator. This division turns the prompt from a vague request into a reviewable contract between the domain expert and the implementation team~\cite{fda2023software,imdrf2015qms}.
+
+A requirement should also say how it will be checked after an AI-generated revision. If the coding tool changes date parsing to handle an invalid example, the normal-date fixture must still pass. If the interface text changes, the user test should still ask whether the draft status is understood. This is regression testing as a proposed discipline for the synthetic case. It follows the logic of visible tests and development records described in Anthropic and NIST guidance, but the sources do not certify a particular generated implementation~\cite{anthropic2026best,nist2022ssdf} \chk.
+
+The revision log should distinguish a changed requirement from a repaired implementation. When the clinical reviewer changes the interval rule, the expected result may legitimately change; the source and reason should be recorded before tests are updated. When code is repaired to meet an unchanged rule, the original expected value should remain stable. This distinction prevents a tool from passing by rewriting its own target after seeing a failure. It also makes later review possible without reconstructing the entire conversation that produced the code~\cite{fda2023software,imdrf2015qms}.
+
+\begin{keytakeaways}
+  \item Clinicians define intended use and expected behavior.
+  \item Derive test outcomes independently of generated code.
+  \item Separate functional checks from clinical validation.
+  \item Record failures and changes, then retest.
+  \item Benchmark results are not rankings of today's tools.
+\end{keytakeaways}
+
+\section{Orthopedic workflow prototypes: pre-operative checklist, rehabilitation countdown, follow-up scheduler, resident quiz, and journal-club generator}
+\label{sec:workflow}
+
+\subsection{Select a narrow candidate}
+The source plan lists five workflow ideas. They are candidate prototypes, not interventions with demonstrated benefit. A selection conversation should record intended user, controlling content source, output, failure consequence, and human review point. AHRQ's clinical-decision-support implementation manual separates project definition, data, build, evaluation, and monitoring in a primary-care EHR setting. Its stages are useful prompts for this design conversation, but the source is neither an orthopedic trial nor an evaluation of AI app builders~\cite{ahrq2012cds}. US FDA CDS guidance makes the intended software function central to a regulatory analysis; it does not assign a category to any of these unspecified examples~\cite{fda2026cds} \chk.
+
+Table~\ref{tab:candidates} distinguishes the main prototype question from the first failure to test. The entries are proposed by this report from the approved plan. They do not claim a quantified risk or an improved outcome. The table also shows why the word ``administrative'' is insufficient to determine consequence: a follow-up message can change a patient's behavior even when it contains no diagnosis. That is a risk inference based on action and audience, not a legal classification~\cite{fda2026cds}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Candidate orthopedic workflow prototypes need different reviewers and failure checks; the examples are design proposals, not validated interventions. Adapted conceptually from~\cite{ahrq2012cds,fda2026cds}.}
+\label{tab:candidates}
+\begin{tabularx}{\linewidth}{@{}P{2.3cm} Y Y@{}}
+\toprule
+\textbf{Candidate} & \textbf{Narrow synthetic task} & \textbf{First failure to test and reviewer} \\
+\midrule
+Pre-operative checklist & Display approved items and capture human confirmation & Missing laterality or stale version; surgeon and perioperative team \\
+Rehabilitation countdown & Display milestones from a supplied example protocol & Incorrect interval appearing personalized; treating team \\
+Follow-up scheduler & Calculate a draft from fictional dates & Wrong time zone, double booking, or premature message; clinic staff \\
+Resident quiz & Display questions, answer key, and sources & Incorrect answer or citation; faculty \\
+Journal-club generator & Arrange selected paper metadata and appraisal prompts & Fabricated result or reference; presenter \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Why a checklist is more than an interface}
+The WHO surgical safety checklist implementation manual describes staff engagement, multidisciplinary participation, education, local adaptation, and continuing feedback. It does not validate an AI-generated orthopedic checklist. A prototype may test whether an interface makes an unconfirmed item visible, but the content and real-world confirmation process must come from a human team. A screen of green ticks can be a poor proxy for actual verification if staff have not checked the patient, site, and source document~\cite{who2009checklist}.
+
+A synthetic interaction for case \code{ORTHO-DEMO-01} can begin with neutral items such as ``identifier checked,'' ``site/laterality confirmed,'' and ``document version checked,'' all set to unknown. The interface should not display ``ready'' while any item is unknown. The precise labels and state transition are illustrative implementation choices. They are not WHO-prescribed software rules, and this report supplies no actual hospital checklist. Figure~\ref{fig:checklist} shows the interaction as a conceptual test of visibility and human confirmation~\cite{who2009checklist}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.7cm and 0.8cm]
+  \node[stage] (unknown) {Item unknown};
+  \node[gatestage, right=of unknown] (human) {Human verifies source and case};
+  \node[stage, right=of human] (reviewed) {Reviewed status};
+  \node[stage, below=of human] (stop) {Incomplete: stop and resolve};
+  \draw[rr/arrow] (unknown) -- (human);
+  \draw[rr/arrow] (human) -- (reviewed);
+  \draw[rr/arrow] (human) -- (stop);
+\end{tikzpicture}
+\caption{A synthetic checklist should keep unknown items visible until a human verifies them; the diagram is an interaction proposal, not a WHO specification. Conceptual diagram, not to scale. Adapted from~\cite{who2009checklist}.}
+\label{fig:checklist}
+\end{figure}
+
+\subsection{Education and research preparation}
+A resident quiz and journal-club generator can be scoped to assembling material for faculty review. The quiz should show the answer key and original source so an instructor can correct it. The journal-club tool should take a paper chosen by a human, display its verified metadata, and arrange predefined appraisal questions without inventing study results. This is a proposed workflow. The research notes found no original orthopedic trial of either named application, so the report does not assign an educational effect to it. The source of a summary or conclusion must remain the original paper, not the generated agenda.
+
+For a rehabilitation countdown, the control source must be a clinician-authored protocol and the audience must be specified. A page intended only for internal rehearsal is different from a patient-facing instruction. An interval that looks routine may still be wrong for a particular procedure or patient. The proposed first test is therefore a source-to-screen audit: show each displayed milestone beside its originating protocol line, its version, and the reviewer. This audit is a design inference from the emphasis on source rules and review in the cited frameworks, not a tested rehabilitation intervention~\cite{ahrq2012cds,fda2023software}.
+
+A follow-up scheduler adds another boundary: booking and messaging. A draft date can be displayed without sending an action; sending a patient message or modifying an appointment is a separate capability requiring separate permission and review. The synthetic requirements in Section~\ref{sec:loop} deliberately stop before those actions. The AAOS's current PROM resources similarly emphasize workflow and staffing around data collection, reminding the reader that a working input screen is only one part of a clinical process~\cite{aaos2026proms} \chk.
+
+\subsection{Stage each candidate by action and audience}
+The five candidates can be staged without claiming that they share one risk category. An internal demonstration with fictional inputs is the first stage. A reviewed internal draft is a different stage because colleagues may rely on it. Patient-facing text, scheduling changes, or content embedded in care introduces further action and audience. At each stage the team should restate the intended use and ask whether the previous tests still cover it. This staging is a proposed interpretation of the source plan and intended-use principles, not a regulatory classification or a validated risk scale~\cite{fda2026cds,ahrq2012cds}.
+
+For example, a journal-club generator that arranges a human-selected paper's metadata and appraisal prompts can remain an educational draft. If it begins to summarize effect sizes or recommend treatment, the source-verification burden changes. A resident quiz can test interface behavior with fictional questions, but faculty must check answer keys and citations before teaching. A rehabilitation timeline can test layout with invented milestones, but a real protocol may differ by procedure, surgeon, complication, or patient. No controlled clinical outcomes for these particular AI-built prototypes were verified; the report therefore treats their progression as design questions rather than as evidence of benefit.
+
+The reviewer should preserve a decision record even when a prototype is not advanced. A candidate card can contain the source of clinical content, owner, input type, intended output, failure that would matter most, and the next evidence needed. For a checklist that next evidence might be usability of unknown and incomplete states; for a scheduler it might be date and booking tests; for a PROM app it might be scoring equivalence and permission. The cards make the otherwise vague instruction ``try AI'' into separate questions that can be answered or declined. The structure is inferred from AHRQ's implementation stages, AAOS workflow resources, and the proposed acceptance-test process~\cite{ahrq2012cds,aaos2026proms,nist2022ssdf}.
+
+An explicit audience boundary can prevent a prototype from changing purpose unnoticed. The same rehabilitation countdown may be a visual placeholder in a design meeting, an internal draft checked by a physiotherapist, or an instruction visible to a patient. The first stage can use invented milestones. The second needs the approved protocol and an owner to resolve ambiguity. The third raises questions of comprehension, access, and whether the displayed milestone applies to the individual. This sequence is a proposed design analysis, not evidence from a trial of countdown apps. AHRQ's staged implementation guidance and FDA's intended-use framing support asking the questions separately~\cite{ahrq2012cds,fda2026cds} \chk.
+
+The reviewer should also ask what the prototype does when its source changes. A resident quiz answer may be revised after a new paper; a journal-club citation may be corrected; a local checklist may acquire a new version. If generated content has been copied into a static interface without a source field, an operator may not know what to update. A candidate card can require a visible source version and a named content owner before broader use. This is a proposed maintenance safeguard consistent with the source and workflow record expected in structured software development, rather than a claim that any of the candidate tools has implemented it~\cite{nist2022ssdf,imdrf2015qms}.
+
+\begin{keytakeaways}
+  \item Choose candidates by intended use and error consequence.
+  \item A checklist is a team process, not merely a screen.
+  \item Keep demonstrations separate from patient workflows.
+  \item Require review before booking, teaching, or sharing.
+  \item Do not claim outcomes without studying the actual tool.
+\end{keytakeaways}

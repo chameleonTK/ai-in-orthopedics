@@ -1,0 +1,252 @@
+\section{Study design, data collection, and analysis}
+\label{sec:design}
+
+\subsection{Specify the estimand before selecting an analysis}
+
+Study design connects the question to a comparison that could be observed. In the synthetic rehabilitation example, the team must decide which patients qualify, when follow-up starts, which rehabilitation strategies count as treatment, how adherence and cointerventions are handled, which function score is primary, and what treatment effect is sought. A randomized comparison may be feasible; a registry cohort may instead address an association subject to measured and unmeasured confounding. Hern\'an and Robins' target-trial framework makes eligibility, treatment strategies, assignment, time zero, follow-up, outcomes, and analysis explicit when observational data are used to address a causal question. It does not create randomization or cure confounding~\cite{hernan2016target}.
+
+\begin{definition}{Estimand}
+The treatment effect or comparison the study intends to estimate, specified through population, treatment conditions, outcome, intercurrent events, and summary measure in the relevant trial context~\cite{fda2021estimands}.
+\end{definition}
+
+An effect of \emph{assignment} and an effect of \emph{receipt or adherence} are different questions. If 50 participants are randomized to each rehabilitation strategy and some change their attendance, silently regrouping by attendance changes the estimand. The protocol should prespecify the primary contrast and any secondary analyses, with clinical and statistical review of intercurrent events and missing outcomes~\cite{chan2025spirit,hopewell2025consort,fda2021estimands}. The ICH E9(R1) guidance is a regulatory trial document; it supplies useful clarity about estimands and sensitivity analyses, but it should not be presented as a universal rule for every observational orthopedic study~\cite{fda2021estimands}.
+
+Diagnostic questions require a different structure: an index test, reference standard, intended clinical pathway, and prespecified accuracy measures. STARD 2015 is a reporting guideline for diagnostic accuracy studies. STROBE addresses cohort, case-control, and cross-sectional reports. SPIRIT 2025 and CONSORT 2025 address randomized trial protocols and reports, respectively~\cite{bossuyt2015stard,vonelm2007strobe,chan2025spirit,hopewell2025consort}. Table~\ref{tab:designmatrix} makes this separation explicit. A reporting checklist can expose missing information; the EQUATOR Network cautions that it is not itself study-design advice or an appraisal of methodological quality~\cite{equator2026strobe}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Design choice follows the question; reporting guidance documents the chosen design rather than validating it. Adapted from~\cite{hernan2016target,equator2026strobe,chan2025spirit,hopewell2025consort,bossuyt2015stard}.}
+\label{tab:designmatrix}
+\begin{tabularx}{\linewidth}{@{}p{2.4cm}Y p{2.15cm}@{}}
+\toprule
+\textbf{Design} & \textbf{Question and main threat to interpretation} & \textbf{Reporting guide} \\
+\midrule
+Randomized comparison & Assigned-strategy effect; deviations and missing outcomes matter & SPIRIT / CONSORT \\
+Observational cohort & Treatment exposure and outcome; confounding, time zero, and selection matter & STROBE \\
+Diagnostic accuracy & Index test against reference standard in an intended pathway; verification bias matters & STARD \\
+Systematic review & Defined eligibility and synthesis of studies; incomplete retrieval and bias matter & PRISMA \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Build a data dictionary and provenance chain}
+
+The protocol should state eligibility, time zero, exposure or assignment definition, comparator, primary and secondary outcomes, measurement windows, analysis population, and sensitivity analyses before extraction. A data dictionary then gives each variable a construct, source, instrument, unit, valid range, missing code, collection time, derivation, and owner. A field named \code{function\_12m} is ambiguous until the team names the instrument and visit window; \code{rehab\_group} must say whether it records assignment or actual attendance~\cite{chan2025spirit,hernan2016target}. The NIH data-management policy is an example of a funding-specific expectation to document scientific data and metadata for reuse; it is not automatically a rule for the hypothetical local project~\cite{nih2020dms}.
+
+The proposed provenance path runs from permission or ethics status to an approved source version, raw extract, derivation code and version, cleaned table, analysis output, and manuscript table. Each correction should be logged with its reason. Figure~\ref{fig:provenance} shows a process design informed by trial reporting and data-management principles, not a measured improvement in orthopedic research quality~\cite{chan2025spirit,hopewell2025consort,nih2020dms}. Clinical variables should be reviewed for temporal order. Baseline severity, comorbidity, referral route, and access might influence both rehabilitation choice and outcome in an observational comparison; a variable measured after treatment choice may be a mediator or collider, not a baseline confounder~\cite{hernan2016target}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.48cm and 0.55cm]
+\node[rr/box,text width=2.55cm] (a) {Approved source and raw extract};
+\node[rr/box,right=of a,text width=2.55cm] (b) {Dictionary and checked derivation};
+\node[rr/box,right=of b,text width=2.55cm] (c) {Frozen analysis and diagnostics};
+\node[rr/accentbox,right=of c,text width=2.55cm] (d) {Independent review and result table};
+\foreach \x/\y in {a/b,b/c,c/d}{\draw[rr/arrow] (\x) -- (\y);}
+\end{tikzpicture}
+\caption{A proposed provenance chain makes each manuscript value traceable to approved source data and reviewed code. Conceptual diagram, not a tested intervention; adapted from~\cite{chan2025spirit,hopewell2025consort,nih2020dms}.}
+\label{fig:provenance}
+\end{figure}
+
+Missingness is another design choice, not merely a software option. Its frequency and reasons should be summarized by variable, group, and time. For illustration only, suppose a randomized 100-person study assigns 50 to each strategy and observes scores for 42 and 40 at 12 months. Completeness is 84\% and 80\%; missing fractions are 16\% and 20\%. A generated script that reports 42/50 as 42\%, or analyzes only the 82 observed people without saying so, fails a basic check. An effect-of-assignment analysis still needs a prespecified plan for missing outcomes and sensitivity analysis; no single method is justified by these invented counts alone~\cite{chan2025spirit,hopewell2025consort,fda2021estimands}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Hand-calculable missingness checks catch denominator errors before interpreting an invented study. All counts and percentages are synthetic; reporting principles follow~\cite{chan2025spirit,hopewell2025consort}.}
+\label{tab:missingness}
+\begin{tabularx}{0.9\linewidth}{@{}Y r r r@{}}
+\toprule
+\textbf{Assigned group} & \textbf{Assigned} & \textbf{Observed} & \textbf{Missing} \\
+\midrule
+Structured home programme & 50 & 42 (84\%) & 8 (16\%) \\
+Supervised outpatient & 50 & 40 (80\%) & 10 (20\%) \\
+Total & 100 & 82 (82\%) & 18 (18\%) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For an invented registry cohort, a 60\% versus 30\% prevalence of severe baseline cases across two rehabilitation groups signals selection differences. An unadjusted outcome contrast cannot automatically be interpreted as a treatment effect. The team must prespecify clinically plausible confounders and check when each was measured~\cite{hernan2016target}. The numbers here are illustrative only; they do not describe any real orthopedic cohort.
+
+\subsection{AI assistance under methodological control}
+
+AI can draft protocol headings, a first-pass dictionary, data-quality assertions, pseudocode, and tests. Those are proposed supervised uses; the notes do not establish that such drafts improve orthopedic study accuracy or speed. Every generated transformation should be tested on a small synthetic dataset with expected values calculated independently. The extraction studies in Section~\ref{sec:gaps} show that parser choice and subjective field definitions can change accuracy substantially, reinforcing the need to inspect original values and code outputs~\cite{konet2024extraction,mahmoudi2025extraction}. A generated regression with many covariates is not necessarily less biased; timing and causal role of each covariate matter more than the count of variables~\cite{hernan2016target}.
+
+As of 8 November 2026, Obsidian's official backlinks documentation supports linked notes and mentions, which may help organize literature and hypotheses. It does not establish Obsidian as a validated patient-data capture system, statistical analysis platform, or medical record~\cite{obsidian2026backlinks}.\chk\ The evidence therefore supports describing it here as a note-organization aid, while study records remain in an institution-approved system under local governance. That boundary is about what the reviewed documentation establishes, rather than a claim about every possible configuration.
+
+The methodology decision remains with the research team: choose a design that can answer the clinical question, specify the estimand, document data origins and missingness, and review code and interpretations with relevant expertise. A model's ability to produce plausible text or executable code is not evidence that it selected the right estimand or preserved the intended denominator~\cite{hernan2016target,icmje2026manuscript}.
+
+\subsection{Operational review of AI-drafted analysis work}
+
+The synthetic study can be used to test an analysis draft without touching patient records. The team first writes expected values by hand: 42 of 50 is 84\%, 40 of 50 is 80\%, and 18 of 100 outcomes are missing. It then asks whether generated code reads the assigned arm, filters the intended follow-up window, keeps missing values visible, and produces these counts. A test that passes this tiny example checks only arithmetic and plumbing; it cannot show that the chosen estimand, adjustment set, missing-data method, or clinical interpretation is valid~\cite{chan2025spirit,hopewell2025consort,fda2021estimands}. Such decisions require a frozen plan and independent methods review.
+
+For an observational cohort, review begins even earlier. The team should write which variables were measured before treatment selection and why they may affect both selection and outcome. It should draw the causal assumptions that justify adjustment, then check whether the code implements them without adding post-treatment variables indiscriminately. Hern\'an and Robins' target-trial framing helps expose eligibility, assignment, time zero, and follow-up mismatches; it does not guarantee that all confounders were captured~\cite{hernan2016target}. AI can make a variable list longer, but that alone does not make a causal estimate more credible.
+
+The same discipline applies to AI-assisted data extraction. A generated dictionary entry should name the source system, measurement instrument, unit, allowed range, derivation, and missing code. A suggested quality assertion should have a known expected result on a small synthetic fixture. The reviewer should inspect the raw-to-derived mapping and correct parser errors before analyses are run. Konet's and Mahmoudi's experiments show why even apparently explicit fields can be misread or interpreted differently, and why performance from one document format or task does not transfer automatically to another~\cite{konet2024extraction,mahmoudi2025extraction}. The final manuscript needs to state the actual methods used and their limitations, not merely that an AI tool produced runnable code~\cite{icmje2026manuscript}.
+
+\begin{keytakeaways}
+\item Start with the causal or diagnostic question and estimand.
+\item Choose design before choosing a reporting checklist.
+\item Define time zero, variables, outcomes, and missingness prospectively.
+\item Preserve the path from raw data to manuscript numbers.
+\item Test and independently review AI-drafted code.
+\item Keep notes separate from approved study records.
+\end{keytakeaways}
+
+\section{Manuscript drafting and audit}
+\label{sec:manuscript}
+
+\subsection{Trace claims, numbers, and references}
+
+A manuscript audit is a trace from each substantive statement to the protocol, analysis output, original paper, or approved dataset that supports it. AI can help with language and structure, while human authors remain responsible for methods, results, interpretation, originality, and references. The ICMJE's current author guidance requires authors to review generated material and excludes AI tools from authorship~\cite{icmje2026authors}.\chk\ Its manuscript recommendations require reproducible methods, absolute denominators behind percentages, effect estimates with uncertainty, and conclusions aligned with results and limitations~\cite{icmje2026manuscript}.
+
+The audit starts with a claim ledger. Each abstract and discussion claim receives an identifier, outcome and time point, analysis population, source table or figure cell, and any external reference. Claims without traceable support are narrowed or removed. The author then reconciles participant flow, missing data, text, tables, figures, supplement, and abstract, rerunning key descriptive and model outputs from frozen code. A checklist appropriate to the actual design can reveal omissions, but a completed checklist cannot prove unbiased conduct~\cite{icmje2026manuscript,hopewell2025consort,vonelm2007strobe,bossuyt2015stard,equator2026strobe}.
+
+The synthetic abstract sentence in Table~\ref{tab:claimaudit} shows how multiple unsupported implications can hide in fluent prose. The invented estimate is +4 points with a 95\% confidence interval from $-2$ to $+10$ among 82 of 100 randomized participants with observed outcomes. The interval includes zero, 18 outcomes are missing, and the clinical meaning of four points is unspecified. The phrase ``for all patients'' also exceeds the observed and eligible groups. The corrected statement is deliberately cautious and makes no clinical recommendation~\cite{icmje2026manuscript}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{A synthetic claim audit separates an effect estimate from unsupported certainty and generality; the checking pattern follows~\cite{icmje2026manuscript}. All values are invented.}
+\label{tab:claimaudit}
+\begin{tabularx}{\linewidth}{@{}p{3.0cm}Y@{}}
+\toprule
+\textbf{Ledger item} & \textbf{Illustrative audit result} \\
+\midrule
+Draft claim & ``Supervised rehabilitation significantly improves 12-month function for all patients.'' \\
+Trace & Adjusted mean difference +4 points; 95\% CI $-2$ to $+10$; 82/100 outcomes observed \\
+Fault & Interval includes zero; missingness, target population, and clinical importance not resolved \\
+Revised wording & ``In this hypothetical dataset, the estimate was imprecise; missing data and clinical importance require assessment.'' \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Reference checking has two separate stages. First, verify bibliographic identity: authors, title, venue, year, DOI or PMID, and correction status. Second, read the source to confirm that the cited passage supports the exact population, result, and magnitude in the claim. A real DOI is not enough if the cited paper addresses a different outcome or if the interpretation overstates its result~\cite{icmje2026authors,icmje2026manuscript}. This is particularly important for generated references. In one 2023 test, Bhattacharyya and colleagues prompted ChatGPT-3.5 for 30 short medical papers with 115 references; they reported 47\% fabricated, 46\% real but inaccurate, and 7\% real and accurate after checking bibliographic databases~\cite{bhattacharyya2023references}. Walters and Wilder tested 636 citations from 84 generated reviews on 42 multidisciplinary topics, reporting fabricated citations in 55\% of GPT-3.5 and 18\% of GPT-4 citations, with substantive errors among many real citations~\cite{walters2023citations}. These tasks and models differ, so their percentages are neither a present-day rate nor an orthopedic-specific estimate. They justify item-level verification.
+
+Figure~\ref{fig:manuscriptflow} places the audit after frozen analysis and before final author sign-off. An AI-drafted sentence can be checked at each edge: does its number match a result cell, does its interpretation match uncertainty and design, and does its citation support the exact claim? The author should retain the correction log, not merely a final polished paragraph~\cite{icmje2026manuscript,icmje2026authors}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.5cm and 0.55cm]
+\node[rr/box,text width=2.55cm] (a) {Frozen protocol and analysis};
+\node[rr/box,right=of a,text width=2.55cm] (b) {Result, figure, and table reconciliation};
+\node[rr/box,right=of b,text width=2.55cm] (c) {Claim and citation ledger};
+\node[rr/accentbox,right=of c,text width=2.55cm] (d) {Clinical and statistical sign-off};
+\foreach \x/\y in {a/b,b/c,c/d}{\draw[rr/arrow] (\x) -- (\y);}
+\end{tikzpicture}
+\caption{A proposed manuscript audit traces claims through frozen analyses and original references before author approval. Conceptual diagram, not a measured productivity intervention; adapted from~\cite{icmje2026manuscript,icmje2026authors}.}
+\label{fig:manuscriptflow}
+\end{figure}
+
+\subsection{Reviewer-style AI feedback has a narrow evidence base}
+
+Liang and colleagues compared GPT-4 and human comments on research papers and surveyed 308 researchers in AI and computational biology. Their abstract reports model--human feedback overlap of 30.85\% for Nature-portfolio papers and 39.23\% for ICLR papers, compared with 28.58\% and 35.25\% between human reviewers. In the survey, 57.4\% rated the model feedback helpful or very helpful~\cite{liang2024feedback}. These are overlap and perception measures, not proof that all scientific errors are detected or that orthopedic acceptance improves.
+
+Stanford Agentic Reviewer's technical overview describes a pipeline that converts a submitted PDF to Markdown, searches arXiv, summarizes selected related papers, and generates a review. As of 8 November 2026, the project describes support for English-language papers and notes that grounding is more likely where recent work appears on arXiv~\cite{jiang2026reviewer}.\chk\ For a score experiment on ICLR 2025 submissions, the developers sampled 300 papers, excluded 3 withdrawn submissions, trained a regression on 150 and tested on 147. The overview reports Spearman correlations of 0.41 for two human scores and 0.42 for AI against one human score; its acceptance AUC comparison was 0.84 for a human score and 0.75 for the AI score. The authors caution that the human score partly informed the actual acceptance decision~\cite{jiang2026reviewer}. This is an AI-conference evaluation, not validation for orthopedic manuscripts or clinical correctness.
+
+The reviewer tool can provide questions for an author to investigate: a missing comparator, an overstrong causal phrase, or a related paper that should be read. It cannot serve as a verdict on scientific validity or journal acceptance. Confidential manuscript handling also requires attention to rights and journal rules; ICMJE gives reviewers distinct confidentiality and disclosure obligations when considering AI tools~\cite{icmje2026reviewers}.\chk\ Table~\ref{tab:reviewerscope} records the transfer boundary so the numerical experiment is not made to carry a clinical claim.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Stanford Agentic Reviewer's reported ICLR test measures score association, not orthopedic scientific validity. Values and caveats are from the project's technical overview~\cite{jiang2026reviewer}.\chk}
+\label{tab:reviewerscope}
+\begin{tabularx}{\linewidth}{@{}P{2.8cm}Y@{}}
+\toprule
+\textbf{Reported setting} & \textbf{Interpretation limit} \\
+\midrule
+ICLR 2025 submissions; 150 training and 147 test papers & AI-conference manuscripts, not orthopedic clinical papers \\
+Spearman 0.42 AI--human; 0.41 human--human & Score association, not error detection or review equivalence \\
+Acceptance AUC 0.75 AI; 0.84 human & Comparison affected by human score's role in actual decision \\
+ArXiv-grounded related work & Coverage may differ in fields that publish elsewhere \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The practical conclusion is to use reviewer-like comments as an audit queue. Each comment should be assigned to a result, method, original source, or human expert. A plausible objection may still be wrong; a missed objection may matter more. Authors need to reconcile both with the actual design and data, then record what changed~\cite{icmje2026manuscript,jiang2026reviewer}. This is a proposed workflow, not an evaluated orthopedic intervention.
+
+\subsection{Make the citation and interpretation audit reproducible}
+
+A citation audit benefits from a ledger separate from the prose. For each important sentence, the author records the claim, claim type, cited key, exact source location, and verdict. A bibliographic check confirms that the paper exists and the reference entry names it correctly. A support check asks whether the cited study's population, design, comparator, result, and uncertainty actually justify the sentence. A claim may pass the first check and fail the second: a valid knee-rehabilitation paper might be cited for a different operation, follow-up horizon, or outcome. ICMJE's insistence on original references and accurate reporting supports both checks~\cite{icmje2026authors,icmje2026manuscript}.
+
+The audit should preserve negative results. If a cited source does not support a phrase such as ``for all patients,'' the author narrows the wording or finds a source that truly addresses that population. If an interval is wide or includes a clinically different interpretation, the discussion should state uncertainty rather than copy a confident AI paraphrase. If two credible papers differ, the author can compare design, intervention fidelity, setting, follow-up, and bias rather than choosing the one that fits the preferred conclusion~\cite{icmje2026manuscript,cochrane2024collecting,sterne2019rob2}. These are substantive author decisions and should remain visible in a change log.
+
+AI-generated references deserve priority because empirical tests found both fabricated entries and real entries with substantive inaccuracies. The 2023 percentages in Section~\ref{sec:manuscript} describe particular prompts and models; a current manuscript should not estimate its own error rate from them. Instead, the team should verify every generated citation and then examine whether it supports the exact claim. That two-stage routine is cheap compared with propagating a false reference into an abstract, slide, or clinical teaching handout~\cite{bhattacharyya2023references,walters2023citations}. The final review then compares abstract, body, tables, figures, and supplement for a consistent denominator and interpretation~\cite{icmje2026manuscript}.
+
+\begin{keytakeaways}
+\item Trace each important claim to data or an original source.
+\item Reconcile abstract, text, tables, and denominators.
+\item Audit causal language and uncertainty with human reviewers.
+\item Verify citation identity and claim support separately.
+\item Treat AI review comments as questions, not verdicts.
+\item Record and disclose AI assistance under the target policy.\chk
+\end{keytakeaways}
+
+\section{Submission and disclosure}
+\label{sec:submission}
+
+\subsection{Generate a shortlist, then check the journal}
+
+Journal selection is a match among subject, audience, article type, methods, ethical and reporting requirements, publication model, indexing, charges, and practical timeline. A finder can generate a candidate list; the author still needs the target journal's current instructions. Elsevier's official guidance says Journal Finder matches a manuscript title and abstract to Elsevier journals and directs authors to inspect aims and scope, author guidance, and recent articles~\cite{elsevier2026selection}.\chk\ The live Journal Finder app returned no readable source content in this research pass, so its ranking formula, numeric match score, current candidate set, fees, or acceptance probability are unverified and are not used here~\cite{elsevier2026finder}. The publisher's AI policy treats such tools as selection assistance, not editorial decisions~\cite{elsevier2026aipolicy}.\chk
+
+A repeatable shortlist records each candidate's aims and scope, article categories, similar recent papers, word and figure limits, reporting checklist, ethics and data rules, indexing, fee model, AI policy, and access date. The source for each field should be the candidate journal's own page or the authoritative index, not a generated summary. For MEDLINE indexing, NLM instructs users to examine the NLM Catalog record and its ``Current Indexing Status'' by ISSN; the mere presence of a journal record or a PubMed article does not establish current MEDLINE indexing~\cite{nlm2026medlinefaq}.\chk\ PubMed, PMC, and MEDLINE must not be treated as interchangeable labels. Fees likewise require a journal-specific check, since publisher-level guidance says charges vary by journal~\cite{elsevier2026selection}. No real candidate journal or current fee is assessed in the synthetic example.
+
+Table~\ref{tab:journalcheck} can be copied into a real submission checklist after the team names actual candidates. The blank values are deliberate: an AI suggestion does not fill a fact that has not been read from the primary page.
+
+\begin{table}[htbp]
+\centering\small
+\caption{A journal shortlist requires primary-page and authoritative-index checks before submission. The example fields are intentionally blank; adapted from~\cite{elsevier2026selection,nlm2026medlinefaq,icmje2026manuscript}.\chk}
+\label{tab:journalcheck}
+\begin{tabularx}{\linewidth}{@{}p{2.65cm}Y Y@{}}
+\toprule
+\textbf{Decision field} & \textbf{Primary place to check} & \textbf{Record for each candidate} \\
+\midrule
+Scope and article type & Journal aims, recent articles, author guide & Fit and required manuscript type \\
+Indexing & Named index's journal record & ISSN and current status \\
+Charges & Journal fee and publication-options page & Amount, route, and waiver terms \\
+Reporting and ethics & Journal author instructions & Checklist, data, ethics, and permission rules \\
+AI use & Current journal policy and submission form & Tool disclosure and placement \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Submission metadata should be consistent with the manuscript: design, novelty without exaggeration, funding and conflicts, registration where applicable, AI-use record, and author approval. ICMJE's current guidance says AI use should be described in the cover letter and submitted work, and AI systems cannot be authors~\cite{icmje2026authors,icmje2026authorship}.\chk\ The actual target journal may use a more specific form or placement. A timestamped policy snapshot can prevent a later team member from confusing an older instruction with the rule in force at submission~\cite{icmje2026authors,elsevier2026aipolicy}.
+
+\subsection{Policies differ by publisher, journal, and role}
+
+ICMJE distinguishes author work from reviewer work. For authors, its current page states that humans remain accountable for the accuracy, integrity, and originality of submitted material; AI use should be disclosed in the cover letter and submitted work; and study-conduct AI belongs in Methods with enough detail for reproducibility when applicable~\cite{icmje2026authors,icmje2026manuscript}.\chk\ Reviewers are subject to journal policy and confidentiality, and should disclose any permitted AI use to the journal~\cite{icmje2026reviewers}.\chk\ These statements are cross-journal recommendations; the chosen journal can set additional requirements.
+
+Elsevier's publisher policy, updated June 2026 and accessed 8 November 2026, distinguishes research-method AI from manuscript-preparation AI. It puts AI used for analysis or code in Methods and requires a declaration for manuscript-preparation AI before references, including tool, purpose, author review, and responsibility. It treats basic spelling or grammar checking and basic reference-manager use differently from generative reference selection or editing. It also distinguishes explanatory illustrations from primary research images~\cite{elsevier2026aipolicy}.\chk\ A team considering an Elsevier journal must still read its current article-level and journal-level instructions rather than relying only on this summary.
+
+The orthopedic-journal case requires particular care. In a 2023 editorial, editors-in-chief of several orthopedic journals stated that AI applications cannot be authors and that AI use in research or reporting should be described in Methods and acknowledged~\cite{leopold2023orthopaedic}. That editorial itself expected policies to evolve. The current JBJS policy landing page did not provide readable full policy text to the researcher on 8 November 2026; therefore the 2023 wording is a dated published position, not verified current JBJS policy~\cite{jbjs2026policy}. An OrthoBuzz form under the JBJS domain requests tool, version, purpose, and prompts for blog submissions, but it does not establish the same form for every JBJS research article~\cite{orthobuzz2026submit}.\chk\ Table~\ref{tab:disclosure} separates these policy scopes.
+
+\begin{table}[htbp]
+\centering\small
+\caption{AI-use instructions have distinct scopes; current target-journal instructions still govern an actual submission. Adapted from~\cite{icmje2026authors,icmje2026manuscript,icmje2026reviewers,elsevier2026aipolicy,leopold2023orthopaedic}.\chk}
+\label{tab:disclosure}
+\begin{tabularx}{\linewidth}{@{}P{2.7cm}Y Y@{}}
+\toprule
+\textbf{Source and scope} & \textbf{Reported requirement or position} & \textbf{Boundary} \\
+\midrule
+ICMJE authors & Cover letter and submitted-work disclosure; study-conduct details in Methods & Cross-journal recommendation \\
+ICMJE reviewers & Follow journal permission, preserve confidentiality, disclose allowed AI use & Reviewer role, not author procedure \\
+Elsevier publisher & Methods for research AI; separate declaration for manuscript-preparation AI & Read target journal instructions \\
+Orthopedic editors, 2023 & Methods and acknowledgments; AI not an author & Dated editorial, not verified current JBJS policy \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For the synthetic rehabilitation manuscript, suppose AI revised abstract language, drafted analysis code, and proposed five journals. The team would record the tool and version, date, purpose, inputs, human edits, tests, and any final use for each task. Language editing belongs in the author disclosure required by the target policy; generated analysis code requires independent tests and enough Methods detail to reproduce the conduct; journal suggestions need primary scope and author-guide checks. If the team chose a JBJS title, it would need to read the current full policy directly before filing; the present research cannot settle that rule~\cite{icmje2026authors,icmje2026manuscript,elsevier2026aipolicy,leopold2023orthopaedic}.\chk
+
+The governing principle is source-specific verification. A scope match is not an acceptance prediction. A PubMed hit is not proof of MEDLINE indexing. Compliance with a cross-journal recommendation does not answer every journal form question. A dated editorial must not be silently promoted to a current policy. Those checks are ordinary steps in responsible submission, and the AI system does not assume the authors' accountability~\cite{nlm2026medlinefaq,elsevier2026selection,icmje2026authors,leopold2023orthopaedic}.
+
+\subsection{Maintain a submission record that survives policy changes}
+
+The submission record should separate facts about the manuscript from facts about a journal. The first includes design, final title and abstract, author approvals, funding, conflicts, registrations when relevant, reporting checklist, data and ethics statements, and an AI-use log. The second includes the candidate journal's aims and scope, accepted article type, author-guide URL and access date, fee route, indexing record, figure and data rules, and current AI policy. Keeping the two columns separate makes it clear when an AI-suggested match is only a candidate rather than a verified fit~\cite{elsevier2026selection,nlm2026medlinefaq,icmje2026authors}. No actual journal is selected in this report.
+
+For the synthetic manuscript, the AI-use log would contain three separate entries: language revision, analysis-code drafting, and journal suggestions. Each has a different verification route. Language is reconciled with the source data and disclosed under the target policy. Code is tested against expected values and described sufficiently in Methods if used in the study. Journal suggestions are checked on current primary pages, including scope, article type, fees, indexing, and disclosure instructions~\cite{icmje2026manuscript,icmje2026authors,elsevier2026aipolicy,elsevier2026selection}. These actions are a proposed record-keeping workflow, not an assertion that a particular hospital or publisher already uses it.
+
+The unresolved JBJS example shows why the access date matters. The 2023 orthopedic editorial is directly readable and establishes what its editors said then; the current full JBJS policy page was not readable to the researcher on 8 November 2026. The OrthoBuzz form shows a current disclosure request for a different submission channel. None of those sources licenses a definitive statement of the current JBJS research-article rule. A team submitting to JBJS should open the full live policy or obtain clarification from the journal and record the version consulted~\cite{leopold2023orthopaedic,jbjs2026policy,orthobuzz2026submit}.\chk\ This is a concrete instance of the broader method: attach a policy claim to its issuing source, date, and scope before relying on it.
+
+\begin{keytakeaways}
+\item Generate a shortlist, then inspect each primary author guide.
+\item Confirm indexing in the named index's journal record.\chk
+\item Check current fees, article type, and reporting rules.\chk
+\item Disclose AI by purpose and target-journal placement.\chk
+\item Keep the 2023 JBJS editorial separate from current policy.
+\end{keytakeaways}

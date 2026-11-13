@@ -1,0 +1,92 @@
+% Report -- Asking AI Effectively in Orthopedic Practice
+% Compile:  latexmk -xelatex main.tex      (clean: latexmk -c)
+\documentclass[a4paper,12pt]{article}
+\usepackage[english]{../../_shared/latex/rr}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{decorations.pathreplacing}
+
+\rrsetshorttitle{Asking AI in Orthopedics}
+\rrsetauthor{}
+\rrsetorg{}
+\rrsetaccessdate{8 November 2026}
+
+% ---------------------------------------------------------------------------
+% Local helpers
+% ---------------------------------------------------------------------------
+\newcommand{\chk}{(verified Nov 2026)}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ra}{\,$\rightarrow$\,}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+
+\rrtitle{Level 1 — ASK}{Asking AI Effectively in Orthopedic Practice}{}
+
+\begin{abstract}
+Conversational artificial intelligence can help orthopedic surgeons prepare explanations, educational material, research questions, and reviewable drafts, but the evidence is specific to the task, model, prompt, and outcome measured. Original orthopedic studies report useful performance on simulated letters, guideline questions, and text simplification while also finding omissions, inaccurate references, and clinically important discordance. More elaborate prompts change performance, sometimes substantially, without establishing a universally safe template. A six-stage question-to-conclusion chain and a resident's ``think first'' sequence can make intermediate claims visible for review; neither complete workflow has been validated as an orthopedic clinical intervention. Evidence from general medicine further shows that physician--AI performance depends on how the tool is incorporated into the work. This report develops an evidence-first approach for bounded, non-identifiable tasks: specify the desired artifact, limit the sources, expose uncertainty, compare each consequential claim with an original guideline or paper, and leave the interpretation to the clinician. It separates measured results from illustrative teaching designs and supplies source-audit procedures that readers can reproduce on synthetic examples. The practical conclusion is that a fluent answer is a candidate draft, never its own evidence.
+\end{abstract}
+\rrkeywords{orthopedics, large language models, prompting, clinical reasoning, evidence verification}
+
+\clearpage
+{\small\tableofcontents}
+\clearpage
+
+\section{Introduction}
+\label{sec:introduction}
+
+Conversational large language models can draft plausible orthopedic letters, explanations, and answers in seconds. Their fluency is useful for generating material that a clinician can inspect, but it can mask omissions or unsupported recommendations. Orthopedic studies have measured simulated output quality, guideline concordance, educational tests, and patient-information readability; these endpoints do not by themselves establish autonomous clinical safety~\cite{caterson2024application,dagher2024guidelines,travis2025patient,gan2024integrating}. This report examines the first level of the approved AI ladder: asking well, inspecting the answer, and retaining the surgeon's judgment.
+
+\subsection{Learning objectives and research questions}
+
+After reading this report, the reader should be able to:
+\begin{enumerate}
+  \item Match a common orthopedic task to a reviewable AI-assisted artifact and the evidence actually available for that use.
+  \item Construct a prompt that states the audience, allowed source, output structure, uncertainty, and review question.
+  \item Explain how a multi-step prompt chain exposes errors and why self-critique does not replace independent verification.
+  \item Design a resident exercise that records reasoning before and after AI while distinguishing educational aims from measured outcomes.
+  \item Audit a generated claim and citation against an original paper or guideline before using it in teaching, writing, or care.
+\end{enumerate}
+
+\subsection{Audience and relation to orthopedic work}
+
+The intended reader is an orthopedic surgeon, resident, or clinical researcher new to practical AI. The recurring example is a \emph{synthetic} knee-osteoarthritis teaching request. It illustrates source extraction and claim checking without providing patient-specific treatment advice. The relevant AAOS guideline has an explicit target population and exclusions, so even an apparently simple summary requires attention to scope~\cite{aaos2021kneeoa}. A journal-club agenda, a case-conference outline, and an abstract language edit are also suitable examples of bounded text work, although this report does not claim that the exact workflows improve clinical outcomes.
+
+\subsection{Scope and conventions}
+
+Only original studies and official organizational or product documents supply factual claims. Time-sensitive product descriptions and guideline-index statements carry \chk; the date records when the source was checked, not an assurance of future availability. All case details and draft prompts in this report are synthetic. Privacy, consent, institutional permission, and legal obligations are treated in the separate Responsible AI report. A published model result is reported with its denominator, task, and evaluation condition wherever the source notes permit. When an original abstract was accessible but full methods or tables were not, the limitation is stated explicitly.
+
+\begin{keytakeaways}
+  \item Ask for a bounded artifact that a clinician can inspect.
+  \item Match each performance figure to its task and denominator.
+  \item Synthetic cases can teach verification without exposing patient data.
+  \item Product and guideline status require a dated source check. \chk
+\end{keytakeaways}
+
+\input{_p1}
+\input{_p2}
+
+\section{Summary}
+\label{sec:summary}
+
+Practical Level 1 work begins by choosing a task and a reviewable output. Original orthopedic evaluations support cautious use of generated drafts and educational material, while also documenting omissions, misleading patient information, and variable guideline concordance. None of these results transfers directly to every model, prompt, or patient encounter~\cite{caterson2024application,dagher2024guidelines,nassar2026blinded}.
+
+Prompt design makes the requested artifact and evidence boundary explicit. A six-field template can help a reviewer locate missing information, but the source study on osteoarthritis recommendation strength found that prompt ranking changed with model configuration. A longer or more elaborate prompt is not a substitute for the original source~\cite{wang2024prompt,openai2026prompt}.
+
+Prompt chaining creates inspectable intermediate products. The proposed orthopedic six-stage sequence borrows the principle of independent checking from nonclinical Chain-of-Verification research; its full clinical effect has not been measured. A resident's ``think first'' sequence likewise offers a faculty-visible rationale before AI suggestions arrive, but it remains a teaching design rather than an established orthopedic outcome intervention~\cite{dhuliawala2023verification,gan2024integrating,goh2024diagnostic}.
+
+Finally, a claim audit checks both whether a cited source exists and whether it supports the exact sentence. The orthopedic hip-fracture citation study found high apparent clarity alongside fabricated and miscited references. The responsible Level 1 endpoint is therefore a clinician's reasoned conclusion with traceable evidence and stated uncertainty~\cite{mccavitt2026hip,aaos2021hipfx}.
+
+\begin{keytakeaways}
+  \item Prompt quality improves inspectability; it does not certify truth.
+  \item Evidence from one configuration stays attached to that configuration.
+  \item Intermediate AI outputs require source-linked human review.
+  \item Independent clinical reasoning remains visible before and after AI.
+  \item Final claims trace to original studies and guidelines.
+\end{keytakeaways}
+
+\bibliography{refs}
+
+\end{document}

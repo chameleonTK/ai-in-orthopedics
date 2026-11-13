@@ -1,0 +1,293 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{World Health Organization}(2021)]{who2021governance}
+{World Health Organization}.
+\newblock Ethics and governance of artificial intelligence for health, 2021.
+\newblock URL \url{https://www.who.int/publications/i/item/9789240029200}.
+
+\bibitem[{World Health Organization}(2024)]{who2024multimodal}
+{World Health Organization}.
+\newblock Ethics and governance of artificial intelligence for health: Guidance
+  on large multi-modal models, 2024.
+\newblock URL
+  \url{https://iris.who.int/bitstream/handle/10665/375579/9789240084759-eng.pdf}.
+
+\bibitem[{National Institute of Standards and
+  Technology}(2023{\natexlab{a}})]{nist2023airmf}
+{National Institute of Standards and Technology}.
+\newblock {AI} risk management framework core, 2023{\natexlab{a}}.
+\newblock URL \url{https://airc.nist.gov/airmf-resources/airmf/5-sec-core/}.
+
+\bibitem[{Government of Thailand}(2019)]{government2019pdpa}
+{Government of Thailand}.
+\newblock Personal data protection act, b.e. 2562 (2019), 2019.
+\newblock URL \url{https://ratchakitcha.soc.go.th/documents/17082307.pdf}.
+
+\bibitem[{World Medical Association}(2024)]{wma2024helsinki}
+{World Medical Association}.
+\newblock {WMA} declaration of helsinki: Ethical principles for medical
+  research involving human participants, 2024.
+\newblock URL
+  \url{https://www.wma.net/policies-post/wma-declaration-of-helsinki/}.
+
+\bibitem[{World Medical Association}(2025)]{wma2025ai}
+{World Medical Association}.
+\newblock {WMA} statement on artificial and augmented intelligence in medical
+  care, 2025.
+\newblock URL
+  \url{https://www.wma.net/policies-post/wma-statement-on-artificial-and-augmented-intelligence-in-medical-care/}.
+
+\bibitem[Garfinkel et~al.(2023)Garfinkel, Guttman, Near, Dajani, and
+  Singer]{garfinkel2023deidentifying}
+Simson Garfinkel, Barbara Guttman, Joseph Near, Aref Dajani, and Phyllis
+  Singer.
+\newblock De-identifying government datasets: Techniques and governance.
+\newblock Special Publication 800-188, National Institute of Standards and
+  Technology, 2023.
+\newblock URL \url{https://csrc.nist.gov/pubs/sp/800/188/final}.
+
+\bibitem[{DICOM Standards Committee}(2026)]{dicom2026confidentiality}
+{DICOM Standards Committee}.
+\newblock {DICOM} ps3.15 2026d: Attribute confidentiality profiles (normative),
+  2026.
+\newblock URL
+  \url{https://dicom.nema.org/Medical/Dicom/current/output/chtml/part15/chapter_E.html}.
+
+\bibitem[Patel et~al.(2023)Patel, Provenzano, and Loew]{patel2023anonymization}
+Rahil Patel, Destie Provenzano, and Murray Loew.
+\newblock Anonymization and validation of three-dimensional volumetric
+  renderings of computed tomography data using commercially available
+  {T1}-weighted magnetic resonance imaging-based algorithms.
+\newblock \emph{Journal of Medical Imaging}, 10\penalty0 (6):\penalty0 066501,
+  2023.
+\newblock \doi{10.1117/1.JMI.10.6.066501}.
+\newblock URL \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC10704182/}.
+
+\bibitem[{American Academy of Orthopaedic
+  Surgeons}(2021)]{aaos2021hipfractures}
+{American Academy of Orthopaedic Surgeons}.
+\newblock Management of hip fractures in older adults: Evidence-based clinical
+  practice guideline, 2021.
+\newblock URL
+  \url{https://new.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf}.
+
+\bibitem[{International Committee of Medical Journal
+  Editors}(2026{\natexlab{a}})]{icmje2026references}
+{International Committee of Medical Journal Editors}.
+\newblock Preparing for submission: References, 2026{\natexlab{a}}.
+\newblock URL
+  \url{https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html}.
+
+\bibitem[{International Committee of Medical Journal
+  Editors}(2026{\natexlab{b}})]{icmje2026ai}
+{International Committee of Medical Journal Editors}.
+\newblock Use of artificial intelligence by authors, 2026{\natexlab{b}}.
+\newblock URL
+  \url{https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html}.
+
+\bibitem[Gravel et~al.(2023)Gravel, D'Amours-Gravel, and
+  Osmanlliu]{gravel2023fake}
+Jocelyn Gravel, Madeleine D'Amours-Gravel, and Esli Osmanlliu.
+\newblock Learning to fake it: Limited responses and fabricated references
+  provided by {ChatGPT} for medical questions.
+\newblock \emph{Mayo Clinic Proceedings: Digital Health}, 1\penalty0
+  (3):\penalty0 226--234, 2023.
+\newblock \doi{10.1016/j.mcpdig.2023.05.004}.
+\newblock URL
+  \url{https://rcastoragev2.blob.core.windows.net/3c08c3760d4033f8b44b557f0694fe05/main.PMC11975740.pdf}.
+
+\bibitem[McCavitt et~al.(2026)McCavitt, Shabani, Mulakaluri, Dhandi, Duong, and
+  Patterson]{mccavitt2026miscites}
+David McCavitt, Soroush Shabani, Ashley Mulakaluri, Sahil Dhandi, Andrew Duong,
+  and Joseph~T. Patterson.
+\newblock {ChatGPT-4o} mini fabricates and miscites evidence for american
+  academy of orthopaedic surgeons hip fracture clinical practice guidelines.
+\newblock \emph{JBJS Open Access}, page e25.00225, 2026.
+\newblock \doi{10.2106/JBJS.OA.25.00225}.
+\newblock URL \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC12854652/}.
+
+\bibitem[Bhattacharyya et~al.(2023)Bhattacharyya, Miller, Bhattacharyya, and
+  Miller]{bhattacharyya2023fabricated}
+Mehul Bhattacharyya, Valerie~M. Miller, Debjani Bhattacharyya, and Larry~E.
+  Miller.
+\newblock High rates of fabricated and inaccurate references in
+  {ChatGPT}-generated medical content.
+\newblock \emph{Cureus}, 15\penalty0 (5):\penalty0 e39238, 2023.
+\newblock \doi{10.7759/cureus.39238}.
+\newblock URL
+  \url{https://www.cureus.com/articles/158289-high-rates-of-fabricated-and-inaccurate-references-in-chatgpt-generated-medical-content.pdf}.
+
+\bibitem[Schwartzman et~al.(2025)Schwartzman, Shaath, Kerr, Green, and
+  Haidukewych]{schwartzman2025unreliable}
+Jonathan~D. Schwartzman, M.~Kareem Shaath, Matthew~S. Kerr, Cody~C. Green, and
+  George~J. Haidukewych.
+\newblock {ChatGPT} is an unreliable source of peer-reviewed information for
+  common total knee and hip arthroplasty patient questions.
+\newblock \emph{Advances in Orthopedics}, page 5534704, 2025.
+\newblock \doi{10.1155/aort/5534704}.
+\newblock URL
+  \url{https://onlinelibrary.wiley.com/doi/abs/10.1155/aort/5534704}.
+
+\bibitem[Goddard et~al.(2014)Goddard, Roudsari, and
+  Wyatt]{goddard2014automation}
+Kate Goddard, Abdul Roudsari, and Jeremy~C. Wyatt.
+\newblock Automation bias: empirical results assessing influencing factors.
+\newblock \emph{International Journal of Medical Informatics}, 83\penalty0
+  (5):\penalty0 368--375, 2014.
+\newblock \doi{10.1016/j.ijmedinf.2014.01.001}.
+\newblock URL \url{https://pubmed.ncbi.nlm.nih.gov/24581700/}.
+
+\bibitem[{National Institute of Standards and
+  Technology}(2023{\natexlab{b}})]{nist2023interaction}
+{National Institute of Standards and Technology}.
+\newblock {AI} risk management framework, appendix c: {AI} risk management and
+  human-{AI} interaction, 2023{\natexlab{b}}.
+\newblock URL
+  \url{https://airc.nist.gov/airmf-resources/airmf/appendices/app-c-ai-risk-management-and-human-ai-interaction/}.
+
+\bibitem[K{\"u}cking et~al.(2024)K{\"u}cking, H{\"u}bner, Przysucha, Hannemann,
+  Kutza, Moelleken, Erfurt-Berge, Dissemond, Babitsch, and
+  Busch]{kucking2024automation}
+Florian K{\"u}cking, Ursula H{\"u}bner, Mareike Przysucha, Niels Hannemann,
+  Jan-Oliver Kutza, Maurice Moelleken, Cornelia Erfurt-Berge, Joachim
+  Dissemond, Birgit Babitsch, and Dorothee Busch.
+\newblock Automation bias in {AI}-decision support: Results from an empirical
+  study.
+\newblock \emph{Studies in Health Technology and Informatics}, 317:\penalty0
+  298--304, 2024.
+\newblock \doi{10.3233/SHTI240871}.
+\newblock URL \url{https://journals.sagepub.com/doi/pdf/10.3233/SHTI240871}.
+
+\bibitem[Gaube et~al.(2021)Gaube, Suresh, Raue, Merritt, Berkowitz, Lermer,
+  Coughlin, Guttag, Colak, and Ghassemi]{gaube2021advice}
+Susanne Gaube, Harini Suresh, Martina Raue, Alexander Merritt, Seth~J.
+  Berkowitz, Eva Lermer, Joseph~F. Coughlin, John~V. Guttag, Errol Colak, and
+  Marzyeh Ghassemi.
+\newblock Do as {AI} say: susceptibility in deployment of clinical
+  decision-aids.
+\newblock \emph{npj Digital Medicine}, 4:\penalty0 31, 2021.
+\newblock \doi{10.1038/s41746-021-00385-9}.
+\newblock URL \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC7896064/}.
+
+\bibitem[Jabbour et~al.(2023)Jabbour, Fouhey, Shepard, Valley, Kazerooni,
+  Banovic, Wiens, and Sjoding]{jabbour2023impact}
+Sarah Jabbour, David Fouhey, Stephanie Shepard, Thomas~S. Valley, Ella~A.
+  Kazerooni, Nikola Banovic, Jenna Wiens, and Michael~W. Sjoding.
+\newblock Measuring the impact of {AI} in the diagnosis of hospitalized
+  patients: A randomized clinical vignette survey study.
+\newblock \emph{JAMA}, 330\penalty0 (23):\penalty0 2275--2284, 2023.
+\newblock \doi{10.1001/jama.2023.22295}.
+\newblock URL \url{https://jamanetwork.com/journals/jama/fullarticle/2812908/}.
+
+\bibitem[Goh et~al.(2024)Goh, Gallo, Hom, Strong, Weng, Kerman,
+  et~al.]{goh2024reasoning}
+Ethan Goh, Robert Gallo, Jason Hom, Eric Strong, Yingjie Weng, Hannah Kerman,
+  et~al.
+\newblock Large language model influence on diagnostic reasoning: A randomized
+  clinical trial.
+\newblock \emph{JAMA Network Open}, 7\penalty0 (10):\penalty0 e2440969, 2024.
+\newblock \doi{10.1001/jamanetworkopen.2024.40969}.
+\newblock URL
+  \url{https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2825395}.
+
+\bibitem[{World Medical Association}(2022)]{wma2022code}
+{World Medical Association}.
+\newblock {WMA} international code of medical ethics, 2022.
+\newblock URL
+  \url{https://www.wma.net/policies-post/wma-international-code-of-medical-ethics/}.
+
+\bibitem[{International Committee of Medical Journal
+  Editors}(2026{\natexlab{c}})]{icmje2026participants}
+{International Committee of Medical Journal Editors}.
+\newblock Protection of research participants, 2026{\natexlab{c}}.
+\newblock URL
+  \url{https://www.icmje.org/recommendations/browse/roles-and-responsibilities/protection-of-research-participants.html}.
+
+\bibitem[{International Committee of Medical Journal
+  Editors}(2026{\natexlab{d}})]{icmje2026roles}
+{International Committee of Medical Journal Editors}.
+\newblock Defining the role of authors and contributors, 2026{\natexlab{d}}.
+\newblock URL
+  \url{https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html}.
+
+\bibitem[{World Health Organization}(2026)]{who2026ethics}
+{World Health Organization}.
+\newblock Artificial intelligence-related health research: ethics review and
+  oversight, 2026.
+\newblock URL \url{https://www.who.int/publications/i/item/9789240124073}.
+
+\bibitem[{Personal Data Protection Committee of
+  Thailand}(2024)]{pdpc2024erasure}
+{Personal Data Protection Committee of Thailand}.
+\newblock Notification on criteria for erasure, destruction, or anonymization
+  of personal data, b.e. 2567.
+\newblock
+  \href{https://www.mdes.go.th/law/detail/8511-\%E0\%B8\%9B\%E0\%B8\%A3\%E0\%B8\%B0\%E0\%B8\%81\%E0\%B8\%B2\%E0\%B8\%A8\%E0\%B8\%84\%E0\%B8\%93\%E0\%B8\%B0\%E0\%B8\%81\%E0\%B8\%A3\%E0\%B8\%A3\%E0\%B8\%A1\%E0\%B8\%81\%E0\%B8\%B2\%E0\%B8\%A3\%E0\%B8\%84\%E0\%B8\%B8\%E0\%B9\%89\%E0\%B8\%A1\%E0\%B8\%84\%E0\%B8\%A3\%E0\%B8\%AD\%E0\%B8\%87\%E0\%B8\%82\%E0\%B9\%89\%E0\%B8\%AD\%E0\%B8\%A1\%E0\%B8\%B9\%E0\%B8\%A5\%E0\%B8\%AA\%E0\%B9\%88\%E0\%B8\%A7\%E0\%B8\%99\%E0\%B8\%9A\%E0\%B8\%B8\%E0\%B8\%84\%E0\%B8\%84\%E0\%B8\%A5-\%E0\%B9\%80\%E0\%B8\%A3\%E0\%B8\%B7\%E0\%B9\%88\%E0\%B8\%AD\%E0\%B8\%87-\%E0\%B8\%AB\%E0\%B8\%A5\%E0\%B8\%B1\%E0\%B8\%81\%E0\%B9\%80\%E0\%B8\%81\%E0\%B8\%93\%E0\%B8\%91\%E0\%B9\%8C\%E0\%B9\%83\%E0\%B8\%99\%E0\%B8\%81\%E0\%B8\%B2\%E0\%B8\%A3\%E0\%B8\%A5\%E0\%B8\%9A\%E0\%B8\%AB\%E0\%B8\%A3\%E0\%B8\%B7\%E0\%B8\%AD\%E0\%B8\%97\%E0\%B8\%B3\%E0\%B8\%A5\%E0\%B8\%B2\%E0\%B8\%A2-\%E0\%B8\%AB\%E0\%B8\%A3\%E0\%B8\%B7\%E0\%B8\%AD\%E0\%B8\%97\%E0\%B8\%B3\%E0\%B9\%83\%E0\%B8\%AB\%E0\%B9\%89\%E0\%B8\%82\%E0\%B9\%89\%E0\%B8\%AD\%E0\%B8\%A1\%E0\%B8\%B9\%E0\%B8\%A5\%E0\%B8\%AA\%E0\%B9\%88\%E0\%B8\%A7\%E0\%B8\%99\%E0\%B8\%9A\%E0\%B8\%B8\%E0\%B8\%84\%E0\%B8\%84\%E0\%B8\%A5\%E0\%B9\%80\%E0\%B8\%9B\%E0\%B9\%87\%E0\%B8\%99\%E0\%B8\%82\%E0\%B9\%89\%E0\%B8\%AD\%E0\%B8\%A1\%E0\%B8\%B9\%E0\%B8\%A5\%E0\%B8\%97\%E0\%B8\%B5\%E0\%B9\%88\%E0\%B9\%84\%E0\%B8\%A1\%E0\%B9\%88\%E0\%B8\%AA\%E0\%B8\%B2\%E0\%B8\%A1\%E0\%B8\%B2\%E0\%B8\%A3\%E0\%B8\%96\%E0\%B8\%A3\%E0\%B8\%B0\%E0\%B8\%9A\%E0\%B8\%B8\%E0\%B8\%95\%E0\%B8\%B1\%E0\%B8\%A7\%E0\%B8\%9A\%E0\%B8\%B8\%E0\%B8\%84\%E0\%B8\%84\%E0\%B8\%A5\%E0\%B8\%97\%E0\%B8\%B5\%E0\%B9\%88\%E0\%B9\%80\%E0\%B8\%9B\%E0\%B9\%87\%E0\%B8\%99\%E0\%B9\%80\%E0\%B8\%88\%E0\%B9\%89\%E0\%B8\%B2\%E0\%B8\%82\%E0\%B8\%AD\%E0\%B8\%87\%E0\%B8\%82\%E0\%B9\%89\%E0\%B8\%AD\%E0\%B8\%A1\%E0\%B8\%B9\%E0\%B8\%A5\%E0\%B8\%AA\%E0\%B9\%88\%E0\%B8\%A7\%E0\%B8\%99\%E0\%B8\%9A\%E0\%B8\%B8\%E0\%B8\%84\%E0\%B8\%84\%E0\%B8\%A5\%E0\%B9\%84\%E0\%B8\%94\%E0\%B9\%89-\%E0\%B8\%9E-\%E0\%B8\%A8--\%E0\%B9\%92\%E0\%B9\%95\%E0\%B9\%96\%E0\%B9\%97}{MDES-hosted
+  original Gazette PDF}, 2024.
+
+\bibitem[{Ministry of Digital Economy and Society of
+  Thailand}(2026)]{mdes2026pdpaindex}
+{Ministry of Digital Economy and Society of Thailand}.
+\newblock Personal data protection laws and subordinate regulations, 2026.
+\newblock URL \url{https://mdes.go.th/law/128}.
+
+\bibitem[{Personal Data Protection Committee of
+  Thailand}(2023{\natexlab{a}})]{pdpc2023research}
+{Personal Data Protection Committee of Thailand}.
+\newblock Notification on appropriate safeguards for personal data collection
+  for research or statistics under sections 24(1) and 26(5)(d), b.e. 2566,
+  2023{\natexlab{a}}.
+\newblock URL \url{https://ratchakitcha.soc.go.th/documents/16521.pdf}.
+
+\bibitem[{Personal Data Protection Committee of
+  Thailand}(2022{\natexlab{a}})]{pdpc2022security}
+{Personal Data Protection Committee of Thailand}.
+\newblock Notification on security measures of personal data controllers, b.e.
+  2565, 2022{\natexlab{a}}.
+\newblock URL \url{https://www.mdes.go.th/law/detail/5653}.
+
+\bibitem[{Personal Data Protection Committee of
+  Thailand}(2022{\natexlab{b}})]{pdpc2022breach}
+{Personal Data Protection Committee of Thailand}.
+\newblock Notification on criteria and procedures for personal data breach
+  notification, b.e. 2565, 2022{\natexlab{b}}.
+\newblock URL \url{https://www.mdes.go.th/law/detail/6336}.
+
+\bibitem[{Personal Data Protection Committee of
+  Thailand}(2023{\natexlab{b}})]{pdpc2023transfer28}
+{Personal Data Protection Committee of Thailand}.
+\newblock Notification on protection of personal data transferred abroad under
+  section 28, b.e. 2566, 2023{\natexlab{b}}.
+\newblock URL
+  \url{https://infocenter.oic.go.th/FILEWEB/CABINFOCENTER23/DRAWER073/GENERAL/DATA0001/00001390.PDF}.
+
+\bibitem[{Personal Data Protection Committee of
+  Thailand}(2023{\natexlab{c}})]{pdpc2023transfer29}
+{Personal Data Protection Committee of Thailand}.
+\newblock Notification on protection of personal data transferred abroad under
+  section 29, b.e. 2566.
+\newblock
+  \href{https://hrec.medicine.psu.ac.th/upload/original/25_Dec_2023_\%E0\%B8\%9B\%E0\%B8\%A3\%E0\%B8\%B0\%E0\%B8\%81\%E0\%B8\%B2\%E0\%B8\%A8\%E0\%B8\%84\%E0\%B8\%93\%E0\%B8\%B0\%E0\%B8\%81\%E0\%B8\%A3\%E0\%B8\%A3\%E0\%B8\%A1\%E0\%B8\%81\%E0\%B8\%B2\%E0\%B8\%A3\%E0\%B8\%84\%E0\%B8\%B8\%E0\%B9\%89\%E0\%B8\%A1\%E0\%B8\%84\%E0\%B8\%A3\%E0\%B8\%AD\%E0\%B8\%87\%E0\%B8\%82\%E0\%B9\%89\%E0\%B8\%AD\%E0\%B8\%A1\%E0\%B8\%B9\%E0\%B8\%A5\%E0\%B8\%AA\%E0\%B9\%88\%E0\%B8\%A7\%E0\%B8\%99\%E0\%B8\%9A\%E0\%B8\%B8\%E0\%B8\%84\%E0\%B8\%84\%E0\%B8\%A5.pdf}{PSU-hosted
+  original Gazette PDF}, 2023{\natexlab{c}}.
+
+\bibitem[{World Health Organization}(2023)]{who2023regulatory}
+{World Health Organization}.
+\newblock Regulatory considerations on artificial intelligence for health,
+  2023.
+\newblock URL \url{https://www.who.int/publications/i/item/9789240078871}.
+
+\bibitem[Autio et~al.(2024)Autio, Schwartz, Dunietz, Jain, Stanley, Tabassi,
+  Hall, and Roberts]{autio2024genai}
+Chloe Autio, Reva Schwartz, Jesse Dunietz, Shomik Jain, Martin Stanley, Elham
+  Tabassi, Patrick Hall, and Kamie Roberts.
+\newblock Artificial intelligence risk management framework: Generative
+  artificial intelligence profile.
+\newblock NIST AI 600-1, National Institute of Standards and Technology, 2024.
+\newblock URL \url{https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf}.
+
+\end{thebibliography}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[node distance=.62cm and .72cm]
+  \node[rr/box,text width=2.25cm,align=center] (patient) {Patient\\and all episodes};
+  \node[rr/box,text width=2.25cm,align=center,right=of patient] (exam) {Examinations\\and views};
+  \node[rr/accentbox,text width=2.15cm,align=center,right=of exam] (split) {One partition\\per patient};
+  \node[rr/box,text width=2.1cm,align=center,right=of split] (test) {Locked test or\\external site};
+  \draw[rr/arrow] (patient) -- (exam);
+  \draw[rr/arrow] (exam) -- (split);
+  \draw[rr/arrow] (split) -- (test);
+  \node[below=.52cm of exam,font=\footnotesize,text=rrgray,align=center] {Threshold tuning stays outside the final test};
+\end{tikzpicture}

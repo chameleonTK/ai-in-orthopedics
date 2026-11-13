@@ -1,0 +1,45 @@
+% Report -- Building and Checking Orthopedic Prototypes
+% Compile:  latexmk -xelatex main.tex      (clean: latexmk -c)
+\documentclass[a4paper,12pt]{article}
+\usepackage[english]{../../_shared/latex/rr}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{decorations.pathreplacing}
+
+\rrsetshorttitle{Orthopedic Prototypes}
+\rrsetauthor{}
+\rrsetorg{}
+\rrsetaccessdate{8 November 2026}
+
+% ---------------------------------------------------------------------------
+% Local helpers
+% ---------------------------------------------------------------------------
+\newcommand{\chk}{(verified Nov 2026)}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ra}{\,$\rightarrow$\,}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\tikzset{stage/.style={rr/box, text width=2.7cm, minimum height=1.15cm, font=\small, align=center},
+  smallstage/.style={rr/box, text width=2.1cm, minimum height=1cm, font=\footnotesize, align=center},
+  gatestage/.style={rr/accentbox, text width=2.7cm, minimum height=1.15cm, font=\small, align=center}}
+
+\begin{document}
+
+\rrtitle{Level 5 --- PROTOTYPE}{Building and Checking Orthopedic Prototypes}{From a working demonstration to evidence that a tool is fit for its intended use}
+
+\begin{abstract}
+AI-assisted coding can make an orthopedic workflow idea executable quickly, but a working screen does not establish that the underlying clinical rule, data flow, or user interaction is correct. This report examines six linked questions: what current coding and app-building tools actually provide; how a clinician can turn a problem into testable requirements; which orthopedic administrative and educational ideas suit a narrowly bounded prototype; how scores, patient-reported measures, case report forms, and dashboards should trace to authoritative definitions; how to test logic, usability, security, and clinical validity as distinct properties; and what evidence an engineering and governance team needs before considering patient-facing use. The evidence includes official product documentation, original studies of medical calculation errors and orthopedic outcome measures, international software-as-a-medical-device principles, and current United States guidance used only as a jurisdiction-specific example. A synthetic follow-up scheduler and a published PROMIS scoring fixture make the distinctions concrete without using patient data. The central conclusion is that a prototype is useful when it exposes assumptions early and makes them testable. Its readiness for clinical use depends on separately specified intended use, verified implementation, evidence in the target population, secure data handling, and human review. Product capabilities and regulatory status are dated to the stated access period; local institutional and Thai regulatory decisions remain outside this report.
+\end{abstract}
+\rrkeywords{orthopedics, AI-assisted coding, prototype, PROM, clinical validation, software safety}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{_p1}
+\input{_p2}
+
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,21 @@
+{
+  "roles": {
+    "primary": "127CA4",
+    "accent": "112A3C",
+    "muted": "586C74",
+    "take": "0E7C66",
+    "note": "3B5BA9",
+    "warn": "C77700",
+    "codebg": "F3F7F9",
+    "ink": "1F2D33"
+  },
+  "notes": [
+    "note changed to 3B5BA9 because the default is too close to primary or accent",
+    "take set by the user: 0E7C66",
+    "note set by the user: 3B5BA9",
+    "warn set by the user: C77700",
+    "muted set by the user: 586C74",
+    "ink set by the user: 1F2D33",
+    "codebg set by the user: F3F7F9"
+  ]
+}

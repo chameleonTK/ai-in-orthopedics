@@ -1,0 +1,151 @@
+\section{Data and ground truth: clinical question, dataset origin, annotation protocols, reference standards, and sufficient sample coverage}
+\label{sec:data}
+
+A dataset does not become clinically representative because it contains many images. Its denominator must describe who could have entered the intended workflow, which examinations were excluded, and which images were actually analyzed. The relevant unit may be the patient, examination, radiographic view, or lesion; mixing those units changes both independence and the apparent prevalence of the target. The IMDRF Good Machine Learning Practice principles ask developers to define intended use and risk, represent relevant patient and input characteristics, separate development and test data, and use a fit-for-purpose reference standard. They are development guidance, not proof that any named orthopedic model meets them~\cite{imdrf2025gmlp}.\chk
+
+\begin{definition}{Reference standard}
+The documented process used to decide the target label against which a model is evaluated. It may involve experts, follow-up imaging, records, and adjudication; it can contain uncertainty and must match the claimed task~\cite{tejani2024claim,sounderajah2025stard}.
+\end{definition}
+
+For a proposed wrist-fracture aid, the eligibility rule should describe the emergency population, films and views, timing, hardware and cast handling, and the question that the on-call clinician is answering. A study focused on visible fracture presence is not automatically a study of fractures that require immediate action. CLAIM 2024 and STARD-AI ask for population, setting, acquisition, target, threshold, indeterminate output, sample rationale, and reference method. Those reporting items make the claim auditable but cannot repair a poor sample after collection~\cite{tejani2024claim,sounderajah2025stard}.
+
+\subsection{Origin, representation, and the denominator}
+
+Useful provenance records include the patient and examination identifier, anatomical region, projection, date range, site, scanner or acquisition device, care setting, disease severity, age and other relevant mix, and reasons for exclusion. The team should count how often the model cannot process an eligible examination. In the THA registry study, roughly one quarter of the original DICOM files were excluded as irrelevant or corrupt before appearance classification; that selection is essential context for the final accuracy claim~\cite{rouzrokh2022registry}. In the distal-radius study, low-quality images and certain other fractures were excluded, so the reported external test is not an all-comers emergency queue~\cite{oudenijhuis2025radius}.
+
+The STANDING Together recommendations ask dataset creators to document who is represented, how people are represented, and how data are used. A local orthopedic coverage table could therefore cross anatomy or KL grade with age, sex, implant/cast status, view, site, device, image quality, and time period. Those rows need counts and reasons, not only a list of group names. A scarce but clinically consequential subtype may need deliberate sampling for evaluation even if its prevalence is low in development data~\cite{standing2023recommendations,imdrf2025gmlp}. The proposed table is a planning device, not a statement that such a local dataset exists.
+
+\subsection{Annotation, adjudication, and label uncertainty}
+
+The reference should be written before model outputs are examined. An annotation protocol specifies the target, examples of borderline cases, reader qualifications, available clinical context, blinding, disagreement handling, and whether follow-up information is allowed. In Vaattovaara and colleagues' knee study, four readers independently supplied KL grades and a rounded mean became the consensus. This is an explicit reference rule, but not a biological truth about cartilage or future disability~\cite{vaattovaara2025knee}. For fractures, the label could be radiographic visibility, a later CT-confirmed finding, or a finding requiring a change in management; those endpoints need separate names and evidence.
+
+Ruitenbeek and colleagues offer a more detailed example. At three European hospitals they sampled 500 consecutive eligible emergency cases per site and used a fixed fracture-detector threshold. A musculoskeletal radiologist and site researcher annotated independently, with a second experienced radiologist adjudicating discordance. Adjudication was required for 171, 111, and 133 of the 500 cases by site. Follow-up CT or MRI reports existed for only 155 of the 1,500 cases and changed three reference labels. That denominator makes the reference stronger than an unexplained single-reader label, while also showing why it is not equivalent to universal cross-sectional imaging confirmation. Casts and hardware near the suspected fracture were excluded before AI processing~\cite{ruitenbeek2026multinational}.
+
+Reference uncertainty should affect the analysis plan, not disappear after a consensus meeting. For example, a radiographic line that two readers call a subtle fracture and a third calls a normal variant may be clinically different from a displaced fracture that every reader sees. A study can predefine an ``uncertain'' category, describe which information adjudicators may use, and separately report performance on the disputed cases. It can also ask whether a model's confident error concentrates in cases where human readers disagree. These are proposed analyses derived from the reference-standard reporting requirements and the adjudication burden observed by Ruitenbeek and colleagues; the cited paper does not establish that such stratification improves care~\cite{tejani2024claim,sounderajah2025stard,ruitenbeek2026multinational}. If a follow-up scan is available only for selected difficult patients, that scan cannot be treated as a uniformly applied gold standard. The verification pathway itself must be described, including why those patients received additional imaging and how the rest were labeled~\cite{ruitenbeek2026multinational}.
+
+Coverage also depends on the model's unit of output. A per-image classifier may appear to have many observations when several views came from the same examination. Conversely, a patient-level triage system may need an explicit rule for aggregating conflicting views. The dataset description should therefore state whether one score belongs to a frame, a view, an examination, or a patient, and preserve that unit in the error table and confidence interval. It should count cases with no image of adequate quality as part of the intended pathway rather than silently narrowing the population after testing~\cite{tejani2024claim,sounderajah2025stard,imdrf2025gmlp}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{A dataset record should link the intended decision to eligibility, reference labels, independence, and coverage before a model score is interpreted. This is a proposed checklist adapted from~\cite{tejani2024claim,sounderajah2025stard,imdrf2025gmlp}.}
+\label{tab:data-record}
+\begin{tabularx}{\linewidth}{@{}P{2.4cm}Y Y@{}}\toprule
+\textbf{Record} & \textbf{Question to answer} & \textbf{Failure if omitted} \\ \midrule
+Intended use & Which patient, clinician, time, output, and decision? & A metric may be matched to the wrong clinical task. \\
+Eligibility and source & Which sites, dates, views, devices, exclusions, and no-output cases? & A selected denominator masquerades as all-comers care. \\
+Reference process & Who labels, with what information, blinding, and adjudication? & Disagreement and uncertain targets disappear. \\
+Partitions & Are patients and sites separated before tuning and testing? & Related images leak into supposedly independent tests. \\
+Coverage & Which anatomy, severity, demographic, device, and time cells are represented? & A strong mean conceals weak critical subgroups. \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Independent partitions and leakage}
+
+An examination can contain multiple views, and a patient can contribute serial examinations. If related images enter both training and test sets, the test may reward recognition of patient- or acquisition-specific features rather than generalizable disease signals. CLAIM explicitly calls for patient-level or higher disjointness, and Bradshaw and colleagues explain why model selection, threshold choice, and final testing must use separate data. An external site is a stronger shift test than a random image split, though still only for the sampled site and time~\cite{tejani2024claim,bradshaw2023crossvalidation,imdrf2025gmlp}.
+
+The leakage mechanism has been demonstrated outside orthopedics. Yagis and colleagues found large accuracy inflation when brain-MRI slices rather than subjects were split across folds; one randomly labeled set appeared roughly 96\% accurate under slice splitting but 50\% under subject splitting. This is not a numerical forecast for orthopedic radiographs, but it makes the independence problem concrete~\cite{yagis2021leakage}. Figure~\ref{fig:partition} shows the proposed unit of separation for a multi-view fracture examination.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=.62cm and .72cm]
+  \node[rr/box,text width=2.25cm,align=center] (patient) {Patient\\and all episodes};
+  \node[rr/box,text width=2.25cm,align=center,right=of patient] (exam) {Examinations\\and views};
+  \node[rr/accentbox,text width=2.15cm,align=center,right=of exam] (split) {One partition\\per patient};
+  \node[rr/box,text width=2.1cm,align=center,right=of split] (test) {Locked test or\\external site};
+  \draw[rr/arrow] (patient) -- (exam);
+  \draw[rr/arrow] (exam) -- (split);
+  \draw[rr/arrow] (split) -- (test);
+  \node[below=.52cm of exam,font=\footnotesize,text=rrgray,align=center] {Threshold tuning stays outside the final test};
+\end{tikzpicture}
+\caption{A synthetic multi-view examination is grouped at patient level before partitioning, and the final test is kept independent of threshold tuning. Conceptual diagram, not to scale. Adapted from~\cite{tejani2024claim,bradshaw2023crossvalidation}.}
+\label{fig:partition}
+\end{figure}
+
+A synthetic development protocol would freeze eligibility, describe PA/lateral/oblique wrist views, specify clinician-read reference categories, and reserve all images from a patient in one partition. It would count cast and implant cases rather than silently remove them. It would prespecify a later external site and a clinically meaningful hard-case analysis. These are design recommendations from the cited reporting and development guidance; they are not a claim that a local hospital has approved or run the protocol~\cite{tejani2024claim,sounderajah2025stard,imdrf2025gmlp}.
+
+\begin{keytakeaways}
+\item Define the decision and unit of analysis before collection.
+\item Document exclusions, no-output cases, and subgroup coverage.
+\item A reference standard is an auditable judgment, not infallible truth.
+\item Keep every patient's related images in one partition.
+\item External testing represents only its sampled setting.
+\end{keytakeaways}
+
+\section{Evaluation beyond accuracy: sensitivity, specificity, predictive values, calibration, subgroup performance, failure cases, and dataset shift}
+\label{sec:evaluation}
+
+An evaluation report should identify the threshold and the error directions that matter to the intended user. For a binary fracture detector, the patient-level two-by-two table gives true positives, false negatives, false positives, and true negatives against a fixed reference. Sensitivity is $TP/(TP+FN)$ and specificity is $TN/(TN+FP)$. Positive predictive value is $TP/(TP+FP)$ and negative predictive value is $TN/(TN+FN)$. AUC summarizes performance over thresholds; it does not tell an emergency department how many alerts will be false at the chosen threshold. STARD-AI requests the cross-tabulation and uncertainty for an index test, including indeterminate results~\cite{sounderajah2025stard}.
+
+\subsection{A synthetic prevalence calculation}
+
+Table~\ref{tab:synthetic-two-by-two} uses the saved arithmetic in \code{scripts/synthetic\_confusion\_matrix.py} and its raw output. At 10\% prevalence among 1,000 synthetic examinations, 90 true-positive and 90 false-positive results yield 90\% sensitivity and 90\% specificity but only 50\% positive predictive value. At 50\% prevalence, the same sensitivity and specificity yield 90\% positive predictive value. The example is not patient data and says nothing about a particular detector. It demonstrates why an enriched case-control test set cannot supply the expected false-alert burden in a different clinical population~\cite{sounderajah2025stard}.
+
+Choosing an operating point is a clinical as well as a statistical decision. Raising a fracture alert threshold may reduce false-positive prompts while increasing missed fractures; lowering it usually has the opposite effect. A prospective protocol should state which error is more costly, who acts on an alert, and what additional review or imaging it triggers. The selected threshold should be fixed before the final test, with its exact patient-level true-positive and false-positive counts reported. A threshold chosen because it looked favorable on the test set would make the subsequent performance estimate optimistic. These are design implications of STARD-AI's threshold and cross-tabulation items and the independent-test principles in IMDRF guidance~\cite{sounderajah2025stard,imdrf2025gmlp,bradshaw2023crossvalidation}.
+
+The prevalence example also changes how a reader should interpret a ``high NPV.'' If fracture prevalence is low, a high NPV may largely reflect the many patients without the target, even when the missed-fracture count matters clinically. The converse applies in enriched development samples: a positive result may look more trustworthy than it would in the hospital queue. The appropriate report shows both the condition prevalence and the full two-by-two table, not only derived percentages. It also distinguishes whether the target is any radiographic abnormality or an acute finding requiring action; changing that definition changes both prevalence and the meaning of a false alert~\cite{sounderajah2025stard,ruitenbeek2026multinational}.
+
+\begin{table}[htbp]\centering\small
+\caption{With fixed illustrative sensitivity and specificity, predictive values change when the synthetic condition prevalence changes; these are arithmetic examples, not patient estimates. Calculated in \code{scripts/synthetic\_confusion\_matrix.py} and interpreted under~\cite{sounderajah2025stard}.}
+\label{tab:synthetic-two-by-two}
+\begin{tabularx}{.9\linewidth}{@{}P{3.2cm}Y Y@{}}\toprule
+\textbf{Synthetic condition} & \textbf{10\% prevalence} & \textbf{50\% prevalence} \\ \midrule
+TP / FN & 90 / 10 & 450 / 50 \\
+FP / TN & 90 / 810 & 50 / 450 \\
+Sensitivity / specificity & 90\% / 90\% & 90\% / 90\% \\
+PPV / NPV & 50\% / 98.78\% & 90\% / 90\% \\
+\bottomrule\end{tabularx}
+\end{table}
+
+The same metric is not suitable for every output. Grading needs a per-class confusion matrix and an agreement measure that respects ordering; a binary OA threshold cannot speak for grade-1 reliability. A bounding box needs a localization criterion such as intersection over union at a stated threshold. A mask needs overlap measures such as Dice. A measured angle needs error in degrees and a no-output rate. A risk model that emits probabilities needs both discrimination and calibration, because a score of 20\% is actionable only if its probability scale is meaningful in the target population. When a decision threshold triggers care, net benefit or downstream action becomes relevant as well~\cite{vaattovaara2025knee,erne2022alignment,collins2024tripod,tejani2024claim}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Evaluation measures must match the output and the decision rather than being chosen for a single attractive headline number. Adapted from~\cite{tejani2024claim,sounderajah2025stard,collins2024tripod}.}
+\label{tab:metric-by-task}
+\begin{tabularx}{\linewidth}{@{}P{2.15cm}Y Y@{}}\toprule
+\textbf{Output} & \textbf{Core measures} & \textbf{Additional check} \\ \midrule
+Binary detection & Sensitivity, specificity, PPV, NPV at a threshold. & False alerts and missed consequential cases per patient. \\
+Ordinal grade & Per-grade confusion, balanced accuracy, agreement. & Rare extreme grades and reader-reference variability. \\
+Box or mask & Localization criterion, AP/IoU or Dice. & Whether the target outline is useful downstream. \\
+Angle or distance & Absolute error, agreement interval, output rate. & Positioning, hardware, and landmark failure. \\
+Risk probability & Discrimination and calibration. & Threshold utility and subgroup transportability. \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Orthopedic failure patterns hidden by a mean}
+
+Vaattovaara and colleagues' 208-knee external test illustrates a task-definition trap. Five-class balanced accuracy was 0.693 and binary OA balanced accuracy 0.902, but grade-1 sensitivity was 0.372 and grade-0 positive predictive value was 0.227. The binary result answers a broader presence question; it cannot certify early-stage grade assignment. The same study's grade-4 sensitivity of 1.000 rested on only nine reference knees. Small cells need denominators and intervals before they are treated as reassuring~\cite{vaattovaara2025knee}.
+
+Anatomical slices can also matter. Ruitenbeek and colleagues found overall hospital sensitivity around 80--86\% and specificity around 93--96\% for a fixed fracture detector, while wrist/hand/finger sensitivity was 75\% in one hospital and 91\% or 94\% in the other two. The study could not isolate whether case mix, imaging protocol, or other site factors caused the difference. A local adoption decision therefore needs anatomy- and site-specific error review, not only pooled performance~\cite{ruitenbeek2026multinational}. Lenskjold and colleagues horizontally flipped identical bilateral knee images and found 13.6\% changed KL grades in a large consecutive cohort. That controlled perturbation exposes laterality dependence; it is not proof of a patient-outcome harm or of every demographic bias, but it calls for orientation stress tests~\cite{lenskjold2024bias}.
+
+Probability quality may be more consequential than classification accuracy. In a retrospective implant cut-out study with 989 patients and 2.5\% event prevalence, Ben Arie and colleagues reported AUC 0.694, sensitivity 68.0\%, specificity 62.7\%, positive predictive value 4.5\%, and 360 false positives against eight false negatives. The large false-alert burden and poor calibration would be material if such output prompted follow-up imaging or intervention; the study did not test prospective use~\cite{benarie2026cutout}. In a different arthroplasty setting, Belt and colleagues found that 40 of 44 published THA prediction models could not be externally evaluated from their registry because necessary predictors or outcomes were absent, and the few tested models had insufficient calibration. That result concerns published prediction models, not necessarily image AI, but highlights why data availability and calibration must be checked before deployment~\cite{belt2024arthroplasty}. Borgen and colleagues' non-AI fracture-risk equations offer a further example of calibration deterioration across populations, rather than direct evidence about an orthopedic device~\cite{borgen2025frisbee}.
+
+Xing and colleagues' two-center radiograph-quality study shows why component results should be reported separately. In 1,600 AP/lateral knee radiographs, mean segmentation Dice declined from 0.964 internally to 0.936 externally, while landmark pixel errors increased for both AP and lateral views. A later feedback phase was exploratory and cannot be interpreted as a controlled patient-outcome effect. A clinical team would need to decide whether the changed landmark error is acceptable for the angle or positioning decision at hand~\cite{xing2026quality}.
+
+\subsection{Shift, monitoring, and change control}
+
+Dataset shift can arise from prevalence, anatomy, disease severity, view, scanner, image processing, hardware or cast handling, hospital practice, and time. An external test samples some shifts but cannot anticipate all future changes. The IMDRF principles call for clinically relevant testing and ongoing monitoring; TRIPOD+AI similarly asks prediction-model authors to describe data origin, missingness, subgroup performance, and updating. These are process requirements for interpretation, not a guarantee that monitoring will prevent every failure~\cite{imdrf2025gmlp,collins2024tripod}.\chk
+
+Figure~\ref{fig:monitor-loop} shows a proposed monitoring loop. The team would lock model version and threshold, log missing inputs and rejected images, trace later-confirmed false negatives and positives, stratify error by clinically important cells, and appoint a reviewer who can investigate deterioration. A threshold change would use an update set and fresh evaluation, not the final test set. The loop needs clinical override and stop criteria, and its effect would itself need evaluation~\cite{imdrf2025gmlp,sounderajah2025stard,bradshaw2023crossvalidation}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=.55cm and .55cm]
+  \node[rr/box,text width=2.3cm,align=center] (version) {Versioned model\\and threshold};
+  \node[rr/box,text width=2.15cm,align=center,right=of version] (input) {Input and\\output log};
+  \node[rr/box,text width=2.1cm,align=center,right=of input] (action) {Clinician action\\or override};
+  \node[rr/accentbox,text width=2.25cm,align=center,right=of action] (outcome) {Later reference\\and outcome};
+  \node[rr/box,text width=4.65cm,align=center,below=.95cm of input] (review) {Subgroup and drift review with change control};
+  \draw[rr/arrow] (version) -- (input);
+  \draw[rr/arrow] (input) -- (action);
+  \draw[rr/arrow] (action) -- (outcome);
+  \draw[rr/arrow] (outcome.south) |- (review.east);
+  \draw[rr/arrow] (review.west) -| (version.south);
+\end{tikzpicture}
+\caption{A proposed postdeployment loop links versioned outputs to clinician behavior and later outcomes before a change is approved. Conceptual diagram, not to scale. Adapted from~\cite{imdrf2025gmlp,sounderajah2025stard}.}
+\label{fig:monitor-loop}
+\end{figure}
+
+\begin{keytakeaways}
+\item AUC does not state alert burden at a chosen threshold.
+\item Predictive values change with prevalence.
+\item Match each metric to its output and reference.
+\item Audit difficult anatomy, orientation, devices, and subgroups.
+\item External testing and ongoing monitoring answer different questions.
+\end{keytakeaways}

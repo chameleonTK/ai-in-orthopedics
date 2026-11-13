@@ -1,0 +1,171 @@
+\section{Internal and external clinical validation: human-plus-AI performance and effects on actual workflow}
+\label{sec:clinical-validation}
+
+Internal validation tests a fixed model on held-out data from development. External validation challenges it with independent patients, sites, times, or acquisition conditions. Neither asks what a clinician does when the score appears on a screen. A reader experiment tests interpretation with and without AI; a live workflow study additionally observes exposure, overrides, time, further testing, and treatment. A patient-outcome comparison asks whether the full pathway changes patient-relevant consequences. These stages answer increasingly downstream questions and should retain their own endpoints and denominators~\cite{imdrf2025gmlp,vasey2022decide,ruitenbeek2026multinational}.
+
+\begin{definition}{Human--AI team performance}
+The measured result when intended users receive and may accept, reject, or reinterpret an AI output during their actual or simulated decision. It is distinct from model-alone performance and depends on interface, timing, and user expertise~\cite{imdrf2025gmlp,anderson2023fracture,oppenheimer2023prospective}.
+\end{definition}
+
+Figure~\ref{fig:evidence-ladder} states the distinct estimand at each stage. A higher stage does not erase lower-stage work: a patient-outcome trial still needs a known model version, reliable input handling, and a defensible reference for diagnostic errors. Conversely, an external AUC alone cannot stand in for a trial of a changed clinical pathway~\cite{imdrf2025gmlp,vasey2022decide}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=.33cm]
+  \node[rr/box,text width=10.4cm,align=left] (a) {\textbf{1. Internal test:} How well does the locked model match a reference in held-out development data?};
+  \node[rr/box,text width=10.4cm,align=left,below=of a] (b) {\textbf{2. External test:} What changes in independent patients, sites, devices, or time periods?};
+  \node[rr/box,text width=10.4cm,align=left,below=of b] (c) {\textbf{3. Reader test:} Does a clinician with the output decide differently from an unaided clinician?};
+  \node[rr/box,text width=10.4cm,align=left,below=of c] (d) {\textbf{4. Live workflow:} Does the result arrive, get reviewed, and change work or error?};
+  \node[rr/accentbox,text width=10.4cm,align=left,below=of d] (e) {\textbf{5. Patient consequences:} Do the benefits and harms of the complete pathway improve?};
+  \draw[rr/arrow] (a) -- (b); \draw[rr/arrow] (b) -- (c);
+  \draw[rr/arrow] (c) -- (d); \draw[rr/arrow] (d) -- (e);
+\end{tikzpicture}
+\caption{Each rung tests a different claim; model accuracy, aided decisions, workflow behavior, and patient consequences must be reported separately. Conceptual diagram, not to scale. Adapted from~\cite{imdrf2025gmlp,vasey2022decide}.}
+\label{fig:evidence-ladder}
+\end{figure}
+
+\subsection{Three original studies, three distinct results}
+
+Anderson and colleagues ran a controlled retrospective reader experiment with 24 clinicians from five groups and 175 adult musculoskeletal cases from 12 hospitals. Unaided AUC was 0.90 and aided AUC 0.94; sensitivity rose from 82\% to 90\% and specificity from 89\% to 92\%. The clinician groups did not gain equally: less-specialized readers had larger changes in missed fractures than radiologists. These are case-set readings against majority expert judgment, not observations of changed treatment or patient outcomes~\cite{anderson2023fracture}.
+
+Oppenheimer and colleagues studied a prospective reporting sequence in which two residents made a preliminary assessment of 1,163 examinations from 735 patients, then saw an AI fracture result and could revise their report. Against a final expert or available CT reference, sensitivity was 84.74\% unaided, 86.92\% for AI alone, and 91.28\% with AI; corresponding specificity was 97.11\%, 84.67\%, and 97.36\%. Of 35 changed reports, 25 found additional fractures. The paper's abstract and detailed Results disagree on how many changes were correct, so that count is not used here. The lower AI-alone specificity and higher final human-team specificity show why the reviewer cannot be removed from the reported pathway. The study measured report correction, not the later rate of return visits or functional outcomes~\cite{oppenheimer2023prospective}.
+
+Prucker and colleagues' prospective crossover adds a useful contrast. Two radiologists read 1,037 adult musculoskeletal studies, first unaided and then with three commercial tools after washouts. Fracture AUC did not change significantly from already high baselines, while median interpretation times fell from 34 to 21--25 seconds for one reader and from 30 to 21--26 seconds for the other. The results support a time endpoint under those conditions, not a patient-benefit or cost-effectiveness claim. The study reused cases and involved only two readers, limiting transport to another workforce~\cite{prucker2026crossover}. A later multicentre fixed-sequence study found higher aided sensitivity with lower specificity, a further reminder that both error directions and reading order need reporting~\cite{klicnik2026multicentre}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Original human-plus-AI fracture studies measured different endpoints, so gains in a reader set or reporting sequence should not be described as patient-outcome effects. Adapted from~\cite{anderson2023fracture,oppenheimer2023prospective,prucker2026crossover}.}
+\label{tab:human-ai}
+\begin{tabularx}{\linewidth}{@{}P{2.4cm}Y Y@{}}\toprule
+\textbf{Design} & \textbf{Observed aided change} & \textbf{Unanswered question} \\ \midrule
+Anderson: 24-clinician case-set reader study & AUC 0.90 to 0.94; sensitivity 82\% to 90\%. & No actual workflow or patient outcome. \\
+Oppenheimer: resident report, then AI display & Sensitivity 84.74\% to 91.28\%; 25 additional fractures found. & No later treatment, return-visit, or function effect. \\
+Prucker: two-reader crossover & No significant fracture-AUC change; faster median reading. & Whether shorter reads change total workload or care. \\
+\bottomrule\end{tabularx}
+\end{table}
+
+These results are compatible once their starting points and endpoints are kept separate. A less-experienced reader may have room to gain sensitivity in a controlled case set. A live reporting sequence can let users reject false-positive AI prompts. A highly performing reader may gain speed without a measurable AUC improvement. The clinical question is not which study is ``best'' but whether the planned tool, user group, threshold, and workflow resemble the evaluation and whether the new endpoint matters~\cite{anderson2023fracture,oppenheimer2023prospective,prucker2026crossover,imdrf2025gmlp}.
+
+The interface can change that result even when the underlying model is fixed. An output displayed before the clinician forms an interpretation can influence the initial search pattern; an output displayed after a committed provisional report offers a different comparison and a clearer record of revisions. The Oppenheimer sequence explicitly recorded a preliminary resident assessment before AI display, whereas the controlled Anderson reader experiment estimated performance under case-set conditions. Neither design should be relabeled as the other. A deployment protocol should therefore record when the result appears, what visual cue it uses, whether confidence is shown, who can override it, and whether a rejection is logged. This is a proposed information requirement drawn from the reported study designs and IMDRF's human-team principle, not an experimentally proven optimal interface~\cite{oppenheimer2023prospective,anderson2023fracture,imdrf2025gmlp}.
+
+Follow-up has its own ascertainment problem. An apparent false positive may be resolved by a later CT, while a missed fracture may surface only through a return visit or outside record. If that later information is available for only a subset, a reader study's reference will differ from a prospective follow-up endpoint. A live evaluation should state how long follow-up lasts, which encounters can be linked, and how unconfirmed cases are handled. It should also count the clinical work created by alerts: extra senior review, confirmatory imaging, communications, and inappropriate referral. The SAMURAI-fracture protocol includes several of those downstream events in its planned primary composite, illustrating the endpoint design without yet supplying an effect estimate~\cite{novak2026samurai,vasey2022decide,imdrf2025gmlp}.\chk
+
+\subsection{Toward prospective consequences}
+
+For a synthetic emergency fracture pilot, a team would prespecify eligible examinations and lock the model version. The clinician would record a provisional interpretation and confidence before seeing AI, then a final decision, override reason, read time, need for CT or senior review, and later confirmed errors. A blinded panel would adjudicate the reference using follow-up where available. Analysis would be patient-level, with anatomy, subtle fractures, hardware, out-of-hours work, and reader experience described separately. This proposed sequence is an evaluation design, not an existing local protocol~\cite{vasey2022decide,oppenheimer2023prospective,imdrf2025gmlp}.
+
+The SAMURAI-fracture cluster-randomized crossover publication is a protocol for four UK trusts alternating AI-on and AI-off months. Its primary planned composite includes inappropriate fracture-clinic referral, repeat hospital attendance, and later missed-fracture communication; patient-reported outcomes, clinician surveys, economics, and algorithm accuracy are secondary. The protocol reports no treatment effect. Its recruitment status after publication was not independently verified here, so an outcome claim would be premature~\cite{novak2026samurai}.\chk\ DECIDE-AI, meanwhile, is a reporting guideline for early, small-scale live evaluation, emphasizing utility, safety, human factors, and preparation for larger trials. It does not certify any particular model~\cite{vasey2022decide}.
+
+\begin{keytakeaways}
+\item External model testing is not a test of human use.
+\item Compare clinician-alone, model-alone, and clinician-with-AI decisions.
+\item Count false alerts, overrides, time, and downstream actions.
+\item Reader studies and live studies support different claims.
+\item Patient outcomes require a separately designed comparison.
+\end{keytakeaways}
+
+\section{Multimodal models and data: imaging, notes, laboratory results, PROMs, gait, video, and wearables; verify the plan's MedGemma, MedSAM2/MedSAM3, and Medical ThaiLLM examples}
+\label{sec:multimodal}
+
+Multimodal prediction combines more than one patient-specific information stream. An X-ray plus a fixed generic instruction is image-to-text inference; an X-ray combined with that patient's pre-decision clinical note, laboratory result, PROM, or gait series is a fusion problem. The richer input may be helpful, but it increases missingness, timing, provenance, and leakage risks. A study must identify when the decision is made, which modalities exist at that moment, and which future facts are outcomes rather than permissible inputs~\cite{badgeley2019confounding,imdrf2025gmlp}.
+
+\subsection{A decision-time boundary}
+
+Badgeley and colleagues analyzed 17,587 hip radiographs and demonstrated how hospital-process information can inflate apparent fracture prediction. Image-only AUC was 0.78; adding patient variables raised it to 0.86, and adding hospital-process variables to 0.91. After matching on patient and acquisition variables, performance fell to AUC 0.52. The result does not show that multimodal models always fail. It shows that a model can learn acquisition or workflow shortcuts rather than the intended clinical signal, and an ordinary random split may fail to reveal them~\cite{badgeley2019confounding}.
+
+Figure~\ref{fig:multimodal-time} gives a synthetic post-arthroplasty example. A day-14 recovery decision may use a baseline PROM, operation note, earlier labs, radiograph, and gait measured by day 14. A day-90 PROM, later readmission, or final report is an outcome or future information, even if stored in the same hospital database. The team should align patient and episode identifiers, record missing modalities, compare each modality alone with a clinical baseline, and test fusion on a later or external cohort. This is a proposed protocol derived from leakage and intended-use guidance, not an evaluated orthopedic model~\cite{badgeley2019confounding,imdrf2025gmlp}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=.45cm and .42cm]
+  \node[rr/box,text width=2.25cm,align=center] (early) {Before day 14\\image, note, labs};
+  \node[rr/box,text width=2.15cm,align=center,right=of early] (gait) {By day 14\\PROM and gait};
+  \node[rr/accentbox,text width=2.18cm,align=center,right=of gait] (decision) {Day-14 decision\\and model output};
+  \node[rr/box,text width=2.25cm,align=center,right=of decision] (future) {After day 14\\readmission, day-90 PROM};
+  \draw[rr/arrow] (early) -- (gait); \draw[rr/arrow] (gait) -- (decision);
+  \draw[rr/arrow] (decision) -- (future);
+  \node[below=.5cm of decision,font=\footnotesize,text=rrgray,align=center] {Future outcomes must not leak into inputs};
+\end{tikzpicture}
+\caption{A synthetic multimodal recovery model must freeze the decision time and exclude later outcomes from its input channels. Conceptual diagram, not to scale. Adapted from~\cite{badgeley2019confounding,imdrf2025gmlp}.}
+\label{fig:multimodal-time}
+\end{figure}
+
+\subsection{Foundation and segmentation models by exact name}
+
+Google's current MedGemma card describes MedGemma 1.5 4B as a text-and-image-input, text-output developer model. It discusses CT/MRI volume representations, whole-slide images, historical chest X-rays, chest-X-ray localization, laboratory-report extraction, and text electronic health records, but says outputs are preliminary and require adaptation and independent validation. The model is not intended to directly determine diagnosis or treatment; the card does not establish an orthopedic clinical deployment. MedGemma 1.5 should also not be conflated with 27B variants described elsewhere on the page for the broader MedGemma 1 family~\cite{google2026medgemmacard,sellergren2026medgemma}.\chk
+
+The similarly named segmentation projects are distinct research works. Ma and colleagues' MedSAM2 fine-tuned SAM 2 for promptable 3D image and video segmentation, using a large multi-modal image-mask corpus and reporting annotation-effort savings under their study conditions. Zhu and colleagues' Medical SAM 2, also styled MedSAM-2, framed 2D and 3D medical images as tracking tasks in a different project. Liu and colleagues' MedSAM3 extends a SAM 3 family idea with text-promptable concepts and an agent component in a preprint. None of those source descriptions alone validates fracture-line, implant, or alignment segmentation in a particular orthopedic hospital. The MedSAM3 abstract's announced future release should not be treated as a verified present release~\cite{ma2025medsam2,zhu2024medicalsam2,liu2025medsam3}.\chk
+
+The exact label ``Medical ThaiLLM'' in the source plan does not identify one version. The Big Data Institute describes a ThaiLLM initiative with a medical-specialist strand. A team dataset card calls the adapted project Med-ThaiLLM, while an owner-hosted model card labels \code{ThaiLLM/ThaiLLM-30B-IQ} as medical and describes citation-grounded Thai medical retrieval. That card's performance table names an 8B model under the 30B heading, so a numerical 30B performance claim cannot be assigned safely from it. Eir-8B is a separately authored Thai medical-model preprint, not a verified alias. These descriptions establish projects and stated intended uses, not orthopedic diagnostic effectiveness~\cite{bdi2026thaillm,thaillm2026medarticles,thaillm2026medicalcard,thiprak2024eir}.\chk
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Named medical-model sources identify developer or research systems but do not establish orthopedic clinical deployment or patient benefit. Product descriptions checked 8 November 2026. Adapted from~\cite{google2026medgemmacard,ma2025medsam2,zhu2024medicalsam2,liu2025medsam3,bdi2026thaillm,thiprak2024eir}.\chk}
+\label{tab:model-provenance}
+\begin{tabularx}{\linewidth}{@{}P{2.25cm}Y Y@{}}\toprule
+\textbf{Name in source} & \textbf{Source-supported function} & \textbf{Orthopedic limit} \\ \midrule
+MedGemma 1.5 4B & Developer image/text-to-text foundation model. & Task-specific adaptation and clinical validation required. \\
+MedSAM2 & Promptable 3D-image/video medical segmentation research. & Mask benchmark is not a clinical decision study. \\
+Medical SAM 2 & Separate 2D/3D tracking-style segmentation project. & Name and results must not be merged with MedSAM2. \\
+MedSAM3 & Text-promptable segmentation preprint with agent component. & Release and orthopedic clinical status unverified. \\
+ThaiLLM medical strand & Thai medical-language initiative and owner-hosted card. & ``Medical ThaiLLM'' lacks a unique version identity. \\
+Eir-8B & Separately authored Thai medical-language preprint. & No verified identity with ThaiLLM or orthopedic outcome. \\
+\bottomrule\end{tabularx}
+\end{table}
+
+The clinical workflow should therefore treat a model card as an intended-use and limitation source, not as a substitute for local fracture, OA, or rehabilitation testing. A system that accepts an image and note may still be brittle when one input is absent or copied from a later visit. A segmentation mask may be geometrically plausible while downstream angle error is unacceptable. A Thai-language model may communicate well but lack tested orthopedic diagnostic performance. Those concerns require independent, task-specific data and a human-team evaluation~\cite{google2026medgemmacard,ma2025medsam2,thaillm2026medicalcard,imdrf2025gmlp}.
+
+\begin{note}
+The source plan's phrase ``Medical ThaiLLM'' remains version-ambiguous. The available project and model cards support a medical strand, while one 30B card has an internally inconsistent 8B performance row. No 30B performance number is used here~\cite{bdi2026thaillm,thaillm2026medicalcard}.\chk
+\end{note}
+
+\begin{keytakeaways}
+\item Freeze decision time before joining patient data streams.
+\item Compare each modality with a clinical baseline and external test.
+\item MedGemma and MedSAM-family sources describe starting points, not deployment.
+\item Distinguish similarly named segmentation projects by paper and function.
+\item Identify Thai medical models by exact owner and version.\chk
+\end{keytakeaways}
+
+\section{The orthopedic surgeon's role in selecting the problem, creating labels, assessing evidence, and deciding whether a model should be built or used}
+\label{sec:surgeon}
+
+The orthopedic surgeon's first contribution is an operational clinical question. ``Find missed distal-radius fractures on emergency wrist examinations before the on-call disposition'' defines a different system from ``grade knee OA for research'' or ``monitor movement after arthroplasty.'' For each, the surgeon must say which patients and views are eligible, when an output would arrive, what action might change, and what false-negative or false-positive consequence matters. Without these answers, a model developer cannot choose a defensible target, reference, threshold, or test~\cite{imdrf2025gmlp,tejani2024claim,sounderajah2025stard}.
+
+\subsection{Clinical work at each gate}
+
+At the \emph{need gate}, surgeons compare the existing pathway with simpler interventions such as standardized reading, report routing, or measurement procedure. At the \emph{label gate}, they work with radiologists and rehabilitation specialists to write annotation instructions, adjudicate ambiguous cases, and distinguish a visually detectable finding from a clinically relevant one. Oppenheimer's reporting study and Anderson's reader study used different expert-reference procedures, a reminder that ``ground truth'' is not one universally fixed object~\cite{oppenheimer2023prospective,anderson2023fracture}. The surgeon should also name difficult patterns and subgroups: subtle intra-articular injuries, unusual views, hardware, prior surgery, rare severe OA, or patients unable to supply gait data~\cite{oudenijhuis2025radius,vaattovaara2025knee,ghaffari2025gait}.
+
+At the \emph{evidence gate}, the team compares model-only performance, independent external testing, clinician-with-AI decisions, and downstream effects. The surgeon asks whether a detected finding actually changed assessment and whether a false alert prompted unnecessary imaging or review. Oppenheimer's 35 changed reports provide an observable override record; Prucker's faster reading without a significant AUC change shows why workflow and diagnostic endpoints must stay separate~\cite{oppenheimer2023prospective,prucker2026crossover}. At the \emph{use gate}, clinical, statistical, engineering, patient, and institutional reviewers must decide if local silent testing, a monitored pilot, or no deployment is appropriate; IMDRF guidance calls for attention to intended users, human-team behavior, cybersecurity and monitoring through the device life cycle~\cite{imdrf2025gmlp,vasey2022decide}.
+
+These assignments are a proposed collaboration map, not a claim that one specialty or institution has delegated authority in this exact way. Data scientists and statisticians design splits, uncertainty intervals, and leakage tests; software engineers and informatics teams integrate versioned tools and audit logs; patient representatives can identify burden and outcomes; institutional governance determines applicable approvals. A surgeon's signature cannot replace those functions, just as a model card cannot replace surgeon assessment of the clinical problem~\cite{imdrf2025gmlp,google2026medgemmacard}.\chk
+
+\subsection{Build, evaluate an existing tool, or defer}
+
+Figure~\ref{fig:build-decision} turns the evidence path into a proposed decision aid. If the clinical problem is vague or its reference cannot be made reliable, the next work is better problem definition and data quality. If a relevant externally tested tool exists, its indication, eligible patients, version, human interface, and local performance can be evaluated before use. If no tool fits but representative data, expert labels, and a feasible evaluation are available, a research build may be justified. If harms, missing data, or validation capacity remain unresolved, clinical deployment is deferred. None of these branches is a legal clearance rule or evidence that a local device has approval~\cite{imdrf2025gmlp,vasey2022decide,google2026medgemmacard}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=.55cm and .55cm]
+  \node[rr/box,text width=8.6cm,align=center] (gates) {Check the clinical decision, reference labels, representative data, and existing evidence};
+  \node[rr/accentbox,text width=2.7cm,align=center,below=1.1cm of gates,xshift=-3.35cm] (improve) {Unclear need or weak labels:\\improve problem and data};
+  \node[rr/accentbox,text width=2.7cm,align=center,right=.45cm of improve] (build) {No fitting tool, feasible data:\\build a research model};
+  \node[rr/accentbox,text width=2.7cm,align=center,right=.45cm of build] (evaluate) {Relevant tested tool:\\evaluate locally with clinicians};
+  \draw[rr/arrow] (gates.south west) -- (improve.north);
+  \draw[rr/arrow] (gates.south) -- (build.north);
+  \draw[rr/arrow] (gates.south east) -- (evaluate.north);
+\end{tikzpicture}
+\caption{A proposed decision aid starts with the clinical need and evidence capacity before choosing an existing tool or a research build; every branch still needs appropriate review. Conceptual diagram, not to scale. Adapted from~\cite{imdrf2025gmlp,vasey2022decide}.}
+\label{fig:build-decision}
+\end{figure}
+
+The branch from ``no relevant existing tool'' to a research build is conditional, not automatic. The team may still decline to build if the anticipated outcome is too small, a lower-complexity workflow change is available, or false results could not be handled safely. Similarly, a marketed or externally tested product can be unsuitable when local acquisition, patient mix, intended user, or indication differs. A silent test may reveal that mismatch before patients or clinicians act on the output. A monitored human-team pilot can then reveal timing, override, and workload effects that retrospective scores miss~\cite{imdrf2025gmlp,ruitenbeek2026multinational,prucker2026crossover,vasey2022decide}.
+
+The evaluation charter should be brief enough to discuss at a clinical meeting yet concrete enough to reject vague performance claims. It would name the intended user and decision time, eligible inputs and exclusions, reference process, threshold and version, anticipated benefit, costs of each error, comparison group, patient outcome, subgroup audit, override route, monitoring owner, and stop rule. The SAMURAI-fracture protocol illustrates a patient-consequence endpoint rather than an AUC-only endpoint; it has not yet supplied an effect estimate in the cited source~\cite{novak2026samurai,imdrf2025gmlp}.\chk\ A surgeon can lead the clinical definition and interpretation while leaving statistical design, secure integration, approval, and ongoing operations to the relevant collaborators and authorities.
+
+One practical use of the charter is to expose when an apparently impressive model result is irrelevant to the local question. A model evaluated only on clean AP radiographs may not answer a service's problem if its difficult cases involve casts, implants, or oblique views. A study with radiologist consensus may not answer a question about delayed fracture communication if its labels exclude findings that only become clear on follow-up. A monitoring model trained on complete wearable weeks may not fit a clinic where missing sensor data are common. In each case the appropriate next step is to repair the definition, sample, or reference before asking for a larger network architecture. These are inferences from the exclusions and measurement boundaries in the cited studies, not measured outcomes of a particular decision framework~\cite{oudenijhuis2025radius,ruitenbeek2026multinational,ghaffari2025gait,imdrf2025gmlp}.
+
+The surgeon should also distinguish a research result from a procurement decision. A model card may accurately state its intended inputs and development evaluation while explicitly requiring downstream adaptation and validation. A marketed tool may have independent evidence but still need local eligibility, interface, and monitoring checks. Conversely, a problem may be solved by better reporting or measurement practice without an AI model. The build-versus-evaluate choice is thus a clinical hypothesis about changed decisions and consequences, subject to data, human factors, and institutional review. A high AUC or a prominent model name is not the hypothesis itself~\cite{google2026medgemmacard,imdrf2025gmlp,vasey2022decide}.\chk
+
+\begin{keytakeaways}
+\item Specify patient, input time, decision, baseline, and error cost.
+\item Surgeons co-design labels, subgroups, and clinical outcomes.
+\item Evaluate the clinician-plus-AI pathway, including overrides.
+\item Use a research build only when labels and validation are feasible.
+\item Establish multidisciplinary review and monitoring ownership.
+\end{keytakeaways}

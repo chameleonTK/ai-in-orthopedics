@@ -1,0 +1,280 @@
+\section{Calculation and research prototypes: clinical scores, PROM scoring, risk screening, CRFs, and research dashboards}
+\label{sec:calculations}
+
+\subsection{Select the source before implementing the form}
+A clinical score or patient-reported outcome measure (PROM) is not simply a set of input boxes. An instrument has a construct, target population, item set, version, administration rules, scoring transform, and interpretation. A prototype is a new implementation of those specifications. The validation of an instrument in a published cohort does not verify a newly generated form or scoring function. AAOS lists different preferred PROMs by orthopedic subspecialty; this helps frame measure selection but is not approval of a specific AI-built app~\cite{aaos2026preferred} \chk.
+
+The original KOOS, JR validation study derived a seven-item knee arthroplasty measure from a retrospective cohort of 2,291 patients with pre-operative and two-year post-operative PROMs and used a separate FORCE-TJR registry for external validation. That is evidence about the measure in its studied setting. It does not show that a generated app handles item wording, missing responses, reverse coding, or score transformation correctly. It also cannot be generalized without attention to the study population and derivation-center limitations~\cite{lyman2016koosjr}. The report therefore treats instrument validity and implementation validity as separate questions.
+
+\begin{definition}{Source-traceable score}
+A computed result whose measure, version, item responses, missing-data rule, transformation table or formula, and displayed unit can be traced to a specified authoritative source and independently tested.
+\end{definition}
+
+The source chain is shown in Figure~\ref{fig:scorechain}. Each link can fail independently. A model may choose the wrong instrument, extract the wrong response, apply an obsolete table, or display a value without the uncertainty or score direction needed to interpret it. HealthMeasures' Physical Function manual specifies versioned scoring paths; its interpretation guidance explains T-score direction and reference population, while its licensing page notes that permission can depend on the measure and administration platform~\cite{healthmeasures2023pf,healthmeasures2026interpret,healthmeasures2026license} \chk. A prototype should therefore record the source version and permission question before copying item content or presenting a patient-facing result.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.55cm and 0.55cm]
+  \node[smallstage] (measure) {Measure and version};
+  \node[smallstage, right=of measure] (answer) {Permitted response collection};
+  \node[smallstage, right=of answer] (rule) {Missingness and transform};
+  \node[smallstage, right=of rule] (output) {Labelled result};
+  \node[smallstage, right=of output] (review) {Independent test};
+  \foreach \a/\b in {measure/answer,answer/rule,rule/output,output/review}{\draw[rr/arrow] (\a) -- (\b);}
+\end{tikzpicture}
+\caption{A PROM prototype needs a traceable path from an exact measure and version to a tested output. Conceptual diagram, not to scale. Adapted from~\cite{healthmeasures2023pf,aaos2026preferred}.}
+\label{fig:scorechain}
+\end{figure}
+
+\subsection{A published scoring fixture, not a patient result}
+The adult PROMIS Physical Function 4a short form v2.0 manual gives a raw-score example of 10 that maps to T-score 34.4 with standard error 2.3. Its page 13 gives a corresponding 95\% interval of 29.9--38.9. These are published manual values. In a demonstration app they can serve as a fixed test fixture: enter the complete synthetic response pattern that yields the raw score, confirm the correct table and version, and compare the implementation's T-score and standard error with the manual. This does not infer a treatment threshold or a patient's condition~\cite{healthmeasures2023pf}.
+
+Table~\ref{tab:promfixture} separates source, expected output, and additional checks. A single fixture cannot test every permitted raw score or boundary. The app must also address missing responses according to the official scoring path. If it cannot score under the selected method, it should say so instead of filling blanks with zero or inventing an answer. A score presented without its version, scale direction, and relevant uncertainty can be technically calculated yet practically misleading~\cite{healthmeasures2023pf,healthmeasures2026interpret}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{A published PROMIS manual example supplies an independent scoring fixture, not a clinical observation. Values and version are from~\cite{healthmeasures2023pf}.}
+\label{tab:promfixture}
+\begin{tabularx}{\linewidth}{@{}P{3.1cm} Y Y@{}}
+\toprule
+\textbf{Trace element} & \textbf{Manual value or rule} & \textbf{Prototype check} \\
+\midrule
+Measure/version & Adult Physical Function 4a short form v2.0 & Show exact version; do not mix tables \\
+Raw fixture & 10 & Use complete synthetic responses \\
+Transformed result & T-score 34.4; SE 2.3 & Compare with independently recorded expectation \\
+Manual interval & 29.9--38.9 at 95\% & Do not present as a treatment cutoff \\
+Missing response & Follow the specified scoring path & No silent zero substitution \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The source plan also proposes clinical calculators and risk screening. Its phrase ``Sepsis Score'' does not identify a particular instrument, version, or population. No formula or threshold is therefore included. A selected prediction model would require its derivation, intended population, predictors, validation and interpretation to be specified before implementation. TRIPOD+AI is guidance for transparent reporting of prediction-model studies; following a reporting checklist does not make a newly built risk screen clinically valid~\cite{collins2024tripod,imdrf2017clinical}.
+
+MedCalc-Bench gives a complementary warning. Its 1,047 instances across 55 tasks exposed failures in rule selection, entity extraction and arithmetic under its 2024 experimental setup. Its best reported baseline accuracy of 50.9\% is not an error rate for a current coding agent or a PROM app. It supports a design choice: provide the model with the correct versioned rule, derive expected test outcomes independently, and inspect the intermediate data rather than accepting a fluent final number~\cite{khandekar2024medcalc}.
+
+\subsection{Research forms and dashboards}
+A case report form (CRF) records defined study variables, not just convenient fields. CDISC CDASH addresses consistent capture definitions and attributes; CDISC ODM v2.0 provides a model for clinical data and metadata, including audit information. The original REDCap paper describes metadata-driven research data capture. These sources do not mandate a particular local product, but they support a field dictionary recording name, meaning, unit, allowed values, source, visit, and missingness code~\cite{cdisc2026cdash,cdisc2026odm,harris2009redcap} \chk.
+
+For a synthetic knee arthroplasty CRF, fields such as \code{visit\_date}, \code{side}, \code{measure\_version}, \code{raw\_score}, and \code{score\_status} can test form behavior. They are illustrative names, not CDISC variables or real patient data. A dashboard percentage derived from those records must state its eligibility rule, denominator, missingness, visit window, and transformation version. Otherwise a number can be reproducible in code yet ambiguous in research meaning. Table~\ref{tab:lineage} shows a proposed lineage record; its values are placeholders for a later study protocol, not observed results~\cite{cdisc2026cdash,cdisc2026odm}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{A synthetic CRF-to-dashboard lineage record preserves the meaning of displayed values. Conceptual adaptation from~\cite{cdisc2026cdash,cdisc2026odm,harris2009redcap}.}
+\label{tab:lineage}
+\begin{tabularx}{\linewidth}{@{}P{2.7cm} Y Y@{}}
+\toprule
+\textbf{Layer} & \textbf{Question to record} & \textbf{Example artifact} \\
+\midrule
+Field definition & What does each input mean and what values are allowed? & Versioned data dictionary \\
+Source record & Which visit and approved source supplied it? & Source and visit identifiers \\
+Transformation & Which rule, exclusion and missingness handling applied? & Revisioned calculation log \\
+Aggregate & What numerator and denominator were eligible? & Reproducible query output \\
+Display & What does the chart label and unit mean? & Reviewed dashboard specification \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The distinction matters for handoff. A CRF draft can help a team discuss variables and workflow, yet collecting real study data requires a protocol, approved data arrangements, and operational controls beyond the scope of an AI-generated form. A dashboard prototype can expose a denominator bug before a study begins; it cannot establish an association or a clinical benefit. The same independent-source rule that governs PROM scoring should govern each derived research value~\cite{harris2009redcap,cdisc2026odm,collins2024tripod}.
+
+\subsection{Interpretation is part of the specification}
+A numeric result is incomplete until the display tells the user what it represents. HealthMeasures describes PROMIS T-scores by reference population and domain-specific direction. The published raw-score fixture verifies a lookup only when the correct domain and version are selected; it does not tell a clinician whether a change is meaningful for a particular patient or procedure. A prototype should show the instrument name, version, scale, source of any interval, and whether responses were complete. It should avoid a treatment suggestion or severity color chosen by the model. The latter would introduce a new clinical interpretation that the scoring fixture does not validate~\cite{healthmeasures2023pf,healthmeasures2026interpret} \chk.
+
+The same principle applies to dashboards. A displayed percentage may be numerically accurate for one query but scientifically misleading if a later visit window, excluded record, or missing PROM response is hidden. The field dictionary should define the eligible population and capture time; the transformation log should record exclusions and version changes; the chart should show the denominator and unit. CDISC's collection and exchange standards support these traceability concepts, while the REDCap architecture illustrates how metadata can organize research capture. None of those sources determines a local study's variable definitions automatically~\cite{cdisc2026cdash,cdisc2026odm,harris2009redcap} \chk.
+
+An AI-generated CRF can be useful as a discussion draft if every field is reviewed against the protocol. The review should ask whether laterality is recorded at the right level, whether units are explicit, whether unknown differs from not assessed, and whether repeated visits can be linked without overwriting prior data. These are proposed data-dictionary checks, not claims that the hypothetical form meets CDISC. A dashboard built from such a form should remain synthetic until access, consent, data-governance, and study permissions for real records are established by the relevant institution~\cite{cdisc2026cdash,cdisc2026odm,who2021ethics}.
+
+A source-to-output audit should preserve more than a correct final number. The reviewer can take one synthetic response set and trace each answer from the form label to the stored variable, through missing-data handling, to the transformation table and displayed value. A mismatch at any link can yield a wrong result even when the last formula is implemented correctly. The published PROMIS fixture checks a particular transform, while HealthMeasures' manual and licensing information control the broader implementation questions. The audit should retain the source revision so a later manual or form change can trigger a recheck~\cite{healthmeasures2023pf,healthmeasures2026license} \chk.
+
+For research dashboards, the audit should also reconstruct one displayed aggregate from its eligible rows. The output should show which records were excluded and why; an analyst can then compare the data dictionary, transformation version, denominator, and chart label. CDISC ODM's metadata and audit concepts provide a framework for preserving that chain, and the REDCap paper illustrates why structured metadata can make the collection process reproducible. This is a proposed research verification exercise, not a claim that a given dashboard already conforms to either standard~\cite{cdisc2026odm,harris2009redcap}.
+
+The original instrument paper and the software test record should be kept side by side. The KOOS, JR study answers whether a seven-item instrument showed specified measurement properties in the studied arthroplasty cohorts. A prototype test answers whether a particular implementation collected and transformed responses according to its chosen source. A later clinical evaluation would ask whether using that implementation in a defined workflow helps the intended users and patients. Those are three different claims; combining them into the phrase validated score obscures the evidence gap~\cite{lyman2016koosjr,healthmeasures2023pf,imdrf2017clinical}.
+
+This distinction is especially important when an AI builder copies wording or formula fragments from a prompt. A copied item can be changed by formatting, translation, or a missing response option; a formula can be changed by a default unit or a hidden zero. The review should compare the displayed and stored form with the authoritative version before accepting any numerical output. If the exact licensed item content cannot be used in the prototype, a synthetic interface can test interaction while the permission question remains open. The specific license and administration rights must be checked for the actual setting~\cite{healthmeasures2023pf,healthmeasures2026license} \chk.
+
+\begin{keytakeaways}
+  \item Choose the exact instrument and version before coding.
+  \item Test scores against authoritative, independent values.
+  \item Missing answers need an explicit scoring rule.
+  \item Instrument validity does not validate an app.
+  \item CRF and dashboard outputs need provenance and denominators.
+\end{keytakeaways}
+
+\section{Prototype verification: formulas, logic, edge cases, security, usability, clinical validity, and error handling}
+\label{sec:verification}
+
+\subsection{Different questions require different evidence}
+Verification asks whether software meets a specified requirement. Validation asks whether the built system fulfills the intended user need and setting. The US FDA's 2023 device-software guidance uses these distinctions in a risk-sensitive documentation context. IMDRF's SaMD clinical-evaluation framework separates valid clinical association, analytical or technical validation, and clinical validation in the target population. IMDRF states that its converged principles are not themselves regulations; their use in an actual jurisdiction requires a separate determination~\cite{fda2023software,imdrf2017clinical}.
+
+A prototype may pass one layer and fail another. A PROM lookup may reproduce the manual's table while using the wrong measure for its intended population. A scheduler may calculate a date correctly while making a booking that staff did not approve. A risk screen may discriminate in a retrospective dataset yet have no evidence of useful, safe action in a live clinic. These are constructed failure cases, not observed outcomes. They explain why a single label such as ``validated'' is too imprecise for handoff~\cite{imdrf2017clinical,fda2026humanfactors,collins2024tripod} \chk.
+
+Table~\ref{tab:evidencelayers} turns the distinctions into questions. The first two rows can be tested with synthetic fixtures. Later rows need intended users and clinical evidence. Security and accessibility cut across the layers: a correct score can still leak data or be unreadable, and a secure accessible interface can still calculate the wrong value. NIST SSDF and WCAG 2.2 address important properties but do not measure orthopedic clinical performance~\cite{nist2022ssdf,w3c2024wcag,imdrf2017clinical}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Prototype evidence must answer distinct questions; a pass at one layer does not imply a pass at another. Adapted from~\cite{fda2023software,imdrf2017clinical,nist2022ssdf,w3c2024wcag}.}
+\label{tab:evidencelayers}
+\begin{tabularx}{\linewidth}{@{}P{3.1cm} Y Y@{}}
+\toprule
+\textbf{Layer} & \textbf{Question} & \textbf{Example evidence} \\
+\midrule
+Source rule & Is the specified rule authoritative and versioned? & Manual, paper, or approved protocol \\
+Software verification & Does implementation match that rule and requirements? & Independent fixtures and test logs \\
+Usability & Can intended users understand and recover? & Observed representative tasks \\
+Clinical association & Is the output linked to the intended clinical concept? & Study in relevant population \\
+Analytical validation & Does the function perform technically in target data? & Prespecified performance study \\
+Clinical validation & Does use meet the intended clinical need? & Target-setting evaluation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Failure-focused test design}
+A formula test should cover a published expected value, boundaries, missingness, impossible inputs, and mixed units. The PROMIS manual fixture in Table~\ref{tab:promfixture} tests one exact lookup and does not cover the scale. A clinical score should also test source-version selection and any reverse coding. MedCalc-Bench's error analysis suggests separate checks of rule selection, parameter extraction and arithmetic; this is an inference for a prototype test plan, not the study's own software specification~\cite{healthmeasures2023pf,khandekar2024medcalc}.
+
+An error state is part of the intended behavior. A malformed date, contradictory response, duplicate appointment, failed external service, or incomplete form should lead to a conspicuous ``cannot compute'' or ``needs review'' state and no silent action. This is a proposed acceptance criterion based on the stated prototype boundary. It is not presented as a universally prescribed regulatory phrase. If a tool instead guesses a missing value and continues, its happy-path test might still pass while its failure handling violates the intended use~\cite{fda2023software,imdrf2017clinical}.
+
+Table~\ref{tab:testmatrix} is a proposed test plan for the synthetic PROM lookup. It specifies what evidence a reviewer would ask to see; it does not claim that an app has passed these tests. The same rows can be adapted to the synthetic scheduler by replacing the manual with a clinician-approved date rule and adding booking authorization. A test record should include expected and actual output, code revision, reviewer, and any unresolved discrepancy so a failure is not lost when the next generated revision looks better~\cite{nist2022ssdf,fda2023software}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{A proposed PROM lookup test matrix includes source, missingness, interface, security, and intended-use checks. Adapted from~\cite{healthmeasures2023pf,nist2022ssdf,imdrf2017clinical}.}
+\label{tab:testmatrix}
+\begin{tabularx}{\linewidth}{@{}P{2.55cm} Y Y@{}}
+\toprule
+\textbf{Test area} & \textbf{Synthetic input or observation} & \textbf{Expected evidence} \\
+\midrule
+Source/version & Adult Physical Function 4a v2.0 & Exact manual and permission recorded \\
+Lookup & Manual raw score 10 & T-score 34.4, SE 2.3 \\
+Missing response & One item absent & Prescribed path or no score \\
+Interface & Representative user reads result & Version and uncertainty understood \\
+Access & Unauthorized test account & Denial and logged event \\
+Clinical fit & Intended population defined & Association and use evidence separately \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Security, usability, and clinical evidence}
+For security, map data flows and access roles first. Then review input handling, authentication, dependencies, logs, recovery, and any connected service. NIST SP 800-218 gives general secure-development practices. The FDA's February 2026 cybersecurity guidance addresses US medical devices with cybersecurity risk and superseded earlier guidance; the current page describes quality management and premarket-documentation considerations. Applying these ideas proportionally to a prototype helps expose a gap but does not establish that the prototype complies with a device requirement~\cite{nist2022ssdf,fda2026cyber} \chk.
+
+For usability, observe intended users performing representative tasks, including a wrong input or warning. FDA human-factors guidance emphasizes users, use environments and use-related harm for medical devices. A separate 2026 FDA document describes human-factors information for US marketing submissions. WCAG 2.2 provides web-accessibility criteria; passing a contrast or keyboard check would improve access but would not prove the clinical meaning of a score is understood. A usability study should record where a user hesitates, misses a warning, or interprets a draft status as approval~\cite{fda2026humanfactors,fda2026hfinformation,w3c2024wcag} \chk.
+
+For clinical validity, state the intended population, action and setting, then seek evidence of valid association, analytical performance and benefit or safe use in that setting. TRIPOD+AI helps report prediction-model studies transparently, but a completed reporting checklist is not a performance certification. The original KOOS, JR study is evidence about an instrument; it cannot validate the generated calculator. No clinical-validity study of any synthetic prototype in this report exists. These distinctions should accompany every demonstration, particularly one whose interface looks ready for patients~\cite{imdrf2017clinical,collins2024tripod,lyman2016koosjr}.
+
+\subsection{What a failed test should trigger}
+A failed test should lead to a documented response proportional to what failed. If a date calculation is wrong, stop that output and repair the transformation. If a warning is misunderstood, revise the interface and retest with intended users. If unauthorized access succeeds, isolate the data flow and review credentials, permissions, and logging before extending the prototype. If a score is correct but its clinical use is unsupported, more coding will not supply missing clinical evidence. These are proposed actions derived from distinct verification, security, usability, and clinical-evaluation layers~\cite{fda2023software,nist2022ssdf,fda2026humanfactors,imdrf2017clinical}.
+
+The failure record should preserve the original input, observed output, expected output, source rule, code revision, reviewer, and disposition. A fix can introduce a new defect; repeat the earlier fixtures and the case that exposed the issue. NIST SSDF describes practices for identifying and responding to vulnerabilities and defects across the lifecycle. In a medical setting the stakes of an error make an auditable record useful, but this report does not claim that a single log format satisfies any regulatory scheme~\cite{nist2022ssdf,imdrf2015qms}.
+
+Testing should also address uncertainty in a source. If two versions of a protocol disagree, the implementation must not silently pick one. If a PROM license or translation permission is unclear, a synthetic demonstration can still test the interface without copying protected items or entering real responses, while the rights question is resolved. If a risk model has only retrospective performance, that limits what the interface may claim about clinical use. The point is to make the reason for a stop visible, rather than to let a polished result erase the unresolved source issue~\cite{healthmeasures2026license,collins2024tripod,imdrf2017clinical} \chk.
+
+A small usability study can be designed before the software has clinical permission. Representative intended users can work through synthetic tasks while observers note whether they understand a draft result, notice an invalid-input warning, and know how to stop or correct an action. The test script should specify the task and expected safe behavior before observation; changing the script after a failure would hide the problem. FDA human-factors guidance emphasizes intended users, use settings, and use-related hazards. A handful of synthetic observations cannot establish clinical safety, but they can reveal interface defects that a formula test cannot see~\cite{fda2026humanfactors,fda2026hfinformation} \chk.
+
+Accessibility deserves its own check within that exercise. A warning conveyed only by red color or an unlabeled control may be missed for reasons unrelated to clinical expertise. WCAG 2.2 supplies testable web criteria for perceivable and operable interfaces. Passing those checks is valuable but does not establish that a clinician interprets the result correctly. The report therefore keeps accessibility evidence beside, rather than inside, the clinical-validity claim~\cite{w3c2024wcag,imdrf2017clinical}.
+
+Security tests should be tied to the actual capability of the prototype. A notebook with only synthetic inputs and no connected storage presents a different data path from a hosted form that accepts identifiers or a scheduler that can call an appointment API. The team should draw the data flow, identify which service receives each field, and test that an unauthorized account cannot read or alter the result. A successful denial in one test is useful but narrower than a complete security assessment. NIST SSDF and current FDA cybersecurity guidance support lifecycle attention to software risk; neither lets this report declare a particular app secure~\cite{nist2022ssdf,fda2026cyber} \chk.
+
+Usability and error recovery should be checked after every meaningful interface change, not merely after formulas are fixed. A score may be right while its label is ambiguous; a warning may be accurate while invisible; a disabled button may leave users unsure whether an action occurred. Observations with representative users should be recorded alongside the version tested so later changes can be traced. FDA human-factors guidance focuses on use-related hazards in a specified context, while WCAG criteria address web accessibility. The two types of evidence are complementary and neither substitutes for target-population clinical validation~\cite{fda2026humanfactors,w3c2024wcag,imdrf2017clinical} \chk.
+
+\begin{keytakeaways}
+  \item Test formulas against independent, versioned values.
+  \item A correct calculation can serve the wrong clinical use.
+  \item Test missing inputs, errors, access, and recovery.
+  \item Observe intended users and record use errors.
+  \item Clinical validity needs target-population evidence.
+\end{keytakeaways}
+
+\section{Handoff from prototype to a clinical product with IT and software engineering review}
+\label{sec:handoff}
+
+\subsection{Make the next decision reviewable}
+The purpose of handoff is to enable a decision, not to imply that an AI-generated prototype is ready for patients. A useful package contains intended use and users; clinical source and permission; data and output definitions; code and dependency versions; architecture and data flows; test evidence; known failures; risk log; user observations; maintenance owner; and unresolved decisions. NIST's Secure Software Development Framework supports records of secure development. IMDRF's quality-management document maps software lifecycle activities to SaMD considerations, while its clinical-evaluation document addresses evidence if an actual product is SaMD. None of these frameworks automatically approves a hypothetical tool~\cite{nist2022ssdf,imdrf2015qms,imdrf2017clinical}.
+
+Clinicians should own the clinical question, source rule, population, and limits of action. Engineers and IT should own implementation architecture, access, integration, versioning, testing and support. Governance and research reviewers should assess permission to use data and whether a study or further approval is needed. This is a proposed division of work, not a policy of any named hospital. WHO's AI-for-health guidance and NIST AI RMF support explicit accountability and risk governance; the specific sign-off route must be defined locally~\cite{who2021ethics,tabassi2023airmf} \chk.
+
+Table~\ref{tab:handoff} is a proposed handoff package for the synthetic follow-up scheduler. It names the evidence needed to reproduce a claim and exposes unresolved choices. The first entry fixes the narrow intended use. Later entries make it possible to ask who can see a date, who can change an appointment, and what happens when data are unavailable. The package does not show clinical safety: it makes the absence of evidence legible to the team that can commission the next work~\cite{nist2022ssdf,imdrf2015qms,fda2023software}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{A prototype handoff package gives each reviewer a concrete artifact and an unresolved decision. Conceptual adaptation from~\cite{nist2022ssdf,imdrf2015qms,fda2023software}.}
+\label{tab:handoff}
+\begin{tabularx}{\linewidth}{@{}P{2.7cm} Y Y@{}}
+\toprule
+\textbf{Artifact} & \textbf{Evidence to include} & \textbf{Decision still needed} \\
+\midrule
+Intended use & Draft date only; no booking or message & Is the proposed use clinically appropriate? \\
+Clinical rule & Versioned interval source and owner & Who approves later changes? \\
+Implementation & Code revision, dependencies, tests & Can IT maintain the service? \\
+Data flow & Roles, storage, connected systems & May real data enter this environment? \\
+Failure record & Invalid-date and service-failure behavior & Is recovery adequate for users? \\
+Evaluation & User observations and planned study & What clinical evidence is necessary? \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Regulatory and operational triage}
+The first regulatory question is what the actual software function does. US FDA clinical-decision-support guidance distinguishes functions under its statutory criteria and examples; its device-software guidance addresses documentation when a software function is a device. Those pages are useful examples of function-based triage, not a classification of the synthetic scheduler or a statement of Thai law~\cite{fda2026cds,fda2023software} \chk. IMDRF principles are nonbinding until taken up in a jurisdiction-specific framework~\cite{imdrf2017clinical}.
+
+Status also matters. As fetched on 2026-11-08, the FDA's AI-enabled device lifecycle document is draft and marked not for implementation, whereas its predetermined change control plan guidance is final for a particular marketing-submission context. The latter concerns planned validated modifications to AI-enabled devices; it is not a generic requirement for every prototype. The FDA's current cybersecurity and human-factors pages likewise address specified US device contexts. Table~\ref{tab:status} records these distinctions so the report cannot convert a draft, final guidance, and international principle into a single imaginary rule~\cite{fda2025aidraft,fda2025pccp,fda2026cyber,fda2026humanfactors} \chk.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Current source status and jurisdiction must accompany regulatory examples; this table does not classify an orthopedic prototype. Official status checked on 2026-11-08~\cite{imdrf2017clinical,fda2026cds,fda2025aidraft,fda2025pccp,fda2026cyber} \chk.}
+\label{tab:status}
+\begin{tabularx}{\linewidth}{@{}P{3.5cm} P{2.35cm} Y@{}}
+\toprule
+\textbf{Source} & \textbf{Status/scope} & \textbf{Use in this report} \\
+\midrule
+IMDRF SaMD evaluation & International principles; nonbinding & Evidence categories, not local law \\
+FDA CDS guidance & US function-focused guidance & Example of intended-use analysis \\
+FDA AI lifecycle document & Draft; not for implementation & Open issue for future device review \\
+FDA PCCP guidance & Final; specified US device context & Example of planned-change evidence \\
+FDA cybersecurity guidance & Final; US device context & Example of security evidence \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Data and operations remain even if a function is not a device. A handoff should identify every data source, whether it can contain identifiable information, external services, access roles, retention and deletion needs, logs, incident owner, and recovery path. A published URL is a technical capability; it does not establish permission to share a clinical tool. A maintenance plan should include how the team will detect changes in a source rule, dependency, or live population. NIST AI RMF organizes governance, mapping, measurement and management; WHO guidance emphasizes accountability. Neither replaces the local institution's decisions~\cite{tabassi2023airmf,who2021ethics,lovable2026publish} \chk.
+
+\subsection{The stopping decision}
+The most useful handoff may conclude that the prototype should remain a demonstration. Missing source rights, uncertain data permission, untested failure behavior, no user study, or an undefined clinical action are reasons to stop and specify the next study or engineering task. Figure~\ref{fig:handoff} shows this as a branching decision rather than a one-way ``deploy'' arrow. It is a proposed process, not a regulatory workflow mandated in every jurisdiction~\cite{imdrf2015qms,imdrf2017clinical,nist2022ssdf}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.65cm and 0.7cm]
+  \node[stage] (proto) {Prototype and handoff package};
+  \node[gatestage, right=of proto] (review) {Clinical, engineering, IT review};
+  \node[stage, right=of review] (evidence) {Further evidence or controlled design};
+  \node[stage, below=of review] (stop) {Stop or revise demonstration};
+  \draw[rr/arrow] (proto) -- (review);
+  \draw[rr/arrow] (review) -- (evidence);
+  \draw[rr/arrow] (review) -- (stop);
+\end{tikzpicture}
+\caption{A handoff should permit a documented stop or revision when evidence or permission is missing. Conceptual diagram, not to scale. Adapted from~\cite{imdrf2015qms,imdrf2017clinical,nist2022ssdf}.}
+\label{fig:handoff}
+\end{figure}
+
+\subsection{Define the evidence gate for the next stage}
+A handoff meeting should end with a concrete decision: continue as a synthetic demonstration, commission additional engineering or clinical evaluation, or stop the proposal. The decision should name the evidence gap and the owner who can close it. For the fictional scheduler, an unresolved interval rule is a clinical-content gap; an unsafe booking API is an engineering and permissions gap; lack of observed user behavior is a usability gap. None can be closed by asking the model for a more confident explanation. The proposed gate aligns with IMDRF's separation of clinical association, analytical validation and clinical validation, and with NIST's lifecycle approach~\cite{imdrf2017clinical,nist2022ssdf}.
+
+If the team considers a real patient-facing system, the package must be revised around its actual data sources, user roles, institution, and jurisdiction. The FDA sources in this report show why status must be checked: current final guidance, a draft AI lifecycle document, and a function-specific CDS document have different implications within the United States. They cannot be imported as Thai law. The institution may need additional ethics, privacy, information-security, and procurement decisions that this report cannot determine without its policies and contracts~\cite{fda2026cds,fda2025aidraft,fda2025pccp,who2021ethics} \chk.
+
+Finally, the operational owner must decide how a successful system would be monitored and changed. A source protocol can be revised; a dependency can become unsupported; a deployed workflow can expose different users and inputs from the synthetic tests. The handoff should assign who notices those changes, who can pause the tool, and which tests must be rerun. NIST AI RMF and IMDRF quality-management principles support an explicit lifecycle view. They do not supply a hospital-specific change board, so the exact approval sequence remains an open local decision~\cite{tabassi2023airmf,imdrf2015qms} \chk.
+
+The decision package should be reproducible by someone who did not watch the prototype being built. A reviewer should be able to start from the stated intended use, find the clinical source, reproduce the synthetic tests, inspect the known failures, and identify the person who can approve a change. If any of those links depends only on the original prompt author's memory, the handoff is incomplete. NIST and IMDRF lifecycle documents support explicit records and review roles, although they do not prescribe this exact package for a hypothetical orthopedic scheduler~\cite{nist2022ssdf,imdrf2015qms}.
+
+A stop decision is also an outcome worth recording. If the source rule is ambiguous, the data permission is unavailable, or the intended action cannot be tested safely, the team can retain the prototype as a teaching artifact and write down the evidence needed for reconsideration. This prevents the ability to publish a URL from being mistaken for an approval to deliver care. WHO's AI-for-health guidance provides the broader accountability context; the local decision maker and route remain to be specified by the actual institution~\cite{who2021ethics,lovable2026publish} \chk.
+
+\begin{keytakeaways}
+  \item Handoff a decision package, not only code.
+  \item State intended use, data flow, tests, and risks.
+  \item Clinical and engineering teams own different evidence.
+  \item US guidance does not determine Thai classification.
+  \item Publication and patient use need separate review.
+\end{keytakeaways}
+
+\section{Summary}
+\label{sec:summary}
+
+AI-assisted prototyping tools differ in where they execute, what they expose for review, and how inputs move through connected services. Product documentation can establish a feature at an access date, but not the safety of orthopedic software made with it~\cite{anthropic2026how,google2026colab,lovable2026welcome} \chk. A narrow intended use and independent acceptance tests make the first demonstration useful by revealing assumptions. A generated page, passing build, or single correct output is a limited observation, not a clinical conclusion~\cite{anthropic2026best,nist2022ssdf}.
+
+The source plan's workflow examples are best treated as candidate exercises until a real owner, source rule, audience, and review point are specified. A checklist is a team process; a scheduler can create consequential actions; educational material needs faculty checking. Calculation and research prototypes require extra traceability: instrument version, source permission, missing-data rule, formula or lookup, denominator, and audit trail. The published PROMIS fixture illustrates how a test can be grounded in a source without becoming a patient recommendation~\cite{who2009checklist,healthmeasures2023pf,cdisc2026odm}.
+
+Finally, verification, usability, security, clinical association, analytical validation and clinical validation answer different questions. A prototype may meet one and fail another. The handoff to engineers and IT should therefore list the evidence it has, the evidence it lacks, and the decision owners. International principles and US guidance can inform that discussion only within their stated scope; they cannot decide an actual Thai institution's path by themselves~\cite{imdrf2017clinical,fda2026cds,who2021ethics} \chk.
+
+\begin{keytakeaways}
+  \item A prototype is valuable when it exposes testable assumptions.
+  \item Correct code and clinical validity are separate findings.
+  \item Source, version, permissions, and failures travel with the artifact.
+  \item Real-world use requires a new evidence and governance decision.
+\end{keytakeaways}

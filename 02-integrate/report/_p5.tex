@@ -1,0 +1,100 @@
+\section{Review and approval workflow for AI-assisted documents, tables, and visuals before sharing.}
+\label{sec:release}
+
+\subsection{Review, approval, and roles}
+
+\begin{definition}{Artifact approval}
+A named human decision to release a specific version of a document, table, image, or slide for a defined audience and channel after its relevant claims and presentation have been checked.
+\end{definition}
+
+Review is a comparison of the artifact with source records and acceptance criteria; approval is a decision about the reviewed version. A tool-generated artifact remains a draft until that distinction is resolved. In the journal setting, ICMJE assigns accountability to human authors and asks for AI-use disclosure, while original orthopedic studies show why fluent text and plausible images require content review~\cite{icmje2026aiauthors,caterson2024practice,nassar2026fidelity,ajmera2024images}\chk. A local hospital may have different additional approvers and systems; the sequence below is a template, not an asserted institutional policy.
+
+The artifact owner should be identified before prompting. The same person may draft, check, and release a low-impact internal summary, but a patient-facing timeline may need a responsible clinician and a reader who can test clarity. A research chart may need the study analyst to confirm calculations. A clinical image may need a qualified domain reviewer to check orientation and interpretation. The reviewer must have access to the source, sufficient expertise, and authority to reject the artifact. Merely having a person click an accept button is not meaningful human oversight.
+
+\subsection{Plan and generate with controlled inputs}
+
+The plan records the artifact type, audience, source version, permitted tool and account, data class, owner, required output, and release criteria. For demonstrations, synthetic material should be used. Before any real clinical information is processed, the actual institutional rules and service agreement must be checked; no vendor help page by itself authorizes upload of patient data. This report does not infer a hospital's policies or privacy permissions.
+
+Product statements illustrate why account-specific review is necessary. Canva's AI terms and privacy settings describe possible technology-partner processing and user controls over improvement use~\cite{canva2026aiterms,canva2026privacysettings}\chk. Google's documentation describes Workspace file access restrictions and says private file content is not used to train foundation models under its stated conditions, while optional sharing with other services can involve different terms~\cite{google2026workspaceprivacy,google2026geminiprivacy}\chk. Microsoft describes commercial Copilot access through permitted Microsoft Graph content and says prompts, responses, and Graph data are not used for foundation-model training under its stated terms~\cite{microsoft2026copilotprivacy}\chk. These are vendor descriptions tied to particular products and account conditions as checked on 8 November 2026; they are not a blanket security assessment or local approval.
+
+Once the input boundary is set, the operator records tool, feature, date, prompt, source version, and generated output version. The record should make clear whether the tool rewrote a paragraph, generated an image, made a chart, or only suggested an outline. This specificity matters when correcting a later error. A changed source protocol may invalidate a timeline even if the design file itself has not changed.
+
+\subsection{Trace, calculate, and inspect}
+
+For every clinical instruction, number, quote, citation, image label, or chart, the reviewer should identify the specific source clause, cell range, table, original image, or protocol version. A reference-looking string is not enough; its publication and claim support must be checked. Nassar et al. document language-specific errors in simplified orthopedic education text, making translated output a distinct review task~\cite{nassar2026fidelity}. Microsoft likewise asks users to verify generated facts and figures before sharing~\cite{microsoft2026worddraft}\chk.
+
+Numerical outputs need an independent arithmetic pass. The reviewer checks totals, percentage denominators, units, missing values, chart scales, and confidence intervals against the underlying data. Canva documents that an AI chart may use sample values when no data are provided, while Google documents a generated-chart path whose linkage does not track later source edits~\cite{canva2026aicharts,google2026geminisheets}\chk. The verifier should open the actual chart data after any revision. A plotted value is meaningful only if the count, denominator, cohort, and date are known.
+
+The visual pass checks anatomy, laterality, labels, legend, asset license, and whether the image is decorative or evidence. Scientific figures should retain the original data or image and a trace of transformations; ORI's image-processing guidance supports this practice~\cite{ori2008imageguidelines}. The exported document or slide should be inspected at its use size. Microsoft's PowerPoint guidance gives concrete accessibility checks such as title uniqueness, reading order, contrast, and alt text~\cite{microsoft2026powerpointaccess}\chk. Those checks are especially valuable for charts that communicate by color alone.
+
+Figure~\ref{fig:release-swimlane} summarizes a proposed release path. Its gates are not a claim that any particular hospital requires this exact chain. Rather, they make explicit where a detected problem returns the artifact to drafting and where a named approver can stop release.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.55cm and 0.55cm]
+\node[rr/box,text width=2.55cm,minimum height=1.45cm,font=\small] (owner) {Owner defines\\source and criteria};
+\node[rr/box,text width=2.55cm,minimum height=1.45cm,font=\small,right=of owner] (ai) {AI produces\\candidate artifact};
+\node[rr/box,text width=2.55cm,minimum height=1.45cm,font=\small,right=of ai] (verify) {Reviewers check\\claims and format};
+\node[rr/accentbox,text width=2.55cm,minimum height=1.45cm,font=\small,right=of verify] (approve) {Named approver\\releases version};
+\draw[rr/arrow] (owner) -- (ai);
+\draw[rr/arrow] (ai) -- (verify);
+\draw[rr/arrow] (verify) -- (approve);
+\end{tikzpicture}
+\caption{A proposed artifact-release path assigns source, verification, and release decisions to identifiable people. Conceptual diagram, not to scale. Grounded in ICMJE accountability guidance and orthopedic output evaluations~\cite{icmje2026aiauthors,caterson2024practice,nassar2026fidelity}\chk.}
+\label{fig:release-swimlane}
+\end{figure}
+
+\subsection{Acceptance criteria by artifact}
+
+Table~\ref{tab:release-gates} presents proposed minimum gates. It does not replace local governance. A patient handout's contents must match an approved protocol; a research figure must retain data provenance; and a conference deck must distinguish illustrative images from measured results. Venue-specific AI disclosure and image permissions should be checked before submission, following ICMJE where that guidance applies~\cite{icmje2026aiauthors,icmje2026manuscript}\chk. Canva asset licenses and AI terms apply separately from the medical content check~\cite{canva2026contentlicense,canva2026aiterms}\chk.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Proposed release gates differ by artifact and audience; institutions and journals may add requirements. Based on original orthopedic error studies and publication guidance~\cite{caterson2024practice,nassar2026fidelity,ajmera2024images,icmje2026aiauthors}\chk.}
+\label{tab:release-gates}
+\begin{tabularx}{\linewidth}{@{}P{3.2cm}Y Y@{}}
+\toprule
+\textbf{Artifact} & \textbf{Evidence and reviewer} & \textbf{Stop-release example} \\
+\midrule
+Internal synthetic draft & Inputs identified; owner tags unverified claims & A fabricated source is silently presented as real \\
+Patient handout or timeline & Responsible clinician matches instructions and exceptions to approved protocol & Restriction or warning is missing, or translation changes meaning \\
+Teaching or conference deck & Presenter verifies citations, plots, labels, and accessibility & Decorative anatomy is shown as diagnostic evidence \\
+Research figure or table & Authors retain source data and document transformations & Generated measurement has no underlying data \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As a synthetic arithmetic check, consider a draft slide stating that 46 of 60 people returned at six weeks, or 76.7\%. Division gives \(46/60 \times 100 = 76.666\ldots\%\), which rounds as stated. The numerical operation is not enough: the verifier must still check whether all 60 were eligible for follow-up, what returned means, and whether the plotted bar uses the same denominator. If only 54 were eligible, the proportion would be different. No actual study outcome is asserted here; the example shows how a traceable calculation can still have an ambiguous population definition.
+
+\subsection{Disclosure, release, and re-review}
+
+For journal material, human authors must follow the venue's AI-use and image rules. ICMJE says AI-generated material is not an acceptable primary source and that AI assistance should be described as applicable in the cover letter and work~\cite{icmje2026aiauthors}\chk. Disclosure helps readers understand how an artifact was produced, but it does not substitute for a content audit. A legal license to use an image likewise does not validate its anatomy or clinical suitability.
+
+Approval should apply to a dated, identifiable version for a named audience and channel. If the protocol, source data, model feature, or asset license changes, the affected claims should be checked again. Canva's administrator controls and product terms can change~\cite{canva2026adminai,canva2026aiterms}\chk. A generic vendor statement should not be copied into a local privacy notice without checking the actual account and agreement. The professional obligation is to make the released statement and its source reviewable, and to withhold an artifact when a critical discrepancy remains.
+
+\subsection{The decision record and its limits}
+
+A short release record can state the artifact identifier and version, intended audience, source files and dates, tool and feature used, categories of AI assistance, reviewers, unresolved issues, and final approver. The record is particularly valuable when one output moves through several media. A patient handout may be printed, posted as a PDF, and excerpted into slides. If a source protocol changes, each derivative needs a targeted recheck. The report's proposed record is a governance aid, not a claim that ICMJE or a hospital prescribes those exact fields. ICMJE's actual scope concerns authorship, submission, figures, and AI-use disclosure in medical publishing~\cite{icmje2026aiauthors,icmje2026manuscript}\chk.
+
+The record should distinguish a verified statement from a design decision. For example, Canva chart help says sample data may be generated when no dataset is supplied~\cite{canva2026aicharts}\chk. A department might therefore require a source dataset for every research chart. A report can recommend that rule, but it should not present it as an existing legal requirement. Similar separation applies to vendors' privacy and training statements: each describes specified account conditions, whereas the hospital's authorization to process a class of information is a separate decision~\cite{google2026geminiprivacy,microsoft2026copilotprivacy,canva2026aiterms}\chk.
+
+The release decision also depends on the intended audience. An internal synthetic mock-up may remain marked draft while a source is unresolved. A patient instruction cannot silently omit a contraindication or local contact. A conference slide cannot show a generated chart as if it were a study result. A journal figure cannot replace observed anatomy with plausible pixels. These examples are proposed stop-release criteria derived from the original orthopedic text and illustration studies and professional guidance~\cite{caterson2024practice,nassar2026fidelity,ajmera2024images,icmje2026manuscript}\chk. They should be adapted to a local workflow by the people who own clinical, research, and data decisions.
+
+An apparent conflict between vendor statements may reflect different account types rather than a factual contradiction. Google describes restrictions for Workspace files under stated conditions, Microsoft describes commercial Copilot processing within its service boundary, and Canva's AI terms discuss technology partners and user controls~\cite{google2026workspaceprivacy,google2026geminiprivacy,microsoft2026copilotprivacy,canva2026aiterms,canva2026privacysettings}\chk. A responsible review does not reduce these statements to one blanket data-handling claim. It records which product, account, organization setting, and input class the team will use, then checks the applicable terms and local authorization. The same discipline applies to AI disclosure: the publication venue's current policy determines what must be reported, while the reviewer still checks every claim and image independently~\cite{icmje2026aiauthors}\chk.
+
+When a discrepancy is found, the decision record should identify the failed claim rather than merely mark the artifact as reviewed. A wrong percentage may require recalculation and a replacement chart; an incorrect translation may require another language review; a generated anatomical error may require replacing the entire image. Only the corrected version can be approved. This re-review loop is a proposed operational response to the distinct failure modes documented in spreadsheet generation, orthopedic text simplification, and anatomical illustration studies~\cite{zhao2024nl2formula,nassar2026fidelity,ajmera2024images}. It is not a measured standard for every hospital.
+
+\begin{keytakeaways}
+\item Record a specific version, audience, source, reviewers, and approver.
+\item Separate verified product facts from proposed local rules.
+\item Recheck derivative artifacts when their source changes.
+\item A release gate depends on the claim and its audience.
+\end{keytakeaways}
+
+\begin{keytakeaways}
+\item Name the artifact owner, source, audience, and release criteria first.
+\item Trace every clinical instruction and number to a specific record.
+\item Recompute charts and inspect the exported image at use size.
+\item Check account, license, and venue terms for the actual workflow \chk.
+\item A named person approves a specific version for release.
+\end{keytakeaways}

@@ -1,0 +1,4 @@
+10% prevalence: TP=90 FN=10 FP=90 TN=810
+sensitivity=90.00% specificity=90.00% ppv=50.00% npv=98.78%
+50% prevalence: TP=450 FN=50 FP=50 TN=450
+sensitivity=90.00% specificity=90.00% ppv=90.00% npv=90.00%

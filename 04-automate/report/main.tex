@@ -1,0 +1,43 @@
+% Report -- Agentic Workflows with Human Oversight
+% Compile:  latexmk -xelatex main.tex      (clean: latexmk -c)
+\documentclass[a4paper,12pt]{article}
+\usepackage[english]{../../_shared/latex/rr}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{decorations.pathreplacing}
+
+\rrsetshorttitle{Agentic AI and Oversight}
+\rrsetauthor{}
+\rrsetorg{}
+\rrsetaccessdate{9 November 2026}
+
+% ---------------------------------------------------------------------------
+% Local helpers
+% ---------------------------------------------------------------------------
+\newcommand{\chk}{~(verified Nov 2026)}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ra}{\,$\rightarrow$\,}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+
+\rrtitle{Level 4 — AUTOMATE}{Agentic Workflows with Human Oversight}{From asking AI to delegated, reviewable work in orthopedics}
+
+\begin{abstract}
+Agentic artificial intelligence changes the unit of work from a single answer to a sequence of proposed tool actions, observations, and revisions. This report examines that change for orthopedic surgeons who want to organize research and administrative work without surrendering clinical judgment. It distinguishes a chatbot, a fixed software workflow, and a model-directed agent; then traces a synthetic journal-club evidence task through source retrieval, field-level extraction, review, and an explicit stop. Original agent benchmarks demonstrate useful tool use but also show that long-horizon completion is configuration-dependent. Orthopedic studies support bounded screening, extraction, and classification tasks; they do not establish that a general agent can autonomously conduct a trustworthy review or improve patient outcomes. The report therefore develops a proposed human-approval design in which permissions, data class, side effects, and reversibility determine which actions can proceed. It describes indirect prompt injection as a trust-boundary failure and explains how a runtime harness can constrain tools, surface exact diffs, retain traces, and stop on errors. Institutional governance must separately define the purpose, authorized users, validation evidence, data rules, and accountable owner. Claude Cowork is treated as a dated product example, not a clinically validated system. The practical conclusion is to begin with bounded, source-linked drafts, verify the artifact and actual effects, and require independent clinical governance before any patient-facing action.
+\end{abstract}
+\rrkeywords{agentic AI, orthopedic research, human oversight, tool permissions, clinical governance}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{_p1}
+\input{_p2}
+
+\setlength{\bibsep}{0.15em}
+\bibliography{refs}
+
+\end{document}

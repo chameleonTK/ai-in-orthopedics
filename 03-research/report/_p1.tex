@@ -1,0 +1,275 @@
+\section{From clinical problem to research question}
+\label{sec:question}
+
+\subsection{The question is a decision boundary}
+
+A clinical problem is an uncertainty encountered in practice. A research question converts it into a comparison whose answer could change a decision. In the orthopedic setting, the question should specify who is studied, which treatment or exposure is under consideration, what it is compared with, and which outcome matters. The PICO formulation is presented to orthopedic surgeons as a way to make these components explicit; the surgeon-facing article is methodological guidance, rather than evidence that the mnemonic itself improves studies~\cite{stark2023question}. The AHRQ comparative-effectiveness methods guide extends the components to PICOTS, adding timing and setting, because an outcome without a follow-up point or clinical context may not identify the same decision~\cite{ahrq2014methods}.
+
+\begin{definition}{PICOTS}
+Population, intervention, comparator, outcomes, timing, and setting specify the comparison and the conditions under which its answer is intended to apply~\cite{ahrq2014methods}.
+\end{definition}
+
+For the running \emph{synthetic} example, the first sentence is: among adults after elective total knee arthroplasty at one center, does a structured home programme, compared with supervised outpatient rehabilitation, change a prespecified patient-reported function score at 12 weeks? It is deliberately incomplete as a real protocol. The clinician still has to define the exact rehabilitation dose and adherence rule, comparator intensity, outcome instrument, meaningful difference, exclusions, cointerventions, and assessment window. Those decisions affect eligibility, measurement, and interpretation, and cannot be inferred safely from a model's fluent expansion of the sentence~\cite{ahrq2014methods}.
+
+Table~\ref{tab:picots} makes the missing decisions visible. The text in its example column is illustrative, with no patient data or observed result. Its value is that each row can be checked by a clinician before a search or protocol is frozen.
+
+\begin{table}[htbp]
+\centering\small
+\caption{PICOTS exposes the decisions hidden in an illustrative total-knee rehabilitation question. Definitions adapted from~\cite{ahrq2014methods}; example entries are synthetic.}
+\label{tab:picots}
+\begin{tabularx}{\linewidth}{@{}p{1.9cm}Y Y@{}}
+\toprule
+\textbf{Element} & \textbf{Illustrative specification} & \textbf{Decision still needed} \\
+\midrule
+Population & Adults after elective total knee arthroplasty & Eligibility, baseline function, and exclusions \\
+Intervention & Structured home rehabilitation & Components, frequency, adherence, and support \\
+Comparator & Supervised outpatient rehabilitation & Intensity, cointerventions, and usual-care variation \\
+Outcome & Patient-reported function & Instrument, scale, meaningful change, and assessor \\
+Timing & 12 weeks & Visit window and later follow-up \\
+Setting & One orthopedic center & Generalizability and referral pathway \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The feasibility and value of this question require another review. FINER asks whether it is feasible, interesting, novel, ethical, and relevant; it is a planning aid, not a measured guarantee of quality~\cite{covvey2024question}. The center needs to know whether enough eligible patients can be recruited, whether the proposed contrast reflects an actual choice, and whether consent and oversight are possible. Novelty requires a documented search and specialist judgment. A model can suggest synonyms and potential confounders, but it cannot know the site's actual referral route, resources, or ethics decision unless those facts are supplied through an authorized process~\cite{ahrq2014methods,stark2023question}.
+
+\subsection{A bounded AI-assisted formulation sequence}
+
+The research notes propose a seven-step sequence, synthesized from question-development guidance rather than validated as a package. First, the surgeon writes the clinical uncertainty in plain language. Second, the team identifies the decision and patient-important outcomes. Third, it specifies PICOTS. Fourth, AI may generate candidate omissions, variants, and confounders. Fifth, clinicians and relevant collaborators review importance, feasibility, ethics, and candidate outcomes. Sixth, the team searches prior work and revises the question. Seventh, it freezes a final question and protocol before data collection. AHRQ describes key questions as controlling later searching, eligibility, extraction, synthesis, and reporting, so ambiguity at the outset propagates through the rest of the project~\cite{ahrq2014methods}.
+
+Figure~\ref{fig:questionflow} represents this as a sequence with two human gates. The arrows are a proposed teaching workflow, not the result of a comparative study. A productive AI prompt in the fourth stage might ask for alternate population terms, competing outcome definitions, or baseline variables that could influence rehabilitation choice. Each suggestion is then checked against the actual clinical setting. The system should not be asked to declare novelty based on its own memory or to select the most convenient endpoint after seeing results~\cite{ahrq2014methods,nlm2026pubmedhelp}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.65cm and 0.72cm]
+\node[rr/box,text width=2.6cm,minimum height=1.25cm] (a) {Clinical uncertainty};
+\node[rr/box,right=of a,text width=2.6cm,minimum height=1.25cm] (b) {PICOTS and candidate terms};
+\node[rr/accentbox,right=of b,text width=2.6cm,minimum height=1.25cm] (c) {Clinical and methods review};
+\node[rr/box,right=of c,text width=2.6cm,minimum height=1.25cm] (d) {Documented search and final question};
+\draw[rr/arrow] (a) -- (b);\draw[rr/arrow] (b) -- (c);\draw[rr/arrow] (c) -- (d);
+\end{tikzpicture}
+\caption{Question formulation uses AI for candidate terms while clinicians and methodologists approve the actual comparison. Conceptual workflow, not a validated intervention; adapted from~\cite{stark2023question,ahrq2014methods,covvey2024question}.}
+\label{fig:questionflow}
+\end{figure}
+
+This sequence can also fail by being too narrow or too broad. A very narrow question may be easy to phrase but impossible to recruit; an extremely broad question may mix interventions, outcomes, and settings that are not comparable. AHRQ treats question development as iterative and stakeholder-facing~\cite{ahrq2014methods}. A purported gap can disappear when a different synonym, database, or citation path retrieves older work. That is why the same team should retain both the original uncertainty and a dated record of each revision to the final question~\cite{nlm2026pubmedhelp,hirt2024tarcis}.
+
+\subsection{STORM as an example with a strict evidence boundary}
+
+STORM expands a topic through retrieval, multiple perspectives, follow-up questions, and outline refinement. Its original paper addresses Wikipedia-style article writing. The authors' repository describes the knowledge-curation workflow and provides implementation materials, but repository state is time-sensitive~\cite{shao2024storm,stanford2026stormrepo}. The mechanism suggests a teaching exercise: ask how a surgeon, patient, physiotherapist, and statistician might describe the same rehabilitation uncertainty, then have those people decide which questions matter. This is an inference from STORM's perspective-guided design, not a tested orthopedic research-question method.
+
+The original evaluation illustrates the boundary. Ten experienced Wikipedia editors rated 20 pairs of articles, with two editors per pair. In Table 6, the share of organization ratings at least 4 of 7 was 70.0\% for STORM and 45.0\% for outline-driven retrieval-augmented generation, with paired-test $p=0.005$. Coverage shares were 67.5\% and 57.5\%, but the reported $p=0.084$ does not support the same strength of inference at a conventional 0.05 threshold. Verifiability-good shares were 67.5\% for both, with $p=0.843$~\cite{shao2024storm}. These are article-quality ratings, not clinical protocol quality, hypothesis novelty, feasibility, or patient outcomes. Table~\ref{tab:stormboundary} states the distinction explicitly.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The STORM study evaluated Wikipedia-style article writing; its results do not validate orthopedic protocol development. Values are from Table 6 of~\cite{shao2024storm}.}
+\label{tab:stormboundary}
+\begin{tabularx}{\linewidth}{@{}Y r r Y@{}}
+\toprule
+\textbf{Rated dimension} & \textbf{STORM} & \textbf{oRAG} & \textbf{Interpretation} \\
+\midrule
+Organization rated at least 4/7 & 70.0\% & 45.0\% & Article organization; $p=0.005$ \\
+Coverage rated at least 4/7 & 67.5\% & 57.5\% & Article coverage; $p=0.084$ \\
+Verifiability rated at least 4/7 & 67.5\% & 67.5\% & No difference in reported shares; $p=0.843$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The same paper discusses transferred source bias, false connections between facts, and verifiability limits~\cite{shao2024storm}. Those limitations are especially relevant when a generated outline appears to settle an orthopedic question that has not been checked against original trials, registry entries, or local feasibility. The defensible use is to provoke more precise questions; it does not delegate the final question to the system.
+
+\subsection{Record the reasoning behind the final question}
+
+A useful question-development record keeps the starting uncertainty, each candidate formulation, the reason a candidate was rejected, and the final wording. For the synthetic knee-rehabilitation example, a suggestion to compare ``all rehabilitation'' with ``usual care'' should be rejected or refined because both phrases hide substantial variation. A suggestion to use ``improvement'' as an endpoint should be revised to name an instrument, assessment window, and target contrast. These checks follow PICOTS guidance and its link from key questions to eligibility and extraction~\cite{ahrq2014methods}. They make it possible to see whether an apparently missing study is truly outside scope or merely uses a different name for a similar programme.
+
+The decision record should also separate three kinds of uncertainty. A \emph{clinical} uncertainty concerns which outcome matters to patients and surgeons. A \emph{methodological} uncertainty concerns whether the comparison can be estimated credibly with available recruitment and data. A \emph{literature} uncertainty concerns whether prior work has already answered the question. AI can generate alternatives in all three categories, but each requires a different human check: clinical discussion, methods and ethics review, or a documented search~\cite{stark2023question,covvey2024question,ahrq2014methods}. Conflating them invites a model to call a question novel merely because its first search or internal memory missed a paper.
+
+For teaching, the team can compare the human-written initial question with AI-proposed variants and annotate each difference. Does a variant change the population, intervention, outcome, timing, or setting? Does it widen eligibility beyond what the clinic can study? Does it insert a causal claim that the available design could not support? The purpose is to expose hidden choices, not to count the number of generated suggestions. No reviewed source establishes that this exercise improves orthopedic research outcomes; it remains an instructional adaptation of question-formulation principles~\cite{ahrq2014methods,shao2024storm}.
+
+\begin{keytakeaways}
+\item Start from a decision-relevant clinical uncertainty.
+\item Specify population, comparison, outcome, timing, and setting.
+\item Ask AI for omissions; let experts decide the question.
+\item Check feasibility and novelty with data and a documented search.
+\item STORM's measured task was article writing, not clinical protocols.
+\end{keytakeaways}
+
+\section{Literature search and discovery}
+\label{sec:search}
+
+\subsection{Reproducibility requires a saved strategy}
+
+A reproducible search records where, when, and how records were found. It includes the database and platform, complete query strings, date, limits, and supplementary methods. A discovery tool can suggest related papers or summarize search results, but it does not establish that all eligible studies were retrieved. PRISMA 2020 item 7 calls for full strategies for each searched source in a systematic review, and item 8 calls for a transparent selection process with any automation reported~\cite{page2021prisma}. PRISMA-S adds 16 search-reporting items and explicitly distinguishes reporting quality from the conduct or evaluation of the search itself~\cite{rethlefsen2021prismas}.
+
+\begin{definition}{Reproducible search record}
+A record of information sources, platform-specific query syntax, search date, limits, yields, exports, and supplementary routes that lets another researcher reconstruct what was attempted~\cite{rethlefsen2021prismas,page2021prisma}.
+\end{definition}
+
+The work starts by identifying concepts from the question and terms that can express them. Synonyms and spelling variants are OR-combined within a concept; concepts are AND-combined. Controlled vocabulary, such as MeSH, may complement text words. Limits must be justified. The strategy is translated for each database rather than copied as an unchanged string, because field tags and indexing differ. NLM's PubMed guidance describes field tags, Advanced Search, Search Details, automatic term mapping, and MeSH; quoted phrases and tags may alter mapping, so the displayed translation should be inspected~\cite{nlm2026pubmedhelp}. Scopus documents its own \code{TITLE-ABS-KEY} field and Boolean or proximity operators, while warning that field restrictions can exclude records without those fields. Its coverage is distinct from PubMed's~\cite{elsevier2026scopusadvanced,elsevier2026scopuscontent}. These platform details are current as checked on 8 November 2026.\chk
+
+Before final execution, a second reviewer can use PRESS to examine the translation of the question into concepts, Boolean and proximity operators, subject headings, text words, syntax, and limits. The PRESS 2015 guidance arose from a review, survey, and consensus process; its peer-review checklist can catch search errors but cannot prove complete recall~\cite{mcgowan2016press}. The Cochrane Handbook places sensitive term-based searching at the center of intervention reviews and recognizes supplementary searches when databases miss studies~\cite{cochrane2024searching}. Figure~\ref{fig:retrievallanes} shows the three routes that may generate candidates, all converging on original-paper screening.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.45cm and 0.65cm]
+\node[rr/box,text width=3.2cm] (db) {Structured database search\\Exact strategy and date};
+\node[rr/box,below=of db,text width=3.2cm] (cit) {Citation discovery\\Seeds and iterations};
+\node[rr/box,below=of cit,text width=3.2cm] (ai) {AI summaries\\Orientation only};
+\node[rr/accentbox,right=3cm of cit,text width=3.7cm,minimum height=1.5cm] (screen) {Original-study screening and source verification};
+\draw[rr/arrow] (db.east) -- (screen.north west);
+\draw[rr/arrow] (cit) -- (screen);
+\draw[rr/arrow] (ai.east) -- (screen.south west);
+\end{tikzpicture}
+\caption{Structured retrieval, citation discovery, and AI summaries serve different functions; candidate studies still require original-source screening. Conceptual diagram, not to scale. Adapted from~\cite{nlm2026pubmedhelp,hirt2024tarcis,researchrabbit2026methods,consensus2026how}.}
+\label{fig:retrievallanes}
+\end{figure}
+
+For the synthetic rehabilitation question, a preliminary logic sketch might be \code{(total knee arthroplasty OR knee replacement) AND (home rehabilitation OR home exercise) AND (outpatient physiotherapy OR supervised rehabilitation)}. It has \emph{not} been executed or peer-reviewed. A final PubMed strategy would need tested MeSH terms, variants, field tags, and justified limits; translation into Scopus would need its own syntax. Reporting a hit count for the sketch would invent a result~\cite{nlm2026pubmedhelp,mcgowan2016press,elsevier2026scopusadvanced}. Table~\ref{tab:searchlog} gives the search log that should accompany the final executed strategy.
+
+\begin{table}[htbp]
+\centering\small
+\caption{A search log makes the retrieval path auditable; all entries shown are fields to complete, not performed searches. Adapted from~\cite{rethlefsen2021prismas,hirt2024tarcis}.}
+\label{tab:searchlog}
+\begin{tabularx}{\linewidth}{@{}p{3.2cm}Y@{}}
+\toprule
+\textbf{Field} & \textbf{What the research team records} \\
+\midrule
+Source and platform & Database, interface, provider, and coverage notes \\
+Query and version & Exact line-by-line syntax, controlled terms, field tags, and saved version \\
+Execution & Date, time zone, years covered, and limits with rationale \\
+Yield and export & Number of records, file name, format, and deduplication method \\
+Supplementary search & Seed paper, direction, citation index, iterations, and screening count \\
+Review & Search peer reviewer, corrections, and final approval \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Supplementary discovery has a different evidentiary role}
+
+ResearchRabbit's official materials describe recommendations from citations, references, shared-citation relations, and author links; its core recommendation mechanism is not described as an LLM. That makes it useful for following a research community or finding terminology adjacent to seed papers, but its documentation does not establish complete recall for a systematic review~\cite{researchrabbit2026methods,researchrabbit2025finding}. Consensus says it retrieves papers before generating cited AI summaries and acknowledges that the model can misinterpret a paper. It can orient a reader to candidates, but the original results must be checked~\cite{consensus2026how}. These are product descriptions checked on 8 November 2026.\chk
+
+Connected Papers appears in the source plan as a literature-landscape tool. Its official About page delivered only a JavaScript shell to the researcher, so current graph construction and features were not directly verified. The report therefore does not describe its algorithm or use it as evidence of retrieval completeness~\cite{connectedpapers2026about}. A vendor interface that says ``relevant papers'' answers a discovery task; a formal review asks for an auditable set of eligible studies. The two tasks need different evidence and records~\cite{rethlefsen2021prismas,researchrabbit2026methods}.
+
+Backward and forward citation searching can find studies that terms miss. TARCiS advises documenting the seed set, direction, index, date, iterations, deduplication, screening, and yield, and cautions against standalone citation searching when completeness of recall is the aim~\cite{hirt2024tarcis,basel2026tarcis}. A network diagram may show influence or similarity; neither centrality nor citation count establishes low bias or a treatment effect. A found paper still needs its actual methods, population, and results read~\cite{researchrabbit2025finding,cochrane2024searching}. Table~\ref{tab:searchroutes} summarizes the division of labor.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Search routes produce different evidence products and require different checks. Adapted from~\cite{rethlefsen2021prismas,hirt2024tarcis,researchrabbit2026methods,consensus2026how}.}
+\label{tab:searchroutes}
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}Y Y@{}}
+\toprule
+\textbf{Route} & \textbf{Useful output} & \textbf{Required check} \\
+\midrule
+Database strategy & Reproducible candidate record set & Syntax, coverage, date, limits, and screening \\
+Citation network & Adjacent papers and authors & Seeds, direction, iterations, and eligibility \\
+AI summary & Quick orientation to candidate claims & Original passage, table, denominator, and context \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The search team should not conflate PRISMA-S, PRESS, and TARCiS. PRISMA-S addresses what to report; PRESS helps peer-review a strategy; TARCiS addresses supplementary citation searching. Applying all three can improve transparency and find errors, but none proves that a particular review found every relevant study~\cite{rethlefsen2021prismas,mcgowan2016press,hirt2024tarcis}. The same distinction applies to PRISMA 2020: it tells authors how to report identification and selection, while the validity of the resulting synthesis depends on the underlying conduct~\cite{page2021prisma}.
+
+\subsection{Translate, test, and archive a search}
+
+The synthetic question illustrates why a platform translation is a methodological task. A PubMed search may combine MeSH with text-word variants and inspect Search Details to see how the platform mapped a phrase. A Scopus search may put selected words in \code{TITLE-ABS-KEY} and use its own Boolean or proximity syntax. Copying a PubMed field tag into Scopus, or assuming that both sources cover identical journals and dates, would change retrieval in ways a reader could not reconstruct~\cite{nlm2026pubmedhelp,elsevier2026scopusadvanced,elsevier2026scopuscontent}. The record should therefore store each final query as actually run, not only a generic concept list. These platform behaviors were checked on 8 November 2026.\chk
+
+Before counting records, the team can identify a small set of known relevant papers from the clinical team or prior guideline and ask whether the draft strategy retrieves them. Failure does not by itself reveal the best fix: the paper may use an unexpected synonym, be indexed differently, or lie outside the database's coverage. The reviewer then inspects the text-word block, controlled terms, limits, and platform translation. PRESS supplies a structured review of these elements before the final search~\cite{mcgowan2016press,nlm2026pubmedhelp}. The method remains a check on the search design, not a claim that the final strategy has perfect recall.
+
+After execution, the archive should preserve the exact database and platform, date and time zone, full line-by-line query, limits and their rationale, exported records, deduplication approach, and counts before and after screening. A later update should carry its own version and date. If the team adds forward or backward citation searching, it should identify seeds, index, direction, iterations, and yield separately from the structured database set, as TARCiS recommends~\cite{rethlefsen2021prismas,hirt2024tarcis}. An AI-generated paper summary can enter the workflow only as a candidate pointer; the original article and its methods still determine eligibility and extraction~\cite{consensus2026how,page2021prisma}.
+
+\begin{keytakeaways}
+\item Save exact searches, platforms, dates, and limits.
+\item Peer-review search logic before database translation.
+\item Use citation graphs to supplement documented retrieval.
+\item Check AI summaries against original studies.
+\item Log seeds, iterations, and screening for citation searches.
+\end{keytakeaways}
+
+\section{Evidence synthesis and research gaps}
+\label{sec:gaps}
+
+\subsection{The study is the unit of comparison}
+
+Evidence synthesis is a planned comparison of studies addressing a defined question. Eligibility, extraction, risk of bias, and reasons for agreement or disagreement must be explicit. A literature matrix is an extraction aid, not a systematic review in itself. A single trial can have a registry entry, protocol, conference abstract, and final article; these are multiple reports of one study, not independent rows. Cochrane's data-collection chapter calls for linking such reports and preplanning the data needed for analysis~\cite{cochrane2024collecting}. PRISMA 2020 requires transparent reporting of identification, selection, data items, bias assessment, synthesis, and certainty; it cannot retrospectively make an incomplete search comprehensive~\cite{page2021prisma}.
+
+\begin{definition}{Evidence-matrix row}
+One distinct study, linked to all of its reports, with extracted population, intervention, comparator, outcomes, results, limitations, and exact source locations~\cite{cochrane2024collecting}.
+\end{definition}
+
+A robust extraction form records study ID, setting, design, eligibility, baseline population, rehabilitation components and dose, comparator, cointerventions, outcome instrument and time, analyzed denominator, effect estimate and interval, missing data, risk of bias, funding, and relevance to the local question. Each numerical field should point to the page, table, or figure where it appears. Cochrane Chapter 5 provides a methodological basis for piloting the form and resolving disagreements against source material~\cite{cochrane2024collecting}. ``Not measured,'' ``measured but unreported,'' ``unavailable,'' and ``not applicable'' are different states; a blank cell hides which one applies.
+
+Table~\ref{tab:matrix} is an entirely synthetic matrix. The impossible 31/30 cell is intentional: it is a quality-control trigger, not a clinical result. The example shows why a matrix needs denominator checks before any pattern is interpreted. The S1 and S2 rows also differ in time and design, so their effect estimates cannot simply be pooled to answer a 12-month causal question~\cite{cochrane2024collecting,hernan2016target}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{An illustrative evidence matrix shows how time, design, and an impossible numerator can change a proposed gap. All study IDs and values are synthetic; the field schema follows~\cite{cochrane2024collecting}.}
+\label{tab:matrix}
+\begin{tabularx}{\linewidth}{@{}P{0.65cm}P{2.4cm}P{2.4cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Design and population} & \textbf{Invented outcome} & \textbf{First interpretation and check} \\
+\midrule
+S1 & Randomized; 80 adults & Function at 3 months: +4 points (95\% CI $-2$ to $+10$) & Short follow-up and imprecise estimate; cannot answer 12-month question \\
+S2 & Retrospective; 240 adults & Function at 12 months: adjusted +7 points (95\% CI $+1$ to $+13$) & Longer follow-up, but baseline severity may confound referral \\
+S3 & Randomized; 60 adults & Return to activity at 12 months: 31/30 vs 24/30 & Impossible numerator; reject extracted cell until original report checked \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{From a matrix to a provisional gap}
+
+Two apparently conflicting papers may differ in population, rehabilitation intensity, adherence, outcome instrument, follow-up, or missing-data pattern. Risk of bias adds another dimension. RoB 2 assesses randomized results through domains including randomization, deviations, missing outcomes, outcome measurement, and selective reporting~\cite{sterne2019rob2}. A reporting checklist is not a bias instrument~\cite{equator2026strobe}. Before considering a pooled estimate, the team must ask whether the studies represent a clinically coherent contrast, and whether their uncertainty intervals and bias judgments support a common interpretation~\cite{cochrane2024collecting,sterne2019rob2}.
+
+Robinson and colleagues described a framework that records a gap in PICOS terms and explains why it exists: absent or imprecise evidence, inconsistent evidence, biased evidence, or evidence that addresses a different question. The original development and pilot work, and a subsequent AHRQ application to 50 reviews, are methods evidence rather than proof that a given orthopedic gap exists~\cite{robinson2011gaps,ahrq2013gaps}. A gap statement for the synthetic matrix might say that directly comparable, low-bias evidence for 12-month function in the specified population and rehabilitation contrast appears limited. It remains provisional: the search may be incomplete, S3 is not yet corrected, S2's causal interpretation is uncertain, and ongoing studies may be registered elsewhere.
+
+Figure~\ref{fig:gapflow} represents the checks between an empty matrix cell and a defensible statement. A missing row can reflect an omitted synonym, database, language, or indexing path; a missing value can reflect an unreported outcome rather than an unmeasured one. The final classification needs clinical and methods review in addition to a search update~\cite{robinson2011gaps,ahrq2013gaps,page2021prisma}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.55cm]
+\node[rr/box,text width=9.2cm] (a) {Candidate empty or conflicting evidence-matrix cell};
+\node[rr/box,below=of a,text width=9.2cm] (b) {Audit search and link multiple reports of each study};
+\node[rr/box,below=of b,text width=9.2cm] (c) {Classify bias, precision, consistency, and relevance};
+\node[rr/accentbox,below=of c,text width=9.2cm] (d) {Clinical and methodological review of provisional gap};
+\foreach \x/\y in {a/b,b/c,c/d}{\draw[rr/arrow] (\x) -- (\y);}
+\end{tikzpicture}
+\caption{An apparent gap requires a search audit, study deduplication, evidence appraisal, and expert review. Conceptual diagram, not a validated algorithm; adapted from~\cite{robinson2011gaps,ahrq2013gaps,cochrane2024collecting}.}
+\label{fig:gapflow}
+\end{figure}
+
+\subsection{Gemini Notebook and extraction error}
+
+Gemini Notebook can hold selected source documents and cite passages in a chat response; Google describes uploads including PDFs, documents, web material, and CSV files. Its help also states that generated outputs are not automatically updated when source material changes and that a note itself may become a cited source~\cite{google2026notebooksources,google2026notebooknotes,google2026notebookchat}. These are product capabilities as checked on 8 November 2026, not evidence that a notebook conducts a complete search or extracts orthopedic outcomes correctly.\chk\ A citation chip may point to a secondary note, and a PDF parser may associate the wrong number with the right study. The team should log the active source set, source version, page/table location, correction, and reviewer for each matrix cell.
+
+Two original tests illustrate the problem without claiming a universal error rate. Konet and colleagues evaluated prespecified fields from 10 articles; the paper reports 151/157 correct for one direct model pipeline and 108/157 for a model-plus-PDF-plugin pipeline. When selected text was supplied directly, the reported correctness rose to 98.7\% and 100\%, respectively. That comparison points to source parsing as a substantial failure source in this small test, not to performance for Gemini Notebook or orthopedic papers~\cite{konet2024extraction}. Mahmoudi and colleagues tested 60 human-coded elements from COVID-19 modeling studies over 420 queries. Their final prompt yielded 43/60 elements; explicit study-setting elements were 28/30 while more subjective behavioral elements were 15/30~\cite{mahmoudi2025extraction}. Different tasks, prompts, and gold standards prevent a simple ranking across these studies, but both support field-level checking.
+
+Table~\ref{tab:extractionaudit} turns that evidence into a practical audit. The same matrix row can pass citation-identity checks and still fail support checks if a denominator, time point, or comparator was read incorrectly. For high-impact fields, a second extractor should compare the candidate value with the original result table before analysis~\cite{cochrane2024collecting,konet2024extraction,mahmoudi2025extraction}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{A field-level audit addresses both source-parsing and interpretation errors seen in original extraction studies. Adapted from~\cite{cochrane2024collecting,konet2024extraction,mahmoudi2025extraction}.}
+\label{tab:extractionaudit}
+\begin{tabularx}{\linewidth}{@{}p{2.5cm}Y Y@{}}
+\toprule
+\textbf{Field type} & \textbf{AI proposal} & \textbf{Human check} \\
+\midrule
+Study identity & One row per file & Link protocol, registry, and paper to one study \\
+Explicit result & Value and denominator & Read original table, arm, and time point \\
+Interpretive field & Bias or intervention category & Check definitions and justify judgment \\
+Missing field & Blank cell & Classify unmeasured, unreported, unavailable, or inapplicable \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The most important misconception is that ``nothing in my notebook'' means ``no evidence exists.'' It only means that the selected corpus lacks a retrieved source. Likewise, concordant AI summaries do not resolve heterogeneous interventions or risk of bias. A surgeon can assess clinical comparability, an information specialist can inspect retrieval, and a methodologist can review bias and gap reasoning. These are proposed allocations of work, not demonstrated productivity gains~\cite{page2021prisma,cochrane2024collecting,robinson2011gaps}.
+
+\subsection{Resolve apparent agreement and disagreement}
+
+The matrix is most informative when the team reads across rows in a fixed order. First, compare eligibility and baseline population: an association in a high-risk referred group may not answer a question about all eligible postoperative patients. Second, compare the actual intervention and comparator components, including supervision intensity, cointerventions, and adherence. Third, align outcome instruments and time points. A three-month function score and a 12-month return-to-activity outcome are not interchangeable merely because both concern recovery. Fourth, compare effect estimates with their uncertainty and missing-data patterns. Finally, review risk of bias separately from how completely the paper reported its methods~\cite{cochrane2024collecting,sterne2019rob2,equator2026strobe}. This order can turn an apparent conflict into a difference of question, measurement, or design.
+
+The synthetic S1--S3 matrix shows three distinct diagnoses. S1 can inform a short-term function contrast but cannot answer the prespecified 12-month endpoint. S2 has the longer time horizon, yet baseline selection into supervised care may confound its contrast; an adjusted estimate remains subject to what was measured and how. S3 cannot be interpreted until its impossible numerator is corrected from the original report. A model that simply averages the three displayed effects would mix dissimilar outcomes and an invalid cell. The example is a checking exercise, not a real evidence synthesis~\cite{cochrane2024collecting,hernan2016target}.
+
+Only after these checks should the team label a gap. ``No study'' is different from ``a study measured the outcome but did not report it,'' ``a study reported a very imprecise estimate,'' or ``the available estimate is at high risk of bias.'' Robinson's framework gives the question structure and a reason category; the AHRQ evaluation demonstrates how many distinct gaps a broad evidence base can produce and the difficulty of combining them consistently~\cite{robinson2011gaps,ahrq2013gaps}. The team should update the search and inspect registries or ongoing work before describing a gap as a novel research opportunity. An AI-filled matrix can reduce clerical effort only if its cells remain linked to original pages and independently checked; the extraction evaluations do not establish a validated orthopedic gap detector~\cite{konet2024extraction,mahmoudi2025extraction}.
+
+\begin{keytakeaways}
+\item Treat each study, not each paper, as one matrix row.
+\item Record source location and uncertainty for every extracted field.
+\item Compare clinical relevance and bias before pooling.
+\item Verify AI-filled cells against original tables.
+\item Confirm candidate gaps with an updated search.
+\end{keytakeaways}

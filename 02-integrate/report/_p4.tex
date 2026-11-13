@@ -1,0 +1,105 @@
+\section{Scientific figures versus decorative images: anatomy, orientation, labels, implants, and misleading generated details.}
+\label{sec:figures}
+
+\subsection{Classify the claim before evaluating the picture}
+
+\begin{definition}{Scientific figure}
+A visual element that conveys an observation, measurement, method, or anatomical relationship offered as evidence. Its labels, scale, orientation, source, and transformations must be checkable against an underlying record or qualified reference.
+\end{definition}
+
+A decorative image creates visual context; it need not depict measured data. A teaching schematic asserts selected relationships. A clinical image is a record of a real case and requires provenance and appropriate privacy and interpretation. A research plot or image carries evidence through points, bars, anatomy, segmentation, or measurements. These are operational categories, not a claim that every image can be classified by appearance alone. The surrounding caption and context determine what a reader is invited to infer. A generated knee shape behind a title may be decorative; the same pixels under a caption asserting component alignment become a scientific claim.
+
+ICMJE requires clear figure symbols and explanatory legends for journal manuscripts and addresses attribution and permissions when published material is reused~\cite{icmje2026manuscript}\chk. The U.S. Office of Research Integrity's hosted image-processing guidance treats scientific digital images as data and recommends retaining originals while processing copies~\cite{ori2008imageguidelines}. This does not establish a universal legal rule for every clinic image, but it gives a practical provenance principle: a final figure should be traceable to the original. ICMJE also places accuracy and originality responsibility with human authors and asks for disclosure of relevant AI assistance in submissions~\cite{icmje2026aiauthors}\chk.
+
+Table~\ref{tab:figure-types} separates the minimum checks by visual type. The table is a proposed workflow interpretation of the professional guidance; actual journal and institutional requirements may add conditions. It is particularly useful when a design tool mixes generated graphics, licensed library assets, and study data in one canvas.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Different visual roles require different source and review checks. Proposed taxonomy based on ICMJE figure guidance and ORI image-processing principles~\cite{icmje2026manuscript,ori2008imageguidelines}\chk.}
+\label{tab:figure-types}
+\begin{tabularx}{\linewidth}{@{}P{2.8cm}Y Y@{}}
+\toprule
+\textbf{Visual role} & \textbf{Claim made} & \textbf{Minimum check} \\
+\midrule
+Decoration & Mood or navigation, no measured assertion & Avoid a clinically misleading depiction; check license \\
+Teaching schematic & Selected anatomy or process relation & Compare structures, labels, view, and exceptions with qualified source \\
+Clinical image & Observed case image & Confirm provenance, orientation, de-identification, permission, and interpretation \\
+Research display & Data, measurement, or method & Reproduce labels, units, calculations, and transformations from source data \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{What original image studies measured}
+
+Ajmera and colleagues requested four variants for six joints from ChatGPT-4, yielding 24 annotated coronal illustrations. Four panelists rated anatomy, annotations, aesthetics, research usability, and cost-effectiveness. The accessible abstract reports that all 24 images scored below average for annotation and all 24 below average for research-paper usability; anatomical design ranged from poor to good, with inter-rater intraclass correlation of 0.61~\cite{ajmera2024images}. This is a direct musculoskeletal test, but it is a small set from one workflow. The abstract does not justify inventing individual-joint scores or a current Canva performance estimate.
+
+Strugała and colleagues evaluated six generators, including Canva, with prompts for 12 anatomical structures and two images per structure per model, totaling 144 images. Four reviewers used reference-listed structures to assess presence and physiological correctness. Their abstract reports DALL-E as the highest model for structure-level presence (56.7\%; 95\% CI 53.8--59.5) and correctness among present structures (66.0\%; 95\% CI 62.2--69.5). Combining presence and correctness, the highest fully correct \emph{structure-level entries} were 37.4\% for DALL-E~\cite{strugala2026illustrations}. That percentage is neither an entire-image accuracy rate nor a Canva score. The mixed anatomy set is not an orthopedic-only benchmark.
+
+Eldesoqui and colleagues compared Bing, DeepAI, Freepik, and Gemini on heart, brain, skeletal thorax, and hand-bone prompts; expert assessment in the publisher abstract found satisfactory hand depiction only for Gemini in that specific test, while other images contained errors such as rib count and sternum depiction~\cite{eldesoqui2025anatomy}. Its methods and endpoints differ from the other two studies. A qualitative judgment on one hand-bone prompt cannot be pooled with rated joint illustrations or structure-level proportions. Together the studies motivate a claim-by-claim image audit, not a single accuracy statistic.
+
+Table~\ref{tab:image-evidence} keeps the three studies' denominators visible. The comparison prevents a misleading conversion of a structure-level proportion into an entire-image accuracy claim. It also explains why a result from a mixed anatomy benchmark cannot be used as a performance estimate for orthopedic imaging or a particular hospital design workflow. The question asked of a generated image should match the actual evaluation unit: a named bone, a label, an orientation marker, or a complete figure intended for publication.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The original illustration studies used different images, scoring units, and endpoints; their outcomes are not a pooled accuracy estimate~\cite{ajmera2024images,strugala2026illustrations,eldesoqui2025anatomy}.}
+\label{tab:image-evidence}
+\begin{tabularx}{\linewidth}{@{}P{2.9cm}Y Y@{}}
+\toprule
+\textbf{Study and sample} & \textbf{Unit of assessment} & \textbf{Finding relevant to review} \\
+\midrule
+Ajmera et al.; 24 joint illustrations & Panel ratings of each annotated image & All below average for annotation and research-paper usability \\
+Strugała et al.; 144 anatomy images & Presence and correctness of listed structures & Highest fully correct structure-level proportion 37.4\%, for DALL-E \\
+Eldesoqui et al.; mixed organ and skeletal prompts & Expert qualitative assessment & Satisfactory hand depiction only for Gemini in that test \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The studies also differ in what the authors could inspect. A reader with only an abstract may confirm the published sample and headline result but not reconstruct every joint- or model-specific score. A report should not turn an unavailable subgroup table into a precise claim. A domain reviewer faced with a new figure should instead define the verification criteria in advance and compare the actual output with a qualified source. For instance, an orientation label must match the radiographic view, and a drawn component count must match the intended implant. These are yes-or-no checks about the artifact at hand, not an extrapolation from a benchmark average~\cite{ajmera2024images,strugala2026illustrations,icmje2026manuscript}\chk.
+
+Figure~\ref{fig:image-audit} is an audit diagram, not an anatomical illustration. The reviewer starts with what the figure is supposed to assert, checks its source, inspects view and laterality, then tests labels, components, and numerical marks. If a step fails, the team must correct the figure or remove the unsupported claim. This sequence is a proposed method derived from the published failure categories and professional image guidance~\cite{ajmera2024images,strugala2026illustrations,icmje2026manuscript}\chk.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.7cm and 0.6cm]
+\node[rr/box,text width=2.5cm,minimum height=1.4cm,font=\small] (claim) {Name the\\figure claim};
+\node[rr/box,text width=2.5cm,minimum height=1.4cm,font=\small,right=of claim] (source) {Locate source\\or original};
+\node[rr/box,text width=2.5cm,minimum height=1.4cm,font=\small,right=of source] (orient) {Check view\\and laterality};
+\node[rr/accentbox,text width=2.5cm,minimum height=1.4cm,font=\small,right=of orient] (detail) {Check labels,\\parts, numbers};
+\draw[rr/arrow] (claim) -- (source);
+\draw[rr/arrow] (source) -- (orient);
+\draw[rr/arrow] (orient) -- (detail);
+\end{tikzpicture}
+\caption{An orthopedic figure audit begins with the claim and its source, then tests orientation and details. This is a conceptual checklist, not an anatomical image. Adapted from original image evaluations and publication guidance~\cite{ajmera2024images,strugala2026illustrations,icmje2026manuscript}\chk.}
+\label{fig:image-audit}
+\end{figure}
+
+\subsection{A synthetic implant-image audit}
+
+Imagine a conference slide captioned as a left knee arthroplasty construct in an anteroposterior view. A generated schematic appears polished but shows a mirrored left marker, an extra femoral component, and an arrow pointing to the wrong structure. The appropriate test is not whether the image resembles a knee at a glance. A reviewer locates the approved reference schematic or original case image, confirms the view and laterality, counts and identifies the components, checks the arrows and legend, and removes or redraws any invented detail. If an actual radiograph is involved, the original should be preserved and any annotations applied to a copy, in line with research-image provenance guidance~\cite{ori2008imageguidelines,icmje2026manuscript}\chk. The described errors are hypothetical teaching examples, not observations from a patient.
+
+\subsection{An eight-point figure record}
+
+For a figure that might be interpreted as clinical or scientific evidence, a reviewer can document eight checks. First, write the claim the figure is meant to support. Second, classify it as decorative, schematic, clinical, or measured data. Third, identify the source for every structure or plotted value. Fourth, confirm the view and laterality. Fifth, count relevant structures, labels, arrows, screws, and components. Sixth, verify plotted axes, units, denominators, and uncertainty marks against the source table or computation. Seventh, retain the original image or dataset along with the prompt and edit history. Eighth, obtain domain review for the version to be published. This proposed record is derived from the failure modes in the anatomy evaluations and publication guidance; it has not been tested as a universal checklist~\cite{ajmera2024images,strugala2026illustrations,icmje2026manuscript,ori2008imageguidelines}\chk.
+
+The classification step determines the depth of checking. A decorative icon still needs an appropriate license and should not mislead a patient, but it does not require a measured anatomical angle. A teaching schematic must be faithful to the relationship it asserts. A clinical radiograph needs case provenance and privacy checks. A research plot needs data lineage and reproducible calculations. Treating all four types as generic artwork hides these differences. Conversely, treating any generated graphic as automatically forbidden would not follow from the cited studies; those studies identify specific errors under specific prompts and evaluations~\cite{ajmera2024images,strugala2026illustrations,eldesoqui2025anatomy}.
+
+The record should be saved with the final figure version. If a later correction changes a label or source value, the reviewer can identify which part was affected and whether the figure remains valid. A note that the image was AI-assisted may be required by a journal, but the note does not replace verification of the image itself~\cite{icmje2026aiauthors}\chk. Likewise, preserving the original does not guarantee that an edited copy is accurate; the transformation must be inspected. These steps create a reviewable chain rather than relying on visual plausibility.
+
+\begin{keytakeaways}
+\item State the figure's claim before checking pixels.
+\item Compare each label and value with a qualified source.
+\item Preserve original data and trace every transformation.
+\item A recorded AI disclosure does not replace domain review.
+\end{keytakeaways}
+
+The same logic applies to a graphical abstract. A colored pathway arrow may imply causation when the study found only an association. A chart axis may start above zero or omit a denominator. A generated hand skeleton may look educational yet contain missing or duplicated structures. Disclosing that AI was used does not make those statements accurate; it only makes production more transparent. A figure legend cannot repair wrong pixels. In the submitted-manuscript context, authors remain responsible for the content and must satisfy the journal's disclosure and image rules~\cite{icmje2026aiauthors,icmje2026manuscript}\chk.
+
+Frontiers' 2024 statement on a retracted spermatogonial stem-cell paper described reviewer concerns about AI-generated figures that were not adequately addressed by the authors~\cite{frontiers2024statement}. The case is outside orthopedics. It is an editorial-process example, not evidence of a particular orthopedic image-error rate or a general ban on decorative images. Its relevance is the need for a real, documented figure review before the visual is published.
+
+\begin{keytakeaways}
+\item Classify each image by the claim it invites readers to infer.
+\item Verify anatomy, orientation, labels, implants, and plotted numbers.
+\item The 37.4\% result concerns structure-level entries, not whole images.
+\item Keep original scientific images and trace later edits.
+\item Disclosure documents AI use; it does not certify accuracy.
+\end{keytakeaways}

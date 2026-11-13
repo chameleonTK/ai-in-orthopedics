@@ -1,0 +1,153 @@
+\section{Orthopedic use cases: fracture detection, osteoarthritis grading, segmentation, landmarks, alignment, implant identification, and pre-operative planning}
+\label{sec:uses}
+
+An orthopedic image model is useful only if its output is matched to a clinical question. Fracture \emph{detection} asks whether a target exists; \emph{localization} returns a point or box; \emph{segmentation} returns a pixel region; \emph{grading} assigns an ordered category; \emph{measurement} derives an angle or distance; and \emph{identification} chooses among known implant classes. A pre-operative plan may depend on several of these intermediate products, but it is a further decision rather than an automatic consequence of an accurate component~\cite{oudenijhuis2025radius,vaattovaara2025knee,erne2022alignment,patel2021implants}.
+
+\begin{definition}{Intended clinical use}
+The specified patient population, input, user, setting, time of use, output, and decision that the output is meant to influence. A model score is interpretable only against that use and a matching reference standard~\cite{imdrf2025gmlp}.
+\end{definition}
+
+\subsection{Named systems and the orthopedic work they can support}
+Table~\ref{tab:named-systems} puts the named models beside real orthopedic studies. A study-tested system, a developer model, and a research segmentation model sit at different stages. The table states the artifact a team could inspect and the evidence that still separates it from an approved local clinical workflow.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Concrete system-to-task map. Published results describe the cited study settings; proposed uses of foundation models are labelled as such~\cite{oppenheimer2023prospective,vaattovaara2025knee,patel2021implants,google2026medgemmacard,ma2025medsam2} \chk.}
+\label{tab:named-systems}
+\begin{tabularx}{\linewidth}{@{}P{2.15cm} Y Y@{}}\toprule
+\textbf{System} & \textbf{Orthopedic input and output} & \textbf{Actual evidence or next check} \\ \midrule
+BoneView, fracture aid & Musculoskeletal radiographs; result viewed after a resident's provisional report. & In 1,163 examinations, 35 reports changed after AI display, including 25 additional fracture detections; later patient outcomes were not tested. \\
+Published knee-OA grader & Knee radiograph; ordered Kellgren--Lawrence grade. & External test of 208 knees; grade-1 sensitivity was 0.372, so a binary OA result must not stand in for reliable five-grade classification. \\
+Published implant classifier & Hip or knee arthroplasty radiograph; implant-model identity among trained classes. & 178 of 180 unseen-set cases classified correctly in a balanced research test; catalog coverage and local implant mix remain open. \\
+MedSAM2 & Medical 3D image or video; promptable segmentation mask. & Research annotation aid to test on orthopedic images; no local fracture-line or surgical-planning validation follows from its general benchmark. \\
+MedGemma 1.5 4B & Medical image plus text prompt; draft text answer or structured extraction. & Developer model; an orthopedic use must define inputs, expected answer, and separate clinical validation. \\
+Medical ThaiLLM strand & Thai medical text; proposed terminology or information retrieval support. & Exact model/version in the source plan is unresolved; no orthopedic performance number is assigned. \\
+\bottomrule\end{tabularx}
+\end{table}
+
+The \textbf{BoneView reporting sequence} is a concrete human--AI use case rather than a hypothetical product diagram. Oppenheimer and colleagues had two residents commit an initial reading, then inspect the AI result and revise if warranted; the 35 changes included 25 additional fractures found. A service considering the same pattern should record the provisional reading, AI display time, revised decision, and reason for accepting or rejecting an alert. The publication supports that workflow description and its reported diagnostic measures, while local image mix, staffing, false-alert workload, and patient consequences still need evaluation~\cite{oppenheimer2023prospective}.
+
+The synthetic wrist-fracture example begins with an emergency examination, not with an isolated file. A clinician may inspect PA, lateral, and sometimes oblique views; a model trained on a single radiograph has less context. The target could be any visible fracture, a clinically important fracture, a bounding box, or a fracture line mask. These targets require different labels and errors. Oude Nijhuis and colleagues evaluated detection and fracture polygon segmentation on wrist images, illustrating that the two scores should not be collapsed into one claim of ``accuracy''~\cite{oudenijhuis2025radius}. Figure~\ref{fig:task-chain} places component outputs between the input and the human decision.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=.55cm and .55cm]
+  \node[rr/box,text width=2.35cm,align=center] (input) {Eligible image\\and clinical time};
+  \node[rr/box,text width=2.15cm,align=center,right=of input] (task) {Detection, grade,\\mask, or landmark};
+  \node[rr/box,text width=2.1cm,align=center,right=of task] (measure) {Class, location,\\angle, or identity};
+  \node[rr/accentbox,text width=2.25cm,align=center,right=of measure] (human) {Clinician reviews\\and decides};
+  \draw[rr/arrow] (input) -- (task);
+  \draw[rr/arrow] (task) -- (measure);
+  \draw[rr/arrow] (measure) -- (human);
+  \node[rr/box,text width=4.2cm,align=center,below=1.1cm of task] (ref) {Task-specific reference standard and error review};
+  \draw[rr/arrow] (ref.north) -- (task.south);
+\end{tikzpicture}
+\caption{A model output is an intermediate product whose target and reference standard must match the intended clinical decision. Conceptual diagram, not to scale. Adapted from~\cite{oudenijhuis2025radius,erne2022alignment,imdrf2025gmlp}.}
+\label{fig:task-chain}
+\end{figure}
+
+\subsection{Fracture detection and localization}
+
+The size and setting of a test set matter more than a headline score. Oude Nijhuis and colleagues trained a Mask R-CNN on 659 wrist radiographs, tested internally on 190 patients and externally on 188 patients from two other trauma centers. External detection AUC was 0.88, with sensitivity 82\% and specificity 89\%; fracture-polygon AP50 was about 25, well below the corresponding radius and ulna segmentation scores near 92 and 89. The authors excluded poor-quality images and some other fractures, and subtle nondisplaced intra-articular fractures remained difficult. The abstract and detailed results disagree on external accuracy, so this report uses the separately reported AUC, sensitivity, and specificity instead~\cite{oudenijhuis2025radius}. A clinician might therefore receive a useful alert while still being unable to trust the drawn fracture boundary for measurement or planning.
+
+In a two-center hip and pelvic radiograph study, Bae and colleagues fixed an internal threshold and tested externally. External AUC was 0.977, sensitivity 0.939, and specificity 0.982, below their internal 0.999, 0.966, and 0.993. On external difficult cases, sensitivity was 0.861 rather than 0.985 on easier cases. The study involved 4,189 images, but an image-level detection result does not reveal what an orthopedic surgeon would do with an alert or whether delayed diagnoses would decrease~\cite{bae2021femoral}. Ye and colleagues tested acetabular fracture detection in a smaller external cohort of 86 patients and compared the model with clinicians. The comparison was retrospective and cannot establish a clinician-with-AI gain, even though the reported external model sensitivity was 0.872 and specificity 0.988~\cite{ye2023acetabular}.
+
+\subsection{Grading, implant identity, and measured anatomy}
+
+Kellgren--Lawrence knee osteoarthritis grading is ordinal. Vaattovaara and colleagues tested 208 knees from 106 external subjects against a rounded mean of four independent readers. Their five-class balanced accuracy was 0.693, whereas a binary split between grades 0--1 and 2--4 reached 0.902. The difference is not a contradiction: dichotomization removes distinctions that may matter for a particular research or care task. Grade-1 sensitivity was 0.372, while grade-4 sensitivity of 1.000 rested on only nine reference grade-4 knees. A claim of ``accurate OA grading'' must therefore state which output, grade distribution, and reader reference it describes~\cite{vaattovaara2025knee}.
+
+An implant classifier illustrates a more constrained target. Patel and colleagues assembled 427 knee and 922 hip radiographs across 12 implant models. Their ensemble identified 178 of 180 images in a deliberately balanced unseen set, versus a specialist median of 137 of 180 with a reference gallery. The result supports model identity classification for that catalog and study setting. It does not show that the model covers all implants, recognizes a revision challenge, or improves the selected operation~\cite{patel2021implants}. The class list and available prior surgical records are part of the test definition.
+
+For alignment, the output depends on several upstream steps. Erne and colleagues first cropped full-leg images, segmented structures, located landmarks, projected points to the original coordinates, and computed angles. In their TKA radiographs, some preoperative parameters were computable on 98.9\% of images, while others were computable on 92.6\%; postoperative detectability ranged from 92.4\% to 97.1\%. Agreement with a human rater varied by parameter, with ICC examples near 0.99 for some angles but 0.83--0.85 for mLDFA. An angle is not ``accurate'' for cases on which no angle is returned, and a landmark error can propagate into a seemingly precise final number~\cite{erne2022alignment}. Simon and colleagues likewise reported output on 98.0\% of 295 long-leg radiographs, alongside physical angle and length errors; their non-output cases and tolerance definition are material to any adoption claim~\cite{simon2022knee}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Original orthopedic image studies report different targets and test conditions, so their headline scores are not a common leaderboard. Adapted from~\cite{oudenijhuis2025radius,vaattovaara2025knee,patel2021implants,erne2022alignment}.}
+\label{tab:imaging-studies}
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}Y Y@{}}\toprule
+\textbf{Target and study} & \textbf{Test and result} & \textbf{Limit for intended use} \\ \midrule
+Wrist fracture, Oude Nijhuis & External 188 patients; detection AUC 0.88, sensitivity 82\%; fracture mask AP50 about 25. & Poor-quality images excluded; detection and mask quality diverged. \\
+Knee OA grade, Vaattovaara & External 208 knees; five-class balanced accuracy 0.693, binary 0.902. & Grade-1 sensitivity 0.372; human-consensus reference. \\
+Implant identity, Patel & Balanced unseen 180 radiographs; 178 correct among 12 models. & Narrow catalog; no planning or patient-outcome trial. \\
+Alignment, Erne & Full-leg TKA images; parameter output on 92.6--98.9\% preoperatively. & Landmark failures and non-output cases affect use. \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{From components to a plan}
+
+Rouzrokh and colleagues curated a THA radiography registry from 846,988 DICOM files representing 20,378 patients. Their pipeline classified appearances, detected side and implant status, then supported acetabular measurements. About a quarter of original files were excluded as non-hip/pelvic or corrupt, and appearance classification accuracy reached 99.9\% in the curated workflow. That is evidence of large-scale image organization, not 99.9\% accuracy of an operative plan. The case shows why a development team should report the data-selection denominator before reporting component accuracy~\cite{rouzrokh2022registry}.
+
+A synthetic full-leg planning aid would specify the radiographic view, the expert measurement reference, and the proportion of studies for which it returns a result. It would display the image, detected points, calculated angle, and a no-output state to the reviewing surgeon. It would not quietly turn an uncertain landmark into a patient-specific correction angle. A later study could measure whether the reviewed output changes planning time or agreement, and an outcome study could examine whether those changes benefit patients. The cited alignment studies support the component stages, not an autonomous planning endpoint~\cite{erne2022alignment,simon2022knee,imdrf2025gmlp}.
+
+The main methodological lesson is error propagation. Better cropping can improve localization, but a good crop does not validate the joint center; a good landmark error does not validate the chosen alignment target; and agreement with a manual measurement does not establish that one surgical strategy is preferable. Each step requires its own reference and failure handling. If an implant, cast, low-quality view, or missing anatomy prevents an output, reporting only the successful subset would overstate utility~\cite{erne2022alignment,rouzrokh2022registry,imdrf2025gmlp}.
+
+\begin{keytakeaways}
+\item Define the clinical decision before selecting an image model.
+\item Detection, grading, masks, measurements, and plans need distinct references.
+\item External tests and hard-case results limit headline scores.
+\item Report no-output cases and upstream error propagation.
+\item Retrospective component accuracy does not establish patient benefit.
+\end{keytakeaways}
+
+\section{Motion and rehabilitation use cases: gait, posture, range of motion, video, wearables, and monitoring}
+\label{sec:motion}
+
+Movement technology has a longer chain from signal to care than an imaging classifier. A camera or sensor observes motion; software estimates angles, steps, or walking bouts; a summary describes change over time; a clinician decides whether that change warrants a response. A validation study at the second stage cannot by itself support the fourth. In particular, a high correlation with a laboratory system does not show tight agreement for an individual patient's joint angle or improved recovery after an alert~\cite{kayaalp2019knee,willi2026shoulder,ghaffari2025gait}.
+
+\begin{definition}{Measurement validity versus clinical utility}
+Measurement validity asks how closely a device estimates a defined reference quantity under stated conditions. Clinical utility asks whether using the estimate changes decisions or outcomes in a beneficial way, including the effects of error and extra work~\cite{kayaalp2019knee,mehta2020remote,imdrf2025gmlp}.
+\end{definition}
+
+Figure~\ref{fig:motion-chain} makes the sequential checks visible. The pathways differ across a controlled multi-view camera, single-camera video, smartphone inertial sensing, and a body-worn accelerometer. Each pathway needs a separate description of placement, movement protocol, activity detection, missingness, and reference standard; ``wearable'' is not a single algorithm or test condition~\cite{cao2026ankle,thai2026smartphone,ghaffari2025gait}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=.46cm and .48cm]
+  \node[rr/box,text width=2.25cm,align=center] (capture) {Camera, phone,\\or wearable capture};
+  \node[rr/box,text width=2.1cm,align=center,right=of capture] (features) {Keypoints, bouts,\\angles, or speed};
+  \node[rr/box,text width=2.05cm,align=center,right=of features] (trend) {Validity and\\longitudinal change};
+  \node[rr/accentbox,text width=2.25cm,align=center,right=of trend] (action) {Clinician response\\and patient effect};
+  \draw[rr/arrow] (capture) -- (features);
+  \draw[rr/arrow] (features) -- (trend);
+  \draw[rr/arrow] (trend) -- (action);
+  \node[below=.48cm of features,font=\footnotesize,text=rrgray,align=center] {Signal errors and missingness\\must be measured at each step};
+\end{tikzpicture}
+\caption{Movement measurement, observed recovery, and intervention benefit are separate evidentiary steps. Conceptual diagram, not to scale. Adapted from~\cite{kayaalp2019knee,ghaffari2025gait,mehta2020remote}.}
+\label{fig:motion-chain}
+\end{figure}
+
+\subsection{Camera and inertial measurements}
+
+Kayaalp and colleagues compared a two-IMU knee system with Vicon during controlled walking in 13 healthy adults. The waveform correlation was 0.96 and root-mean-square angular error 5.17 degrees. A separate ten-person repeatability sample yielded a test--retest correlation of 0.95. Those figures establish promising controlled measurement behavior, but not postoperative accuracy in patients or utility in a home recovery pathway~\cite{kayaalp2019knee}. Koul and colleagues compared a video goniometer with a physiotherapist's universal goniometer in 26 healthy adults. Flexion ICC was 0.98 and extension ICC 0.87; the study did not test symptomatic or postoperative patients~\cite{koul2025goniometer}.
+
+Willi and colleagues studied single-camera shoulder range of motion in 36 patients with unilateral shoulder pathology. Although group mean differences were small, individual limits of agreement were roughly plus or minus 20 degrees for most movements and wider than plus or minus 30 degrees for internal rotation. A low average bias therefore cannot be substituted for a narrow individual error interval. Camera offset and movement protocol are part of the interpretation~\cite{willi2026shoulder}. In 60 patients with ankle injuries on a treadmill, Cao and colleagues compared multi-view depth-camera gait with Vicon. Twelve spatiotemporal ICCs ranged from 0.738 to 0.999, but ankle-angle agreement was weaker than hip agreement and the injured-ankle sagittal plane had a systematic negative 3.19-degree bias. Treadmill agreement does not establish free-living home monitoring accuracy~\cite{cao2026ankle}.
+
+Smartphone measurements add another transfer problem. Thai and colleagues first compared smartphone gait measures with motion capture in 17 healthy adults, then observed serial trajectories in a separate 11-person TKA cohort. They found stronger reported associations for cadence and velocity than step width, and gait velocity changed at measured postoperative intervals. The source does not establish that the phone algorithm was reference-validated in the TKA cohort itself. It is therefore reasonable to use the study as an example of feasibility and trajectory, not to assert patient-level diagnostic accuracy after TKA~\cite{thai2026smartphone}.
+
+\subsection{Longitudinal monitoring and intervention evidence}
+
+Ghaffari and colleagues collected thigh accelerometry from 31 unilateral TKA patients from two weeks before surgery through 90 days after. Sensor daily data were rarely missing, but weekly PROM data had mean participant-week missingness of 16.2\%, and only 17 patients had complete weekly PROMs. Acceleration profiles changed after surgery and approached baseline by day 90; exploratory weekly PROM-improvement classifiers had AUC around 0.80--0.81 in the small complete-data subset. Those values describe association and exploratory prediction, not a tested alert or changed rehabilitation treatment~\cite{ghaffari2025gait}. A real monitoring evaluation would also need to count people who cannot wear the sensor, whose gait is not detected, or whose PROM is missing.
+
+The intervention evidence is deliberately mixed. Mehta and colleagues tested a bundled step-monitor, pain-text, milestone, and clinician-contact program after hip or knee arthroplasty in a pragmatic randomized trial. Discharge home, the primary reported comparison in the source notes, was 56.8\% in the intervention group and 57.3\% in controls; rehospitalization differed, 3.4\% versus 12.2\%. The program was not an AI-specific intervention, and its components cannot be isolated from one another~\cite{mehta2020remote}. Jung and colleagues reported favorable differences on selected patient-reported subscales in a small women-only TKA trial of wearable feedback versus conventional self-directed rehabilitation. Its sample, multiple subscales, and bundled feedback limit what one can infer about an algorithm's independent effect~\cite{jung2025wearable}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Movement studies test measurement agreement, trajectories, or bundled interventions under different conditions, and none alone establishes an orthopedic AI treatment effect. Adapted from~\cite{kayaalp2019knee,willi2026shoulder,ghaffari2025gait,mehta2020remote}.}
+\label{tab:motion-studies}
+\begin{tabularx}{\linewidth}{@{}P{2.45cm}Y Y@{}}\toprule
+\textbf{Study and setting} & \textbf{Measured result} & \textbf{Boundary} \\ \midrule
+Kayaalp: 13 healthy walkers & IMU--Vicon correlation 0.96; angle RMS error 5.17 degrees. & Controlled healthy walking, not TKA recovery. \\
+Willi: 36 shoulder patients & Small mean bias, but individual agreement limits about $\pm20^\circ$ for most movements. & Individual angle uncertainty remains substantial. \\
+Ghaffari: 31 TKA patients & Continuous trajectories; exploratory PROM-change AUC about 0.80--0.81. & Only 17 had complete weekly PROMs; no alert trial. \\
+Mehta: arthroplasty trial & Discharge home 56.8\% versus 57.3\%; rehospitalization 3.4\% versus 12.2\%. & Bundled remote intervention, not an AI-model trial. \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{A synthetic evaluation sequence}
+
+For a proposed TKA sensor study, the team would first fix placement, walking-bout detection, adherence thresholds, and baseline period. It would compare derived features with a clinically relevant reference in TKA patients rather than relying only on healthy-volunteer results. It would document missing sensor and PROM data by time and subgroup, then test whether a pre-specified feature change predicts an independently collected outcome on patient-separated data. Only after those steps could an alert be evaluated prospectively against usual care, including false alerts, missed deterioration, extra visits, and burden on patients and staff. This is a proposed design sequence, not a validated treatment protocol~\cite{ghaffari2025gait,mehta2020remote,imdrf2025gmlp}.
+
+The distinction is practical: a sensor can be accurate yet unused, used yet distracting, or associated with recovery yet ineffective when used to change care. Conversely, a well-designed feedback program could help even if its algorithmic complexity is modest. Development should therefore specify whether it seeks a better measurement, a better prediction, or a better outcome before selecting a camera, wearable, or model architecture~\cite{kayaalp2019knee,willi2026shoulder,mehta2020remote,jung2025wearable}.
+
+\begin{keytakeaways}
+\item Measurement agreement is not proof of better rehabilitation.
+\item Camera, phone, and wearable studies have different acquisition conditions.
+\item Report individual error and missing data, not only correlation.
+\item Longitudinal association needs a separate intervention test.
+\item Bundled monitoring trials cannot isolate an AI algorithm's effect.
+\end{keytakeaways}

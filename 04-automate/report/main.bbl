@@ -1,0 +1,283 @@
+\begin{thebibliography}{36}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Anthropic}(2024)]{anthropic2024agents}
+{Anthropic}.
+\newblock Building effective agents, 2024.
+\newblock URL
+  \url{https://www.anthropic.com/research/building-effective-agents}.
+
+\bibitem[{OpenAI}(2026{\natexlab{a}})]{openai2026agents}
+{OpenAI}.
+\newblock A practical guide to building {AI} agents, 2026{\natexlab{a}}.
+\newblock URL
+  \url{https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/}.
+
+\bibitem[{National Institute of Standards and
+  Technology}(2023{\natexlab{a}})]{nist2023core}
+{National Institute of Standards and Technology}.
+\newblock {AI} risk management framework core, 2023{\natexlab{a}}.
+\newblock URL \url{https://airc.nist.gov/airmf-resources/airmf/5-sec-core/}.
+
+\bibitem[Konet et~al.(2024)Konet, Thomas, Gartlehner, Kahwati, Hilscher,
+  Kugley, Crotty, Viswanathan, and Chew]{konet2024extraction}
+Amanda Konet, Ian Thomas, Gerald Gartlehner, Leila Kahwati, Rainer Hilscher,
+  Shannon Kugley, Karen Crotty, Meera Viswanathan, and Robert Chew.
+\newblock Performance of two large language models for data extraction in
+  evidence synthesis.
+\newblock \emph{Research Synthesis Methods}, 15\penalty0 (5):\penalty0
+  818--824, 2024.
+\newblock \doi{10.1002/jrsm.1732}.
+\newblock URL \url{https://pubmed.ncbi.nlm.nih.gov/38895747/}.
+
+\bibitem[Vivekanantha et~al.(2026{\natexlab{a}})Vivekanantha, Kahlon, Balogun,
+  Bouchard, de~Sa, Ayeni, and Kay]{vivekanantha2026dual}
+Prushoth Vivekanantha, Harjind Kahlon, Oluwatoba~T. Balogun, Marc~Daniel
+  Bouchard, Darren de~Sa, Olufemi~R. Ayeni, and Jeffrey Kay.
+\newblock Automated data extraction for systematic reviews using {GPT-5.2} and
+  {Google Gemini Pro 3}: A dual-large language model approach in orthopaedic
+  research.
+\newblock \emph{Knee Surgery, Sports Traumatology, Arthroscopy}, 34\penalty0
+  (8):\penalty0 3011--3029, 2026{\natexlab{a}}.
+\newblock \doi{10.1002/ksa.70412}.
+\newblock URL \url{https://pubmed.ncbi.nlm.nih.gov/42015569/}.
+
+\bibitem[Vivekanantha et~al.(2026{\natexlab{b}})Vivekanantha, Son, Bernardini,
+  Bouchard, Ayeni, and Kay]{vivekanantha2026screening}
+Prushoth Vivekanantha, Helena Son, Luca Bernardini, Marc~Daniel Bouchard,
+  Olufemi~Rolland Ayeni, and Jeffrey Kay.
+\newblock Using a large language model as a third reviewer to augment dual
+  human full-text screening in orthopaedic systematic reviews.
+\newblock \emph{Knee Surgery, Sports Traumatology, Arthroscopy}, 34\penalty0
+  (8):\penalty0 3030--3037, 2026{\natexlab{b}}.
+\newblock \doi{10.1002/ksa.70462}.
+\newblock URL \url{https://pubmed.ncbi.nlm.nih.gov/42159215/}.
+
+\bibitem[Williamson et~al.(2026)Williamson, Tavabi, Kalepalli, Lavoie-Gagne,
+  Weiss, Owens, Sibley, And{\'u}jar, Santos, Kim, Hassan, and
+  Kiapour]{williamson2026procedures}
+Ashton Williamson, Nazgol Tavabi, Nishita Kalepalli, Ophelie Lavoie-Gagne,
+  Andre Weiss, Benjamin Owens, Andrew Sibley, Rafael A.~Garc{\'i}a And{\'u}jar,
+  Alexandra Santos, Alexander Kim, Mahad~M. Hassan, and Ata~M. Kiapour.
+\newblock Large language models for zero-shot procedure extraction in
+  orthopedic surgery: A comparative evaluation.
+\newblock \emph{Scientific Reports}, 16:\penalty0 23170, 2026.
+\newblock \doi{10.1038/s41598-026-52928-3}.
+\newblock URL \url{https://www.nature.com/articles/s41598-026-52928-3}.
+
+\bibitem[Zhou et~al.(2024)Zhou, Xu, Zhu, Zhou, Lo, Sridhar, Cheng, Ou, Bisk,
+  Fried, Alon, and Neubig]{zhou2024webarena}
+Shuyan Zhou, Frank~F. Xu, Hao Zhu, Xuhui Zhou, Robert Lo, Abishek Sridhar,
+  Xianyi Cheng, Tianyue Ou, Yonatan Bisk, Daniel Fried, Uri Alon, and Graham
+  Neubig.
+\newblock {WebArena}: A realistic web environment for building autonomous
+  agents.
+\newblock \emph{arXiv preprint arXiv:2307.13854}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2307.13854}.
+
+\bibitem[{Anthropic}(2026{\natexlab{a}})]{anthropic2026coworkproduct}
+{Anthropic}.
+\newblock {Claude Cowork} product guide: Product overview, 2026{\natexlab{a}}.
+\newblock URL
+  \url{https://claude.com/resources/guides/claude-cowork-product-guide/product-overview}.
+
+\bibitem[{Anthropic}(2026{\natexlab{b}})]{anthropic2026coworkstart}
+{Anthropic}.
+\newblock Get started with {Claude Cowork}, 2026{\natexlab{b}}.
+\newblock URL
+  \url{https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork}.
+
+\bibitem[{OpenAI}(2026{\natexlab{b}})]{openai2026sdkhitl}
+{OpenAI}.
+\newblock Human-in-the-loop in the {OpenAI} agents {SDK}, 2026{\natexlab{b}}.
+\newblock URL
+  \url{https://openai.github.io/openai-agents-python/human_in_the_loop/}.
+
+\bibitem[{OpenAI}(2026{\natexlab{c}})]{openai2026tracing}
+{OpenAI}.
+\newblock Tracing in the {OpenAI} agents {SDK}, 2026{\natexlab{c}}.
+\newblock URL \url{https://openai.github.io/openai-agents-python/tracing/}.
+
+\bibitem[Frutuoso(2025)]{frutuoso2025workflow}
+Jo{\~a}o Frutuoso.
+\newblock Building a safe and transparent workflow for large language model
+  ({LLM})-assisted clinical trials and prediction models: A technical report.
+\newblock \emph{Cureus}, 17\penalty0 (9):\penalty0 e92571, 2025.
+\newblock \doi{10.7759/cureus.92571}.
+\newblock URL \url{https://pubmed.ncbi.nlm.nih.gov/41111869/}.
+
+\bibitem[{International Committee of Medical Journal
+  Editors}(2026)]{icmje2026ai}
+{International Committee of Medical Journal Editors}.
+\newblock Use of {AI} by authors, 2026.
+\newblock URL
+  \url{https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html}.
+
+\bibitem[{International Council for Harmonisation}(2025)]{ich2025gcp}
+{International Council for Harmonisation}.
+\newblock {ICH E6(R3)} guideline for good clinical practice, 2025.
+\newblock URL
+  \url{https://database.ich.org/sites/default/files/ICH_E6%28R3%29_Step4_FinalGuideline_2025_0106.pdf}.
+
+\bibitem[{Anthropic}(2026{\natexlab{c}})]{anthropic2026coworkarch}
+{Anthropic}.
+\newblock {Claude Cowork} architecture overview, 2026{\natexlab{c}}.
+\newblock URL
+  \url{https://support.claude.com/en/articles/14479288-claude-cowork-architecture-overview}.
+
+\bibitem[Schick et~al.(2023)Schick, Dwivedi-Yu, Dessi, Raileanu, Lomeli,
+  Hambro, Zettlemoyer, Cancedda, and Scialom]{schick2023toolformer}
+Timo Schick, Jane Dwivedi-Yu, Roberto Dessi, Roberta Raileanu, Maria Lomeli,
+  Eric Hambro, Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom.
+\newblock {Toolformer}: Language models can teach themselves to use tools.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, 2023.
+\newblock \doi{10.52202/075280-2997}.
+\newblock URL
+  \url{https://papers.neurips.cc/paper_files/paper/2023/hash/d842425e4bf79ba039352da0f658a906-Abstract-Conference.html}.
+
+\bibitem[Yao et~al.(2023)Yao, Zhao, Yu, Du, Shafran, Narasimhan, and
+  Cao]{yao2023react}
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan,
+  and Yuan Cao.
+\newblock {ReAct}: Synergizing reasoning and acting in language models.
+\newblock In \emph{International Conference on Learning Representations}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2210.03629}.
+
+\bibitem[Mialon et~al.(2024)Mialon, Fourrier, Swift, Wolf, LeCun, and
+  Scialom]{mialon2024gaia}
+Gr{\'e}goire Mialon, Cl{\'e}mentine Fourrier, Craig Swift, Thomas Wolf, Yann
+  LeCun, and Thomas Scialom.
+\newblock {GAIA}: A benchmark for general {AI} assistants.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2311.12983}.
+
+\bibitem[de~Geofroy et~al.(2026)de~Geofroy, Lem{\'e}, Delafontaine, Migaud, and
+  Micicoi]{degeofroy2026reviews}
+Bernard de~Geofroy, Cyril Lem{\'e}, Arnaud Delafontaine, Henri Migaud, and
+  Gr{\'e}goire Micicoi.
+\newblock Performance of extractive and generative artificial intelligence in
+  autonomous systematic reviews: A comparative evaluation with published human
+  reviews in orthopaedics.
+\newblock \emph{Orthopaedics and Traumatology: Surgery and Research}, page
+  104979, 2026.
+\newblock \doi{10.1016/j.otsr.2026.104979}.
+\newblock URL \url{https://pubmed.ncbi.nlm.nih.gov/42956996/}.
+
+\bibitem[{Anthropic}(2026{\natexlab{d}})]{anthropic2026coworksafe}
+{Anthropic}.
+\newblock Use {Claude Cowork} safely, 2026{\natexlab{d}}.
+\newblock URL
+  \url{https://support.claude.com/en/articles/13364135-use-claude-cowork-safely}.
+
+\bibitem[{OWASP Gen AI Security Project}(2025{\natexlab{a}})]{owasp2025agency}
+{OWASP Gen AI Security Project}.
+\newblock {LLM06:2025} excessive agency, 2025{\natexlab{a}}.
+\newblock URL
+  \url{https://genai.owasp.org/llmrisk/llm062025-excessive-agency/}.
+
+\bibitem[{OpenAI}(2026{\natexlab{d}})]{openai2026guardrails}
+{OpenAI}.
+\newblock Guardrails and human review, 2026{\natexlab{d}}.
+\newblock URL
+  \url{https://developers.openai.com/api/docs/guides/agents/guardrails-approvals}.
+
+\bibitem[{National Institute of Standards and
+  Technology}(2023{\natexlab{b}})]{nist2023human}
+{National Institute of Standards and Technology}.
+\newblock {AI} risk management framework appendix {C}: {AI} risk management and
+  human-{AI} interaction, 2023{\natexlab{b}}.
+\newblock URL
+  \url{https://airc.nist.gov/airmf-resources/airmf/appendices/app-c-ai-risk-management-and-human-ai-interaction/}.
+
+\bibitem[Goh et~al.(2024)Goh, Gallo, Hom, Strong, Weng, Kerman,
+  et~al.]{goh2024diagnostic}
+Ethan Goh, Robert Gallo, Jason Hom, Eric Strong, Yingjie Weng, Hannah Kerman,
+  et~al.
+\newblock Large language model influence on diagnostic reasoning: A randomized
+  clinical trial.
+\newblock \emph{JAMA Network Open}, 7\penalty0 (10):\penalty0 e2440969, 2024.
+\newblock \doi{10.1001/jamanetworkopen.2024.40969}.
+\newblock URL \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC11519755/}.
+
+\bibitem[Gaube et~al.(2021)Gaube, Suresh, Raue, Merritt, Berkowitz, Lermer,
+  et~al.]{gaube2021advice}
+Susanne Gaube, Harini Suresh, Martina Raue, Alexander Merritt, Seth~J.
+  Berkowitz, Eva Lermer, et~al.
+\newblock Do as {AI} say: Susceptibility in deployment of clinical
+  decision-aids.
+\newblock \emph{npj Digital Medicine}, 4:\penalty0 31, 2021.
+\newblock \doi{10.1038/s41746-021-00385-9}.
+\newblock URL \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC7896064/}.
+
+\bibitem[{OpenAI}(2026{\natexlab{e}})]{openai2026agentevals}
+{OpenAI}.
+\newblock Evaluate agent workflows, 2026{\natexlab{e}}.
+\newblock URL \url{https://developers.openai.com/api/docs/guides/agent-evals}.
+
+\bibitem[Debenedetti et~al.(2024)Debenedetti, Zhang, Balunovi{\'c},
+  Beurer-Kellner, Fischer, and Tram{\`e}r]{debenedetti2024agentdojo}
+Edoardo Debenedetti, Jie Zhang, Mislav Balunovi{\'c}, Luca Beurer-Kellner, Marc
+  Fischer, and Florian Tram{\`e}r.
+\newblock {AgentDojo}: A dynamic environment to evaluate prompt injection
+  attacks and defenses for {LLM} agents.
+\newblock \emph{arXiv preprint arXiv:2406.13352}, 2024.
+\newblock URL \url{https://arxiv.org/html/2406.13352}.
+
+\bibitem[{OWASP Gen AI Security
+  Project}(2025{\natexlab{b}})]{owasp2025injection}
+{OWASP Gen AI Security Project}.
+\newblock {LLM01:2025} prompt injection, 2025{\natexlab{b}}.
+\newblock URL \url{https://genai.owasp.org/llmrisk/llm01-prompt-injection/}.
+
+\bibitem[Greshake et~al.(2023)Greshake, Abdelnabi, Mishra, Endres, Holz, and
+  Fritz]{greshake2023indirect}
+Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten
+  Holz, and Mario Fritz.
+\newblock Not what you've signed up for: Compromising real-world
+  {LLM}-integrated applications with indirect prompt injection.
+\newblock \emph{arXiv preprint arXiv:2302.12173}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2302.12173}.
+
+\bibitem[Zhan et~al.(2024)Zhan, Liang, Ying, and Kang]{zhan2024injecagent}
+Qiusi Zhan, Zhixiang Liang, Zifan Ying, and Daniel Kang.
+\newblock {InjecAgent}: Benchmarking indirect prompt injections in
+  tool-integrated large language model agents.
+\newblock \emph{arXiv preprint arXiv:2403.02691}, 2024.
+\newblock URL \url{https://arxiv.org/html/2403.02691}.
+
+\bibitem[{National Institute of Standards and
+  Technology}(2023{\natexlab{c}})]{nist2023playbookgovern}
+{National Institute of Standards and Technology}.
+\newblock {AI} risk management framework playbook: Govern, 2023{\natexlab{c}}.
+\newblock URL \url{https://airc.nist.gov/airmf-resources/playbook/govern/}.
+
+\bibitem[{National Institute of Standards and
+  Technology}(2023{\natexlab{d}})]{nist2023playbookmap}
+{National Institute of Standards and Technology}.
+\newblock {AI} risk management framework playbook: Map, 2023{\natexlab{d}}.
+\newblock URL \url{https://airc.nist.gov/airmf-resources/playbook/map/}.
+
+\bibitem[{National Institute of Standards and
+  Technology}(2023{\natexlab{e}})]{nist2023playbookmeasure}
+{National Institute of Standards and Technology}.
+\newblock {AI} risk management framework playbook: Measure, 2023{\natexlab{e}}.
+\newblock URL \url{https://airc.nist.gov/airmf-resources/playbook/measure/}.
+
+\bibitem[{National Institute of Standards and
+  Technology}(2023{\natexlab{f}})]{nist2023playbookmanage}
+{National Institute of Standards and Technology}.
+\newblock {AI} risk management framework playbook: Manage, 2023{\natexlab{f}}.
+\newblock URL \url{https://airc.nist.gov/airmf-resources/playbook/manage/}.
+
+\bibitem[{World Health Organization}(2025)]{who2025lmm}
+{World Health Organization}.
+\newblock Ethics and governance of artificial intelligence for health: Guidance
+  on large multi-modal models, 2025.
+\newblock URL \url{https://www.who.int/publications/i/item/9789240084759}.
+
+\end{thebibliography}

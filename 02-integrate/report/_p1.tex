@@ -1,0 +1,183 @@
+\section{Introduction}
+\label{sec:introduction}
+
+The second level of the orthopedic AI ladder concerns the tools in which a surgeon already works. A document editor may propose a paragraph within a teaching handout; a spreadsheet assistant may write a formula beside follow-up data; a presentation assistant may arrange a conference deck; and a visual editor may turn supplied text into a patient-facing poster. These are changes to an \emph{artifact}, not just answers in a chat window. The artifact can be saved, circulated, translated, printed, or submitted, so an unnoticed change can outlive the prompt that produced it. Product documentation confirms that several current tools can draft or edit such content, although eligibility and behavior depend on the service and account~\cite{google2026geminiworkspace,microsoft2026worddraft,microsoft2026excelstart,canva2026magicdesign}\chk.
+
+The appropriate unit of review is therefore the released artifact. A sentence in a draft must still match its source; a chart must still represent the intended cells; and an image adjacent to a medical claim must not imply anatomy or measured data it cannot support. The International Committee of Medical Journal Editors (ICMJE) makes human authors responsible for submitted work and requires appropriate AI-use disclosure in its publication context~\cite{icmje2026aiauthors}\chk. Its manuscript figure advice gives a useful standard for legible labels and permissions, while the exact approval path for a local patient handout or teaching deck remains a hospital decision~\cite{icmje2026manuscript}\chk.
+
+\subsection{Learning objectives and research questions}
+
+After reading this report, the reader should be able to:
+\begin{enumerate}[label=\arabic*.]
+\item distinguish embedded assistance from an external chat workflow and identify the editable artifact and data source;
+\item describe the documented document, spreadsheet, and presentation actions available in major tools as of the access date;
+\item verify a generated formula or chart against its source cells, units, denominator, and update behavior;
+\item distinguish a decorative image from a schematic, clinical image, or research figure;
+\item evaluate orthopedic patient-education evidence without treating readability as comprehension or clinical benefit; and
+\item assign a named reviewer and release decision to an AI-assisted artifact.
+\end{enumerate}
+
+\subsection{Audience and relation to orthopedic work}
+
+An orthopedic surgeon may use a handout to explain a local pathway, a checklist to teach residents, a spreadsheet to follow administrative workload, and slides to present study findings. The relevant failure mode differs in each case. A text edit may omit an exception; a spreadsheet formula may use the wrong denominator; a slide may plot generated sample values; and a diagram may mislabel a joint or implant. Orthopedic studies of generated letters and simplified patient materials document content omissions and fidelity problems, while original anatomy studies show that an aesthetically credible image can fail a structure or annotation check~\cite{caterson2024practice,nassar2026fidelity,ajmera2024images}.
+
+This report is designed for technical readers new to integrated AI, particularly clinicians who will review or authorize such work. It assumes no specific hospital software contract. A vendor help page is evidence of what the vendor describes, not proof that a feature is enabled in a particular institution or that its output improves care. The report therefore keeps product mechanics, original outcome studies, and proposed local review practices distinct.
+
+\subsection{Scope and conventions}
+
+Every worked example in this report is synthetic and contains no identifiable patient record. Numbers in those examples illustrate arithmetic or traceability, not clinical outcomes. Statements that depend on a product feature, access tier, policy, or interface are time-sensitive and carry \chk; they should be rechecked before operational use. Product behavior is assessed as of 8 November 2026. The separate Responsible AI report examines privacy and institutional governance in more depth. This report concentrates on the point where AI changes a document, table, slide, or image and a person must decide whether that version is fit to share.
+
+\begin{keytakeaways}
+\item Review the final artifact, not only the prompt and response.
+\item A product capability is not evidence of orthopedic benefit.
+\item Every clinical or numerical claim needs a traceable source.
+\item Synthetic examples avoid real patient information.
+\item Time-sensitive product details require a fresh check \chk.
+\end{keytakeaways}
+
+\section{AI in documents and spreadsheets: drafting, summarizing, tabulating, and checking orthopedic work products.}
+\label{sec:documents}
+
+\subsection{What changes when AI is embedded}
+
+\begin{definition}{Embedded AI assistance}
+An AI function invoked inside the application containing an editable work product, such as a document or spreadsheet. Its output may be inserted into, or applied directly to, that work product, subject to the application's permissions and review controls.
+\end{definition}
+
+The source plan names \textbf{Google Docs, Google Sheets, Google Slides, and Canva}. Table~\ref{tab:namedtools} makes the tool-to-task link explicit. It states documented functions as of the access date and assigns a concrete orthopedic artifact to each; the examples are proposed workflows, not measured improvements in patient care~\cite{google2026docswrite,google2026geminisheets,google2026geminislides,canva2026magicdesign}\chk.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Named Level 2 platforms and a practical artifact for each. Feature descriptions come from official help; examples and checks are proposed~\cite{google2026docswrite,google2026geminisheets,google2026geminislides,canva2026magicdesign}\chk.}
+\label{tab:namedtools}
+\begin{tabularx}{\linewidth}{@{}P{2.35cm}Y Y@{}}
+\toprule
+\textbf{Platform} & \textbf{Action in the product} & \textbf{Orthopedic output and check} \\
+\midrule
+Gemini in Docs & Draft or shorten text from an authorized source file. & Resident checklist or patient FAQ; compare every instruction with the approved protocol. \\
+Gemini in Sheets & Ask for a formula or chart from a defined table. & Synthetic rehabilitation attendance summary; recompute counts and inspect chart data. \\
+Gemini in Slides & Generate a slide, rewrite text, or reference a Drive file. & Conference methods slide; verify the study population, numbers, and citation. \\
+Canva Magic Design & Turn supplied text and design context into an editable layout. & Rehabilitation timeline or teaching poster; replace unsupported anatomy and check every instruction. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In a separate chat, the user usually copies material out, receives a response, and decides whether to paste it into another program. In an embedded workflow, the source, instruction, suggested transformation, and editable result may appear in the same application. Google describes drafting and refining in Docs and formula and chart assistance in Sheets; Microsoft describes drafting and in-place transformations in Word and multiple modes of assistance in Excel~\cite{google2026docswrite,google2026geminisheets,microsoft2026worddraft,microsoft2026excelstart}\chk. These are workflow distinctions rather than guarantees of quality. The context an assistant can see, the files it can use, whether a suggestion is previewed, and whether a command edits the file vary by product and organizational setting~\cite{google2026geminiworkspace,microsoft2026excelstart}\chk.
+
+Figure~\ref{fig:source-artifact} represents a safer way to understand the process. The source remains visible and versioned; the AI transformation yields a candidate artifact; a reviewer compares it with the source; and a named person releases only the corrected version. Microsoft itself asks users to check facts, figures, references, names, and policy statements before sharing generated Word content~\cite{microsoft2026worddraft}\chk. The arrows in the figure are a proposed local workflow, not a measured clinical intervention.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.7cm and 0.7cm]
+\node[rr/box,text width=2.7cm,minimum height=1.4cm,font=\small] (s) {Approved source\\or defined table};
+\node[rr/box,text width=2.7cm,minimum height=1.4cm,font=\small,right=of s] (a) {AI-suggested\\transformation};
+\node[rr/box,text width=2.7cm,minimum height=1.4cm,font=\small,right=of a] (v) {Human source\\and calculation check};
+\node[rr/accentbox,text width=2.7cm,minimum height=1.4cm,font=\small,right=of v] (r) {Versioned\\release};
+\draw[rr/arrow] (s) -- (a);
+\draw[rr/arrow] (a) -- (v);
+\draw[rr/arrow] (v) -- (r);
+\end{tikzpicture}
+\caption{An AI-assisted artifact moves from a defined source through a candidate edit and a human check before release. Conceptual diagram, not to scale. Adapted from documented edit and review behavior~\cite{google2026docswrite,microsoft2026worddraft,google2026geminisheets}\chk.}
+\label{fig:source-artifact}
+\end{figure}
+
+This source-to-artifact view prevents a common category error. A citation in a Word question-answer pane may point to a passage in a document, but Microsoft notes that an open-ended question can be answered from the model when the answer is absent from the file~\cite{microsoft2026wordchat}\chk. Even when the citation does point to a real passage, it says only where the source file contains text. It does not establish that the document is medically current or that a generated paraphrase preserves the source's conditions. In Google Docs, specified Drive sources similarly help identify where material came from; a reviewer still needs to compare the suggested text with the cited file~\cite{google2026docswrite}\chk.
+
+\subsection{A four-platform orthopedic artifact chain}
+
+Consider a teaching session about a department-approved knee-arthroplasty rehabilitation protocol. The following is a \emph{synthetic rehearsal}, not a patient handout or measured clinical intervention. In \textbf{Docs}, the clinician gives Gemini the approved text and asks for a 150-word patient FAQ that preserves every restriction and leaves any missing interval blank; the clinician compares the draft with the protocol~\cite{google2026docswrite}\chk. In \textbf{Sheets}, a coordinator enters fictional attendance values of four present and five scheduled, asks Gemini for an attendance formula and chart, independently checks \(4/5=80\%\), and inspects the chart's actual source range~\cite{google2026geminisheets}\chk. In \textbf{Slides}, a teacher asks Gemini for one draft slide summarizing the approved protocol and a second slide showing the explicitly labelled synthetic attendance example; the presenter checks the output type, text, denominator, and date before showing it~\cite{google2026geminislides,google2026slidesimages}\chk. In \textbf{Canva}, the approved FAQ text becomes a poster layout; the surgeon removes any invented exercise, implant, or anatomical depiction and reviews the exported design at print size~\cite{canva2026magicdesign}\chk. The deliverables are four versioned artifacts with source and reviewer recorded. Product documentation supports the editing actions, but not clinical validity or an automatic transfer of content among products.
+
+\subsection{Document drafting and the orthopedic source boundary}
+
+Consider a synthetic resident checklist derived from a locally approved protocol excerpt. The surgeon supplies the permitted excerpt and asks the assistant to retain its population, exceptions, timing, and citations. The assistant can propose headings or clearer prose. A reviewer then checks every action verb, medication, time interval, contraindication, and source citation against the frozen excerpt. An unsupported addition must be removed or explicitly researched before inclusion. This workflow uses documented drafting mechanics in Docs and Word, but neither product page measures whether the resulting orthopedic checklist improves teaching or safety~\cite{google2026docswrite,microsoft2026worddraft}\chk.
+
+The same distinction applies to a manuscript abstract or a patient handout. Language revision can make a sentence shorter without preserving the qualification that limits a result to a particular cohort. A generated summary may omit negative findings. In an original orthopedic practice study, Caterson and colleagues generated letters and management plans from synthetic scenarios and reported occasional incorrect additions and omissions despite fluent output~\cite{caterson2024practice}. Those observations make a source comparison more than a formality. The reviewer must check what the output \emph{means}, not only whether it is grammatical.
+
+Table~\ref{tab:document-tasks} maps common work products to the claim a reviewer must verify. The table is a proposed practical control, synthesized from the documented product capabilities, the spreadsheet formula study, and orthopedic text-evaluation evidence; it is not a universal institutional policy~\cite{microsoft2026worddraft,google2026geminisheets,zhao2024nl2formula,caterson2024practice}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The AI action determines the source check needed before an orthopedic work product is shared. Proposed review matrix based on tool documentation and original evaluation studies~\cite{microsoft2026worddraft,google2026geminisheets,zhao2024nl2formula,caterson2024practice}\chk.}
+\label{tab:document-tasks}
+\begin{tabularx}{\linewidth}{@{}P{2.9cm}Y Y@{}}
+\toprule
+\textbf{Work product} & \textbf{Candidate AI action} & \textbf{Independent check} \\
+\midrule
+Protocol summary & Compress and reorganize text & Match population, exceptions, dates, and recommendation strength to source \\
+Resident checklist & Draft steps or a table & Compare each instruction with approved protocol and remove additions \\
+Spreadsheet formula & Generate cell expression & Recompute result; inspect references, units, missing values, and zero denominator \\
+Chart & Encode a selected table & Check source range, aggregation, axis, labels, and update linkage \\
+Workbook insight & Describe trend or outlier & Re-run calculation and assess whether statistical interpretation is warranted \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Spreadsheet meaning, formula mechanics, and lineage}
+
+A spreadsheet prompt is translated into an executable expression. The table has field names, cell coordinates, units, and missing-data rules; the prompt may not state them all. In a synthetic administrative tracker, cells \texttt{D2=4} and \texttt{E2=5} represent attended and scheduled rehabilitation-class sessions. The formula \texttt{=D2/E2} gives \(0.8\), or \(80\%\) when percentage-formatted. That arithmetic says nothing about a clinical score. The reviewer must still ask whether repeated visits count, what a missing session means, and what happens when \texttt{E2=0}. A plausible spreadsheet formula can calculate the wrong construct.
+
+This is supported by a concrete technical result. Zhao and colleagues' NL2Formula benchmark contains \(70{,}799\) natural-language query--formula pairs over \(21{,}670\) tables and 37 formula-function types. Their task-specific fCoder produced 70.6\% exact matching and 77.1\% execution-result accuracy on the stated test conditions, whereas the GPT-3.5 ten-shot baseline produced 21.4\% and 25.2\%, respectively. In a table-shift test, exact matching dropped to 6.7\%, mainly because cell indices were wrong~\cite{zhao2024nl2formula}. These measurements demonstrate a cell-reference failure mode in that benchmark; they are not an evaluation of current Gemini or Copilot. Thorne's separate spreadsheet-formula experiments likewise describe difficulty under sparse or complex information, without a universal error rate~\cite{thorne2023spreadsheet}.
+
+Google documents formula generation, table creation, analysis, and chart assistance in Sheets, while Microsoft describes formula, PivotTable, chart, and insight actions in Excel~\cite{google2026geminisheets,microsoft2026excelstart,microsoft2026excelinsights}\chk. The feature list establishes that the action can be requested, not that the requested operation is the right one. A clinician must determine whether the mode will propose an answer, explain a plan, or edit the workbook; Microsoft distinguishes those behaviors in current Excel documentation~\cite{microsoft2026excelstart}\chk. A small manual calculation, an independent formula, and inspection of outliers are useful checks before a number reaches a slide or manuscript.
+
+Figure~\ref{fig:sheet-lineage} shows a particular lineage risk. Google explains that a chart generated by Gemini in Sheets may be placed with underlying data on a new tab, linked to that tab, and not respond to subsequent changes in the original source range except under a distinct connected-data pathway~\cite{google2026geminisheets}\chk. The diagram uses the synthetic attendance cells only to show how a chart can become stale; it does not reproduce a patient's rehabilitation record.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.7cm and 0.9cm]
+\node[rr/box,text width=3cm,minimum height=1.25cm,font=\small] (old) {Original range\\\texttt{D2=4}, \texttt{E2=5}};
+\node[rr/box,text width=3cm,minimum height=1.25cm,font=\small,right=of old] (new) {Generated data\\on a new tab};
+\node[rr/accentbox,text width=3cm,minimum height=1.25cm,font=\small,right=of new] (chart) {Chart linked\\to new tab};
+\draw[rr/arrow] (old) -- node[above,font=\scriptsize]{snapshot} (new);
+\draw[rr/arrow] (new) -- (chart);
+\draw[rraccent,thick,dashed,->] ([yshift=-0.5cm]old.south) to[bend right=25] node[below,font=\scriptsize,text width=5cm,align=center]{Later source edits may not reach the chart} ([yshift=-0.5cm]chart.south);
+\end{tikzpicture}
+\caption{A generated chart may track a new data tab rather than later edits to the original range. The numbers are synthetic; the linkage behavior is documented by Google~\cite{google2026geminisheets}\chk.}
+\label{fig:sheet-lineage}
+\end{figure}
+
+\subsection{What evidence of productivity does and does not show}
+
+In a preregistered online experiment, Noy and Zhang assigned occupational writing tasks to 444 college-educated professionals, with half randomly exposed to ChatGPT. The authors' 2023 working-paper version reports a 10-minute, or 37\%, reduction from a 27-minute control-group mean and a 0.45-standard-deviation increase in evaluator grades under the specified study conditions~\cite{noy2023productivity}. The paper addresses generic professional writing with a chatbot. It does not test a particular embedded editor, an orthopedic department, patient comprehension, or care quality. Its result therefore supports the possibility of faster \emph{drafting}, not a clinical-effect estimate.
+
+Table~\ref{tab:task-evidence} keeps these outcome types separate. The numerical measurements must remain attached to the study's benchmark and denominator. Product documentation and original experiments answer different questions, and neither should be used as a substitute for checking a local artifact.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Evidence about task performance cannot be transferred automatically to orthopedic patient outcomes. Study conditions and figures come from the original sources~\cite{noy2023productivity,zhao2024nl2formula,caterson2024practice}.}
+\label{tab:task-evidence}
+\begin{tabularx}{\linewidth}{@{}P{3.2cm}Y Y@{}}
+\toprule
+\textbf{Source and task} & \textbf{Measured result} & \textbf{Boundary for this report} \\
+\midrule
+Noy and Zhang: occupational writing & 444 professionals; 10-minute mean task reduction versus 27-minute control mean & Chatbot writing, not embedded orthopedic care \\
+Zhao et al.: formula generation & 70.6\% exact match for fCoder; 6.7\% after table shift & Benchmark cells, not present-day spreadsheet products \\
+Caterson et al.: synthetic orthopedic letters & Fluent letters with documented omissions and additions & Content fidelity requires clinician review \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The practical conclusion is to separate the transformation that the tool offers from the evidence required for release. For a document, compare sentences with the approved source. For a formula, independently calculate representative rows and edge cases. For a chart, inspect its data lineage after any source update. For a descriptive insight, ask whether the dataset and analysis justify the inference~\cite{microsoft2026excelinsights,google2026geminisheets,zhao2024nl2formula}\chk.
+
+\subsection{A three-pass verification protocol}
+
+The first pass checks \emph{provenance}. The reviewer opens the source document or workbook from which the output was said to come and confirms the version, date, population, and access boundary. A linked quotation or citation within a tool is useful as a locator, but it is not proof of scientific validity. In Word, the answer may come from model knowledge when the file does not contain it, according to Microsoft's own documentation; in Docs, a Drive reference improves traceability only if the suggested sentence is checked against the referenced file~\cite{microsoft2026wordchat,google2026docswrite}\chk. The pass ends with a list of statements for which a source cannot be found.
+
+The second pass checks \emph{transformation}. For prose, compare conditions and exceptions before and after rewriting. A guideline recommendation limited to a population should not become a universal command. For a spreadsheet, inspect every generated cell reference and use a small independently calculated sample, including a zero or missing denominator. Zhao et al.'s table-shift result shows why an expression that looks syntactically sound can refer to the wrong position~\cite{zhao2024nl2formula}. For a chart, compare its underlying data tab to the current source range. If the assistant created a snapshot, then a later source edit requires a new chart check~\cite{google2026geminisheets}\chk.
+
+The third pass checks \emph{release meaning}. The intended reader may not know that the text was machine-drafted or that a chart uses a static copy. The artifact should indicate its scope, version, and unresolved limitations where those affect interpretation. The clinician or study owner then decides whether the remaining uncertainty is acceptable for an internal draft, teaching aid, or publication. This protocol is a proposed review practice derived from vendor review instructions and observed failure modes, not a tested clinical process~\cite{microsoft2026worddraft,microsoft2026excelinsights,caterson2024practice}\chk.
+
+\begin{keytakeaways}
+\item Pass 1: locate the exact source and its version.
+\item Pass 2: verify the changed text, formula, or chart.
+\item Pass 3: judge the released meaning for its audience.
+\item An unresolved source or denominator blocks a factual claim.
+\end{keytakeaways}
+
+\begin{keytakeaways}
+\item Embedded AI can edit an artifact; the released version remains a human responsibility.
+\item A citation to a source file does not validate its medical claim.
+\item Verify formula cells, units, denominators, and zero cases.
+\item Generated charts may become stale after source edits \chk.
+\item Generic writing gains do not establish orthopedic patient benefit.
+\end{keytakeaways}

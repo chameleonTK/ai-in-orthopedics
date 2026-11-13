@@ -1,0 +1,11 @@
+\begin{tikzpicture}[node distance=0.22cm]
+\node[mini] (a) {1 ASK};
+\node[mini, right=of a] (b) {2 INTEGRATE};
+\node[mini, right=of b] (c) {3 RESEARCH};
+\node[mini, right=of c] (d) {4 AUTOMATE};
+\node[mini, right=of d] (e) {5 PROTOTYPE};
+\node[mini, right=of e] (f) {6 DEVELOP};
+\draw[rr/arrow] (a) -- (b); \draw[rr/arrow] (b) -- (c); \draw[rr/arrow] (c) -- (d); \draw[rr/arrow] (d) -- (e); \draw[rr/arrow] (e) -- (f);
+\node[rr/accentbox, below=0.85cm of c, text width=10.7cm, align=center, font=\small] (rail) {Privacy \quad Evidence \quad Verification\\Human Oversight \quad Accountability};
+\draw[rr/arrow] (rail.north) -- (c.south);
+\end{tikzpicture}

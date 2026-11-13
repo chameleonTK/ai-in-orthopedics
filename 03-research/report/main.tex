@@ -1,0 +1,119 @@
+% Report -- Evidence-First Orthopedic Research with AI
+% Compile:  latexmk -xelatex main.tex      (clean: latexmk -c)
+\documentclass[a4paper,12pt]{article}
+\usepackage[english]{../../_shared/latex/rr}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{decorations.pathreplacing}
+
+\rrsetshorttitle{Evidence-First AI Research}
+\rrsetauthor{}
+\rrsetorg{}
+\rrsetaccessdate{9 November 2026}
+
+% ---------------------------------------------------------------------------
+% Local helpers
+% ---------------------------------------------------------------------------
+\newcommand{\chk}{\space(verified Nov 2026)}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ra}{\,$\rightarrow$\,}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+
+\rrtitle{Level 3 — RESEARCH}{Evidence-First Orthopedic Research with AI}{}
+
+\begin{abstract}
+Artificial intelligence can assist an orthopedic research team in formulating questions, locating candidate studies, organizing extracted evidence, drafting text, and checking a manuscript. Its contribution is most defensible when each output remains traceable to a question, original source, approved data set, or author decision. This report follows a synthetic comparison of postoperative rehabilitation pathways through six stages: question formulation, literature discovery, evidence synthesis, study design and analysis, manuscript audit, and submission. A practical route maps STORM, PubMed and Scopus, Consensus, ResearchRabbit, Connected Papers, Gemini Notebook, Obsidian, Stanford Agentic Reviewer, and Elsevier Journal Finder to distinct artifacts and checks. It separates directly measured results from proposed workflows. STORM has been evaluated for Wikipedia-style article organization rather than clinical protocol quality. Citation-network and AI-summary tools can supplement a recorded database search, but do not establish complete retrieval. Published extraction tests show that source parsing and subjective fields remain error-prone, so a literature matrix needs original-page checks and a correction log. Reporting checklists improve transparency but cannot choose a design or remove bias. For a manuscript, every numerical and interpretive claim should be reconciled with the underlying analysis and original references; current journal disclosure rules should be checked at submission. The reviewed evidence therefore supports supervised assistance and explicit verification across the research pathway, while leaving autonomous clinical or methodological decisions unsupported. All worked data in this report are synthetic and carry no treatment recommendation.
+\end{abstract}
+\rrkeywords{orthopedic research, artificial intelligence, literature search, evidence synthesis, research methods, manuscript audit}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+\label{sec:introduction}
+
+The orthopedic surgeon begins with a clinical uncertainty, not with a preferred model. A research question has to define a population, comparison, outcome, time horizon, and setting before an AI system can usefully propose alternatives. Those terms determine the search, eligibility rules, data collection, analysis, and interpretation~\cite{stark2023question,ahrq2014methods}. A plausible AI response can still be wrong about a paper, a denominator, or a journal rule; fluency does not establish evidentiary support~\cite{bhattacharyya2023references,walters2023citations,icmje2026authors}.
+
+\subsection{Learning objectives and research questions}
+
+The reader should be able to: (1) turn an orthopedic uncertainty into a feasible, answerable question; (2) distinguish a reproducible search from supplementary discovery; (3) build a study-level evidence matrix and test a proposed gap; (4) connect a design and estimand to an analysis plan; (5) audit a manuscript claim against results and original citations; and (6) check journal fit and current AI-use disclosure requirements. These objectives follow the six approved topics, and their details are developed in order.
+
+\subsection{Audience and relation to orthopedic work}
+
+The report addresses orthopedic surgeons and collaborators who are technical readers new to AI-assisted research. Surgeons contribute clinical importance, intervention definitions, outcome meaning, feasibility, and interpretation. Information specialists can improve search strategy and documentation; methodologists and biostatisticians can scrutinize design, bias, analysis, and uncertainty. These are proposed review roles based on the methodological tasks described in the source guidance, not a measured staffing intervention~\cite{ahrq2014methods,mcgowan2016press,hernan2016target,icmje2026manuscript}.
+
+\subsection{Scope and conventions}
+
+The running example compares structured home rehabilitation with supervised outpatient rehabilitation after a hypothetical total knee arthroplasty. Every patient count, effect estimate, and matrix row identified as illustrative is invented solely to expose reasoning or checking steps. No real patient information is used. The example is neither a protocol nor clinical advice. Product features and publication policies can change; the marker \chk\ identifies time-sensitive statements checked against an available primary source on 8 November 2026. Where an official page could not be read, the report says so and avoids treating its details as established. The review does not perform a systematic search, meta-analysis, clinical study, or live journal submission~\cite{page2021prisma,icmje2026authors}.
+
+\subsection{The traceability thread across the research pathway}
+
+The six stages can be understood as a chain of records. The question record defines population, comparison, outcomes, timing, and setting. The search record names databases, complete strategies, dates, and supplementary routes. The evidence record links multiple publications of one study and stores each extracted field with an original page or table location. The study record specifies eligibility, time zero, variables, an estimand, data provenance, and analysis rules. The manuscript record maps each claim to an analysis cell or source passage. The submission record ties journal and AI-policy decisions to issuing pages and access dates~\cite{ahrq2014methods,rethlefsen2021prismas,cochrane2024collecting,hernan2016target,icmje2026manuscript,icmje2026authors}. These records are a synthesis of the cited methodological guidance, not a claim that one institution already uses this exact scheme.
+
+The chain makes errors easier to localize. If a literature matrix seems empty, the team can examine the search strategy before declaring a research gap. If a paper's reported treatment effect seems inconsistent with another, the team can compare population, follow-up, intervention components, outcome scale, and risk of bias before calling the results contradictory. If a manuscript sentence sounds too confident, the claim ledger leads back to the denominator, uncertainty interval, and design. If an AI-generated citation has a real DOI, the support check still asks whether the cited result matches the sentence~\cite{page2021prisma,robinson2011gaps,sterne2019rob2,icmje2026manuscript,walters2023citations}.
+
+The same approach limits what AI is asked to decide. A model may propose question variants, candidate articles, extraction values, code, or wording, but the responsible professional checks them against the appropriate record. That check varies by stage: a surgeon judges clinical relevance, an information specialist tests retrieval, a methodologist reviews bias and design, a statistician checks analysis, and authors verify claims and disclosure. This division is a proposed way to apply the source guidance to orthopedic research, not a measured effect of a particular staffing model~\cite{stark2023question,mcgowan2016press,hernan2016target,icmje2026authors}. The practical measure of progress is therefore not how many outputs the model generates, but how many decisions and claims can be traced to a defensible source and human reviewer.
+
+\subsection{Tools to open and artifacts to keep}
+Table~\ref{tab:researchtoolmap} is a practical route through the source plan's named platforms. The tools support different jobs; their output is a candidate, draft, or organizing aid until checked against original records. Product functions are dated to the report access date. Connected Papers' readable official page did not disclose its current graph method, so its row describes only an optional visual exploration and does not claim complete retrieval~\cite{connectedpapers2026about}.\chk
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Tool-to-task map for a total-knee-arthroplasty rehabilitation research question. Capabilities follow original methods papers and official product documentation; the use sequence is proposed, not an evaluated orthopedic pipeline~\cite{shao2024storm,nlm2026pubmedhelp,researchrabbit2026methods,consensus2026how,google2026notebooksources,jiang2026reviewer,elsevier2026selection}.\chk}
+\label{tab:researchtoolmap}
+\begin{tabularx}{\linewidth}{@{}P{2.45cm}Y Y@{}}\toprule
+\textbf{Platform} & \textbf{Specific orthopedic task} & \textbf{Artifact and check} \\ \midrule
+STORM & Explore viewpoints on home versus supervised TKA rehabilitation. & Candidate outline/questions; surgeon selects the actual research question. \\
+PubMed; Scopus & Run translated, dated searches for the defined population and comparison. & Exact query, limits, date, exports; information specialist reviews recall and syntax. \\
+Consensus & Orient to candidate papers and cited summaries. & Candidate list; open each original result before extracting a finding. \\
+ResearchRabbit & Follow references, citations, and authors from verified seed papers. & Supplementary candidates and seed log; screen them against eligibility. \\
+Connected Papers & Optionally inspect a seed-paper landscape. & Screenshot and seed identifier; graph method and retrieval completeness remain unverified. \\
+Gemini Notebook & Compare investigator-selected full texts. & Draft matrix with source passages; check every numeric cell against the PDF. \\
+Obsidian & Link source notes, questions, and unresolved decisions. & Versioned note trail; keep regulated study data in an approved system. \\
+Stanford Agentic Reviewer & Request critique of a draft manuscript PDF. & Candidate reviewer comments; authors verify every factual or methodological suggestion. \\
+Elsevier Journal Finder & Shortlist journals from title and abstract. & Candidate list; manually verify scope, article type, charges, and AI policy. \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{A repeatable TKA rehabilitation exercise}
+The team begins with a \emph{proposed} question: in adults after primary total knee arthroplasty, how do structured home rehabilitation and supervised outpatient rehabilitation compare for function at 12 months? The surgeon first records why the question matters and asks STORM for possible stakeholder perspectives and missing terms; its outline is a prompt for discussion, not a novelty or feasibility verdict~\cite{shao2024storm,stark2023question}. Next, an information specialist converts the approved concepts into PubMed and Scopus syntax, saves both exact strategies and dates, and records eligible-study screening. Consensus and ResearchRabbit can suggest supplementary papers from verified seeds; Connected Papers may be viewed as an optional landscape, with every candidate still checked in the original database and publication~\cite{nlm2026pubmedhelp,elsevier2026scopusadvanced,researchrabbit2026methods,consensus2026how,connectedpapers2026about}.\chk
+
+After human screening, the team imports only the selected full texts into Gemini Notebook and asks for a matrix containing design, population, intervention, comparator, function instrument, 12-month result, follow-up completeness, and page or table locator. A reviewer opens each cited page, corrects the matrix, and records \emph{not reported} where appropriate. Obsidian can hold linked reading notes and unresolved questions, while the approved study system holds any actual research data~\cite{google2026notebooksources,google2026notebookchat,obsidian2026backlinks,cochrane2024collecting}.\chk\ The researcher then drafts a manuscript from the verified record, uses Stanford Agentic Reviewer only to propose critique questions, reconciles every claim with analysis outputs, and checks a Journal Finder shortlist against current journal instructions. The deliverable is a question record, search log, source-linked matrix, correction ledger, manuscript audit, and journal checklist—not a tool-generated conclusion. No live search or clinical study was performed for this exercise~\cite{jiang2026reviewer,icmje2026manuscript,elsevier2026selection}.\chk
+
+\begin{keytakeaways}
+\item Start with the clinical decision and question.
+\item Keep AI suggestions traceable to original evidence.
+\item Use synthetic data for every worked example.
+\item Recheck product and policy details before use.\chk
+\end{keytakeaways}
+
+\input{_p1}
+\input{_p2}
+
+\section{Summary}
+\label{sec:summary}
+
+Question formulation determines which studies and outcomes can answer the orthopedic problem. AI can reveal possible terms and omissions, but clinical importance, feasibility, and novelty require human review and a documented search. STORM's published article-writing evaluation does not establish better orthopedic protocols~\cite{stark2023question,ahrq2014methods,shao2024storm}.
+
+A reproducible literature search records platforms, exact strategies, limits, dates, and supplementary routes. Citation networks and AI summaries can suggest candidates; they do not replace original-paper screening or a complete search strategy when completeness is the aim~\cite{rethlefsen2021prismas,mcgowan2016press,hirt2024tarcis,consensus2026how}.
+
+An evidence matrix should link multiple reports of one study, carry source locations for each extracted field, distinguish absent from unreported data, and describe why findings differ. A gap remains provisional until the search, study identity, bias, precision, and clinical relevance have been checked~\cite{cochrane2024collecting,robinson2011gaps,ahrq2013gaps}.
+
+Study design and analysis begin with an estimand, eligibility, time zero, variables, missingness, and a prospective analysis plan. Reporting checklists help authors reveal what was done; they cannot correct a biased design or substitute for statistical review~\cite{hernan2016target,equator2026strobe,chan2025spirit,hopewell2025consort}.
+
+A manuscript audit traces numbers and claims to a frozen analysis and original citations. AI-generated review comments may suggest questions, but evidence from non-orthopedic settings cannot establish their clinical validity. Finally, journal-finder output is a shortlist, and current author instructions govern submission and AI disclosure~\cite{icmje2026manuscript,jiang2026reviewer,elsevier2026selection,icmje2026authors}.
+
+\begin{keytakeaways}
+\item Research quality rests on question, source, design, and audit.
+\item Use AI to propose and check; require human methodological decisions.
+\item Track every extracted field and substantive manuscript claim.
+\item Verify the target journal's current policy before submission.\chk
+\end{keytakeaways}
+
+\bibliography{refs}
+
+\end{document}

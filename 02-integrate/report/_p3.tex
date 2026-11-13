@@ -1,0 +1,104 @@
+\section{Canva and similar visual tools for patient education, rehabilitation timelines, posters, and illustrations.}
+\label{sec:patient-visuals}
+
+\subsection{Designing an instruction without inventing it}
+
+A patient education visual communicates a clinical concept or a prescribed pathway to a patient or caregiver. A rehabilitation timeline is particularly sensitive because a date, restriction, exercise, warning sign, or arrow can function as an instruction. Its typography and icons may make a recommendation feel more authoritative than the source text from which it was derived. A visual editor can arrange the instruction but cannot establish that it applies to the named operation or patient subgroup. The clinical source must be a dated, approved protocol or a responsible clinician's reviewed statement.
+
+Canva's Magic Design documentation describes giving the tool a description and optional files or brand context, generating a design, and editing the result~\cite{canva2026magicdesign}\chk. Its AI product terms place responsibility for input and output on the user, do not promise output accuracy, and address qualified professional involvement for tailored medical advice~\cite{canva2026aiterms}\chk. These terms explain why the design task and clinical-content task should remain separate. An AI-generated background, border, or icon may help a handout, but a depicted surgical approach, brace, limb orientation, or implant carries a clinical claim and requires expert review.
+
+Canva's content-license terms also distinguish classes of content and may restrict how library assets are reused or extracted from a design~\cite{canva2026contentlicense}\chk. A department distributing a poster needs to check the actual assets and account conditions, along with the clinical content. Availability of Magic and AI features depends on plan and administrator controls according to Canva's help pages~\cite{canva2026adminai}\chk. None of these vendor statements constitutes permission from a hospital to upload clinical records or patient images.
+
+Figure~\ref{fig:protocol-visual} shows a proposed workflow for a synthetic rehabilitation timeline. The clinical protocol is frozen first. An instruction ledger records the exact source clause, patient group, version, and owner. The visual assistant receives only approved text and synthetic or authorized assets. The final exported page is checked line by line against the ledger, including any message implied by an icon. This process follows the design feature and the observed need for fidelity checking in orthopedic education studies; it has not itself been evaluated as a patient-outcome intervention~\cite{canva2026magicdesign,nassar2026fidelity,caterson2024practice}\chk.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.55cm and 0.65cm]
+\node[rr/box,text width=2.5cm,minimum height=1.4cm,font=\small] (p) {Approved\\protocol version};
+\node[rr/box,text width=2.5cm,minimum height=1.4cm,font=\small,right=of p] (l) {Instruction\\ledger};
+\node[rr/box,text width=2.5cm,minimum height=1.4cm,font=\small,right=of l] (d) {Visual draft\\from supplied text};
+\node[rr/accentbox,text width=2.5cm,minimum height=1.4cm,font=\small,right=of d] (c) {Clinical and\\readability check};
+\draw[rr/arrow] (p) -- (l);
+\draw[rr/arrow] (l) -- (d);
+\draw[rr/arrow] (d) -- (c);
+\end{tikzpicture}
+\caption{A patient-facing visual should be generated from a versioned instruction ledger and checked before release. Conceptual diagram, not to scale. Proposed from design-tool behavior and orthopedic text-fidelity evidence~\cite{canva2026magicdesign,nassar2026fidelity}\chk.}
+\label{fig:protocol-visual}
+\end{figure}
+
+\subsection{Original studies measure different outcomes}
+
+The closest verified orthopedic evidence addresses text rather than Canva-produced visuals. Nassar and colleagues simplified 806 English and Spanish orthopedic education documents with ChatGPT-4o prompts. In a blinded fidelity subset of 86 documents for which human easy-to-read versions existed, two clinicians evaluated omissions, hallucinations, and inconsistencies. The PubMed abstract reports English mean reading grade of 8.6 in originals versus 6.1 after AI simplification, and Spanish 5.8 versus 3.5. It reports fewer English omissions and inconsistencies than human simplification but higher Spanish hallucinations. The abstract does not give rates for those error categories. A later GPT-5 analysis was unblinded and post hoc~\cite{nassar2026fidelity}. Readability, fidelity, comprehension, and clinical outcome are separate variables; the study does not measure the last two for a designed timeline.
+
+Yang, Lin, and Zhang's preliminary knee osteoarthritis study allocated 60 newly diagnosed participants to physician education (18), free ChatGPT education (21), or supervised ChatGPT education using a predefined question outline (21). An independent blinded physician assessed knowledge on a 0--100 visual analogue scale. Their Table 2 reports means of \(95.6\pm5.3\), \(82.1\pm12.3\), and \(95.3\pm4.7\), respectively. Supervised AI education and physician education were not statistically different under that small study's test (\(P=0.879\)); free AI education scored lower than physician education (\(P<0.001\))~\cite{yang2025koa}. A nonsignificant comparison is not proof of equivalence. The intervention was supervised text chat, not a generated infographic or timeline.
+
+Caterson and colleagues used 15 synthetic orthopedic scenarios to generate letters and management plans with older models. Their abstract reports ChatGPT letters averaging 8.7/10 and GPT-3 letters 7.3/10 (\(P=0.024\)), yet inappropriate insertions and omissions remained~\cite{caterson2024practice}. These three studies differ in input material, language, model, supervision, assessor, and endpoint. Their results justify task-specific review rather than a pooled AI patient-education accuracy number.
+
+Table~\ref{tab:education-studies} states exactly what each study can support. In particular, none evaluated a Canva rehabilitation timeline or demonstrated improved adherence or recovery.
+
+\subsection{Interpreting the outcome hierarchy}
+
+Readability is a property of text under a scoring method. Fidelity asks whether the rewritten text preserves the source's claims and qualifications. Knowledge asks what a participant can recall or explain after an intervention. Comprehension in an individual clinical encounter, adherence over time, and recovery are further outcomes. A study at one level does not automatically establish the next. Nassar et al.'s reading-grade result and clinician fidelity review are useful for drafting and language checks, but they do not show that a patient understood a postoperative restriction or followed it~\cite{nassar2026fidelity}. A visual handout could improve or worsen interpretation; the cited study did not test that design.
+
+Yang et al.'s three-arm study measured knowledge after different education formats, and its supervised AI condition used a predefined outline with research-team checking~\cite{yang2025koa}. The comparison with free chat points to the importance of structure and supervision under those study conditions. It does not establish that an AI assistant is clinically equivalent to a physician: the sample is small, the endpoint is knowledge rather than treatment outcome, and the nonsignificant supervised-versus-physician comparison is not an equivalence design. A patient may also differ in language, literacy, or clinical complexity from those enrolled. Those differences should appear beside the result when it is cited in an orthopedic presentation.
+
+Caterson et al.'s synthetic-scenario letters address another step in the chain: whether generated prose is faithful to an input scenario~\cite{caterson2024practice}. A visually simplified timeline may combine all three tasks: faithful extraction from a protocol, clear wording, and intelligible design. Therefore the release check should test each separately. A team should not approve a graphic because it has a low reading grade alone, nor because a small supervised-chat study found high knowledge scores. The appropriate claim is narrower: source-controlled generation and human review are justified by the observed faults, while the benefit of a particular visual design remains unproven in the cited evidence.
+
+\begin{keytakeaways}
+\item Readability, fidelity, knowledge, and recovery are different endpoints.
+\item Nassar et al. evaluated text, not a timeline or patient outcome.
+\item Yang et al. tested supervised chat, not Canva visuals.
+\item A nonsignificant comparison is not proof of equivalence.
+\end{keytakeaways}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Orthopedic studies evaluate different education artifacts and endpoints, so their numbers should not be pooled or transferred to designed timelines~\cite{nassar2026fidelity,yang2025koa,caterson2024practice}.}
+\label{tab:education-studies}
+\begin{tabularx}{\linewidth}{@{}P{3.0cm}Y Y@{}}
+\toprule
+\textbf{Study and material} & \textbf{Measured endpoint} & \textbf{Use and limit here} \\
+\midrule
+Nassar et al.: 806 simplified documents; 86-document fidelity subset & Reading grade and clinician-rated text fidelity & Supports separate language and omission checks; no visual or recovery outcome \\
+Yang et al.: 60 knee osteoarthritis participants & Knowledge after physician, free-AI, or supervised-AI text education & Supports supervision question; small text-chat study \\
+Caterson et al.: 15 synthetic scenarios & Clinician scores for letters and plans & Shows additions and omissions despite fluent drafts \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{A blank timeline as a worked control}
+
+The safest worked example contains no invented postoperative schedule. Suppose a local team has protocol \texttt{ORTHO-REHAB-X}, version \texttt{2026-09}, for a defined operation and population. Before design, it records five fields: phase name and source date range; weight-bearing or brace instruction and exceptions; approved exercise milestone and start condition; red flags and current contact route; and follow-up or change-control wording. These are field names only, not recommendations. If a protocol has no date for an activity, the graphic must not invent one.
+
+The designer can ask for a phase--activity--warning layout and supply the approved text verbatim. A clinical reviewer checks every displayed word and icon against the ledger. A therapist or surgeon checks that a picture does not imply motion outside the source instructions. A reader checks whether red flags remain visible at print size. The approving team records the PDF version and withdraws it when its protocol changes. This workflow is a proposed local practice grounded in the observed content faults and vendor terms~\cite{nassar2026fidelity,caterson2024practice,canva2026aiterms}\chk. Local contact numbers, consent, and tool permissions cannot be specified without institutional policy.
+
+Table~\ref{tab:timeline-ledger} makes the ledger operational without offering a treatment schedule. Each row is a question for the owner of the source protocol. The table deliberately has no value for week number, range of motion, weight bearing, or exercise because those depend on the operation and patient. An editor can still build the layout, but the absence of a source value must remain visible as an unresolved field rather than being filled by the model. This design choice responds to the documented possibility of additions and omissions in orthopedic generated text~\cite{caterson2024practice,nassar2026fidelity}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{A blank rehabilitation-timeline ledger makes each visual instruction traceable while avoiding invented clinical directions. Proposed from the orthopedic text-fidelity evidence~\cite{caterson2024practice,nassar2026fidelity}.}
+\label{tab:timeline-ledger}
+\begin{tabularx}{\linewidth}{@{}P{3.1cm}Y Y@{}}
+\toprule
+\textbf{Display field} & \textbf{Required source record} & \textbf{Review question} \\
+\midrule
+Phase title and date & Exact protocol section and version & Is the date copied rather than inferred? \\
+Brace or load status & Instruction and subgroup exception & Do text and icon express the same limit? \\
+Exercise milestone & Approved list and start condition & Was any new movement generated? \\
+Warning and contact & Current service instruction & Is the warning prominent at print size? \\
+Follow-up and version & Local appointment process & Is this the version approved for release? \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+An instruction-ledger check also needs to examine omissions. A generated timeline may faithfully reproduce the milestones it shows while leaving out a restriction or exception elsewhere in the protocol. The reviewer should compare the output against the full approved source, not only against the few clauses copied into the prompt. When a translation is produced, the source language and output language each need a reviewer competent to assess the clinical wording. Nassar et al. found language-specific fidelity differences in simplified orthopedic material; the observation does not prove that all translated visuals fail, but it makes a single English review insufficient for a Spanish or other-language version~\cite{nassar2026fidelity}. A layout editor can expose text, spacing, and illustrations, yet it cannot certify clinical equivalence between languages.
+
+The trade-off is clear: templates and automatic layout reduce repetitive design work but can make stale content look current. A readability score screens prose complexity; it is not a test of whether a particular patient understood the treatment plan. A licensed decorative asset is not the same as a clinically valid diagram. For multilingual handouts, the Spanish fidelity differences in Nassar et al. make an independent language check particularly important~\cite{nassar2026fidelity}. The reader of a patient handout should know which version applies and whom to contact when it does not.
+
+\begin{keytakeaways}
+\item Build visuals from an approved, versioned instruction ledger.
+\item Treat each timeline phase, icon, and arrow as a claim.
+\item Check readability and clinical fidelity separately in each language.
+\item Supervised text education outperformed free chat in one small KOA study.
+\item Design capability does not establish patient benefit.
+\end{keytakeaways}

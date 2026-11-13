@@ -1,0 +1,38 @@
+\contentsline {section}{\numberline {1}Introduction}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}A practical platform choice}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Learning objectives and research questions}{5}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Audience and relation to practice}{5}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Scope, evidence, and conventions}{5}{subsection.1.4}%
+\contentsline {section}{\numberline {2}Chatbots versus agents: goals, plans, subtasks, file access, tool use, actions, and progress checks}{6}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Operational definitions}{6}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}The goal--action--observation loop}{7}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Evidence from agent benchmarks}{7}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}A miniature orthopedic evidence task}{8}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Deciding whether flexible control is justified}{9}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Practical multi-step orthopedic research and administrative workflows; assess Claude Cowork as the source plan's example}{10}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Select a bounded task before selecting a product}{10}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Run a bounded journal-club task in Claude Cowork}{10}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Source-linked evidence pack}{11}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}What component studies actually measured}{12}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}An administrative checklist without delegated authority}{12}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Claude Cowork as a dated product example}{14}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}Worked field-level audit of a draft matrix}{15}{subsection.3.7}%
+\contentsline {section}{\numberline {4}Human-in-the-loop design: review points, approval before consequential actions, and recovery from errors}{16}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Two meanings of human review}{16}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Action classes and review authority}{17}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Why a person in the loop is not enough}{18}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Error recovery, interruption, and evaluation}{18}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Testable approval scenarios}{19}{subsection.4.5}%
+\contentsline {section}{\numberline {5}The capability–autonomy–risk gradient: reading, drafting, file modification, publication, and clinical action}{20}{section.5}%
+\contentsline {subsection}{\numberline {5.1}A teaching gradient rather than a measured scale}{20}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Untrusted text as a route to tool misuse}{21}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}What attack benchmarks can and cannot tell a hospital}{21}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Controls to test, not merely list}{22}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}A structured threat test for the synthetic workflow}{22}{subsection.5.5}%
+\contentsline {section}{\numberline {6}Agent harness and governance: permissions, logging, traceability, data boundaries, and responsibility in clinical research}{24}{section.6}%
+\contentsline {subsection}{\numberline {6.1}A runtime harness and an institutional decision layer}{24}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Clinical research responsibilities and data context}{25}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}A synthetic run with a traceable record}{26}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Govern, map, measure, manage}{27}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Acceptance, monitoring, and change control}{27}{subsection.6.5}%
+\contentsline {section}{\numberline {7}Summary}{29}{section.7}%

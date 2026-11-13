@@ -1,0 +1,87 @@
+\section{AI in slides and presentation workflows for teaching and conferences.}
+\label{sec:slides}
+
+\subsection{A presentation is a chain of claims}
+
+An AI-assisted deck may contain a generated outline, edited prose, an image, a chart, or a complete slide. Those outputs are not interchangeable. A teaching slide primarily helps an audience understand a concept; a conference slide may assert an observed result; and a patient-facing slide may be interpreted as an instruction. The same polished layout can therefore carry different evidentiary duties. A chart encoded from a named dataset should be traceable to the actual data; a decorative visual should be labeled or positioned so that it cannot be mistaken for a radiograph or measured diagram. ICMJE's manuscript illustration guidance calls for legible labels, explanatory legends, appropriate image quality, and permission or attribution for reused material. That guidance concerns manuscripts, but these checks also help a presenter inspect scientific visuals in a deck~\cite{icmje2026manuscript}\chk.
+
+The first operation is to specify the audience and the claim. A resident lecture may need a concise sequence and definitions. A conference presentation must preserve the methods and limits behind every plotted quantity. A generated image may be acceptable as an obvious decorative background but not as a faithful depiction of a named anatomy or implant without expert checking. These distinctions are inferred from the artifact's role and the original image studies examined later in Section~\ref{sec:figures}~\cite{ajmera2024images,strugala2026illustrations}.
+
+\subsection{Documented production actions and their conditions}
+
+Google's current Slides help describes generating slides, images, summaries, and text, sometimes with Drive sources, under eligible Workspace or Google AI plans. Its documentation cautions against treating generated suggestions as medical or other professional advice~\cite{google2026geminislides}\chk. A separate Google help page distinguishes a generated \emph{image of a slide} from an editable slide feature and warns that the beta image pathway may make mistakes~\cite{google2026slidesimages}\chk. A surgeon who needs to edit a citation, label, or graph should verify which output type was produced before approving it.
+
+Microsoft describes creating a presentation from a prompt or Word document, with some organizational-brand options, and encourages structured Word source content. It also directs users to review and edit the resulting presentation and verify facts~\cite{microsoft2026powerpointcreate,microsoft2026powerpointprepare}\chk. Product eligibility and interface labels can change; these descriptions are not a promise that a particular hospital account has the feature. They are evidence that the proposed drafting steps are technically supported, not that the generated deck teaches better.
+
+Canva describes data-to-presentation generation from a CSV, Canva Sheet, or connected source; the user can edit charts, headings, and narrative. The vendor says later prompts do not automatically revise charts already created~\cite{canva2026datapresentation}\chk. Its chart help says that if no data are supplied, the AI can make \emph{sample data} from the prompt, and charts do not automatically sync with the original source~\cite{canva2026aicharts}\chk. A plausible bar height can thus be an illustration rather than an observation. This distinction is especially important when a slide is presented as a research result.
+
+Table~\ref{tab:chart-provenance} turns these documented behaviors into a provenance check. The required-check column is a recommendation derived from the vendor descriptions; it is not a claim that the services perform the check for the user.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Chart origin and update behavior differ by tool, so a presenter should inspect the generated chart's actual data source. Adapted from official help pages~\cite{google2026geminisheets,canva2026datapresentation,canva2026aicharts}\chk.}
+\label{tab:chart-provenance}
+\begin{tabularx}{\linewidth}{@{}P{2.5cm}Y Y@{}}
+\toprule
+\textbf{Workflow} & \textbf{Documented lineage concern} & \textbf{Presenter's check} \\
+\midrule
+Gemini in Sheets & Generated chart may link to a new data tab, not later original-range edits & Compare source range, new tab, and displayed values \\
+Canva AI charts & Without supplied data, values may be generated samples & Require the actual dataset or label the chart illustrative \\
+Canva data presentation & Later prompts do not automatically change existing charts & Recheck each chart after data or narrative revision \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Two synthetic orthopedic presentations}
+
+In a teaching example, a resident prepares slides on a fracture-management concept using an approved educational source. The AI drafts headings and speaker notes. The surgeon compares every management statement with the source, checks whether the cited guideline applies to the population shown, and substitutes verified anatomy for any unsupported generated illustration. The source and version appear in the notes or slide footer. This is a proposed workflow enabled by documented slide-generation tools, not an intervention with measured learning outcomes~\cite{google2026geminislides,microsoft2026powerpointcreate}\chk.
+
+In a conference example, a synthetic rehabilitation-class attendance slide reports four attendees among five scheduled people for one session. The numerator, denominator, unit, and observation date are part of the claim; \(4/5=80\%\) is only administrative arithmetic. If Canva generated the chart without the source file, its plotted values might be samples. If Gemini generated a Sheets chart from a new tab, later edits to the original range might not propagate. The presenter must inspect underlying chart data rather than infer correctness from the slide's appearance~\cite{canva2026aicharts,google2026geminisheets}\chk. No patient outcome or real register is implied by this example.
+
+Figure~\ref{fig:slide-release} shows where the presentation can be checked. A source owner can confirm the original protocol or study table; the AI tool can draft; a clinician or researcher can verify claims and figures; and the presenter can inspect legibility and release the final version. Some teams may combine roles, but the source and the approving person should remain identifiable. This is a proposed editorial process derived from product review instructions and ICMJE figure guidance~\cite{microsoft2026powerpointprepare,icmje2026manuscript}\chk.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.55cm and 0.65cm]
+\node[rr/box,text width=2.65cm,minimum height=1.5cm,font=\small] (src) {Source owner\\protocol or data};
+\node[rr/box,text width=2.65cm,minimum height=1.5cm,font=\small,right=of src] (draft) {AI draft\\text, layout, chart};
+\node[rr/box,text width=2.65cm,minimum height=1.5cm,font=\small,right=of draft] (check) {Domain check\\claims and visuals};
+\node[rr/accentbox,text width=2.65cm,minimum height=1.5cm,font=\small,right=of check] (show) {Presenter check\\display and release};
+\draw[rr/arrow] (src) -- (draft);
+\draw[rr/arrow] (draft) -- (check);
+\draw[rr/arrow] (check) -- (show);
+\end{tikzpicture}
+\caption{A proposed slide-production workflow assigns separate checks to source content, generated claims, and final display. Conceptual diagram, not to scale. Adapted from vendor review instructions and figure guidance~\cite{microsoft2026powerpointprepare,icmje2026manuscript}\chk.}
+\label{fig:slide-release}
+\end{figure}
+
+\subsection{Legibility, access, and the evidence gap}
+
+Microsoft's PowerPoint accessibility guidance recommends unique slide titles, logical reading order, sufficient contrast, alt text for meaningful visuals, and avoiding color as the only information carrier~\cite{microsoft2026powerpointaccess}\chk. These are concrete checks even when a template looks finished. A generated chart may have an inaccessible legend or no meaningful description. The presenter should view the export at the intended display size, because text that is readable in an editor may fail on a projector or in a printed handout. This last display check is a practical recommendation, not an outcome measured in the cited studies.
+
+The cited vendor pages establish production actions, not orthopedic educational effectiveness. The research notes did not locate a controlled orthopedic study that isolated embedded slide assistance and measured resident learning or patient benefit. Noy and Zhang's writing experiment measured a different task and tool and cannot supply that missing outcome~\cite{noy2023productivity}. The distinction matters because a faster or attractive deck can still omit a contraindication, show a stale graph, or use unsupported anatomy.
+
+For each quantitative slide, a presenter can write a short provenance record: source file, extraction date, variable definitions, numerator and denominator, unit, subgroup, aggregation, plotted values, and reviewer. For each image, the record should identify whether it is decorative, schematic, clinical, or a research figure. This proposed record responds to the documented sample-data and update-linkage behavior~\cite{canva2026aicharts,google2026geminisheets}\chk. It also makes a later correction possible without guessing how the slide was built.
+
+\subsection{Choosing an output that can be corrected}
+
+The production decision should account for whether the presenter may need to correct the artifact after generation. A generated image of a complete slide can be convenient for ideation, but its text and chart may be baked into pixels. Google's documentation distinguishes that pathway from editable slide generation~\cite{google2026slidesimages}\chk. If clinical wording, chart data, or citations may change, an editable slide with separate text boxes and chart data is preferable as a workflow design choice. The report does not claim one product or feature is universally available; eligibility and behavior should be confirmed in the actual account~\cite{google2026geminislides,microsoft2026powerpointcreate}\chk.
+
+The presenter should also distinguish a chart from an illustration before choosing how to generate it. For a chart, the AI must receive the real dataset or a clearly marked synthetic one. A prompt that merely describes a desired trend cannot provide evidence that the trend occurred. Canva's current help explicitly describes sample-data generation when no dataset is provided~\cite{canva2026aicharts}\chk. For an illustration, the presenter can use a non-evidentiary graphic, but should avoid a clinically specific anatomy or implant if it has not been verified. Figure~\ref{fig:image-audit} later provides a check for those cases.
+
+Finally, the presenter should decide whether a chart is a live view or a static snapshot. A generated figure can continue to display old values after a source table changes; both Google Sheets and Canva document relevant non-sync behavior~\cite{google2026geminisheets,canva2026aicharts}\chk. A static chart is not inherently wrong if its observation date and source are clear. The problem is silently treating it as current. When the study table or clinic count changes, the reviewer should reopen the chart data, compare every plotted value, and update the deck's version. This is a proposed practical control, not evidence of improved learning or care.
+
+\begin{keytakeaways}
+\item Choose editable output when clinical text or data may change.
+\item Supply real data for an evidence chart; label samples as illustrative.
+\item Record whether a chart is static or source-linked \chk.
+\item Recheck slide pixels and citations after revision.
+\end{keytakeaways}
+
+\begin{keytakeaways}
+\item A polished slide can still contain unsupported claims or sample chart data.
+\item Record source cells, units, denominator, and date for every chart.
+\item Distinguish editable slides from generated slide images \chk.
+\item Check text, figures, and accessibility in the final export.
+\item No cited study proves embedded slide AI improves orthopedic outcomes.
+\end{keytakeaways}

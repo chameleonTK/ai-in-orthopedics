@@ -1,0 +1,250 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Anthropic}(n.d.{\natexlab{a}})]{anthropic2026how}
+{Anthropic}.
+\newblock How {Claude Code} works, n.d.{\natexlab{a}}.
+\newblock URL \url{https://code.claude.com/docs/en/how-claude-code-works}.
+
+\bibitem[{Google}(n.d.)]{google2026colab}
+{Google}.
+\newblock {Google Colab}: Frequently asked questions, n.d.
+\newblock URL \url{https://research.google.com/colaboratory/faq.html}.
+
+\bibitem[{International Medical Device Regulators
+  Forum}(2017)]{imdrf2017clinical}
+{International Medical Device Regulators Forum}.
+\newblock Software as a medical device ({SaMD}): Clinical evaluation, 2017.
+\newblock URL
+  \url{https://www.imdrf.org/sites/default/files/docs/imdrf/final/technical/imdrf-tech-170921-samd-n41-clinical-evaluation_1.pdf}.
+
+\bibitem[Shelley et~al.(2012)Shelley, Sacks, and Kopal]{ahrq2012cds}
+D.~Shelley, R.~Sacks, and H.~Kopal.
+\newblock Translating evidence into practice: A how-to manual for implementing
+  clinical decision support, 2012.
+\newblock URL
+  \url{https://www.ahrq.gov/evidencenow/tools/cds-implementation.html}.
+
+\bibitem[{U.S. Food and Drug Administration}(2026{\natexlab{a}})]{fda2026cds}
+{U.S. Food and Drug Administration}.
+\newblock Clinical decision support software, 2026{\natexlab{a}}.
+\newblock URL
+  \url{https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software}.
+
+\bibitem[{American Academy of Orthopaedic
+  Surgeons}(n.d.{\natexlab{a}})]{aaos2026proms}
+{American Academy of Orthopaedic Surgeons}.
+\newblock {PROMs} tools and resources, n.d.{\natexlab{a}}.
+\newblock URL
+  \url{https://www.aaos.org/quality/research-resources/patient-reported-outcome-measures/tools-and-resources/}.
+
+\bibitem[Souppaya et~al.(2022)Souppaya, Scarfone, and Dodson]{nist2022ssdf}
+Murugiah Souppaya, Karen Scarfone, and Donna Dodson.
+\newblock Secure software development framework ({SSDF}) version 1.1:
+  Recommendations for mitigating the risk of software vulnerabilities, 2022.
+\newblock URL \url{https://csrc.nist.gov/pubs/sp/800/218/final}.
+
+\bibitem[Reshi and Kampf(2026)]{google2026studiobuild}
+Ammaar Reshi and Kat Kampf.
+\newblock Introducing the new full-stack vibe coding experience in {Google AI
+  Studio}, 2026.
+\newblock URL
+  \url{https://blog.google/innovation-and-ai/technology/developers-tools/full-stack-vibe-coding-google-ai-studio/}.
+
+\bibitem[{Lovable}(n.d.{\natexlab{a}})]{lovable2026welcome}
+{Lovable}.
+\newblock Welcome to {Lovable}, n.d.{\natexlab{a}}.
+\newblock URL \url{https://docs.lovable.dev/introduction/welcome}.
+
+\bibitem[Reshi and Taylor-Cai(2026)]{google2026studioio}
+Ammaar Reshi and Mike Taylor-Cai.
+\newblock Bring any idea to life: {Google AI Studio} at {I/O 2026}, 2026.
+\newblock URL
+  \url{https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-studio-io-2026/}.
+
+\bibitem[{U.S. Food and Drug Administration}(2023)]{fda2023software}
+{U.S. Food and Drug Administration}.
+\newblock Content of premarket submissions for device software functions, 2023.
+\newblock URL
+  \url{https://www.fda.gov/regulatory-information/search-fda-guidance-documents/content-premarket-submissions-device-software-functions}.
+
+\bibitem[{Lovable}(n.d.{\natexlab{b}})]{lovable2026publish}
+{Lovable}.
+\newblock Publish your {Lovable} project, n.d.{\natexlab{b}}.
+\newblock URL \url{https://docs.lovable.dev/features/publish}.
+
+\bibitem[{Anthropic}(n.d.{\natexlab{b}})]{anthropic2026best}
+{Anthropic}.
+\newblock Best practices for {Claude Code}, n.d.{\natexlab{b}}.
+\newblock URL \url{https://code.claude.com/docs/en/best-practices}.
+
+\bibitem[{Lovable}(n.d.{\natexlab{c}})]{lovable2026security}
+{Lovable}.
+\newblock Security overview, n.d.{\natexlab{c}}.
+\newblock URL \url{https://docs.lovable.dev/features/security}.
+
+\bibitem[{Anthropic}(n.d.{\natexlab{c}})]{anthropic2026data}
+{Anthropic}.
+\newblock Data usage: {Claude Code}, n.d.{\natexlab{c}}.
+\newblock URL \url{https://code.claude.com/docs/en/data-usage}.
+
+\bibitem[{World Health Organization}(2021)]{who2021ethics}
+{World Health Organization}.
+\newblock Ethics and governance of artificial intelligence for health, 2021.
+\newblock URL
+  \url{https://www.who.int/publications-detail-redirect/9789240029200}.
+
+\bibitem[Khandekar et~al.(2024)Khandekar, Jin, Xiong, Dunn, Applebaum, Anwar,
+  Sarfo-Gyamfi, Safranek, Anwar, Zhang, Gilson, Singer, Dave, Taylor, Zhang,
+  Chen, and Lu]{khandekar2024medcalc}
+Nikhil Khandekar, Qiao Jin, Guangzhi Xiong, Soren Dunn, Serina~S. Applebaum,
+  Zain Anwar, Maame Sarfo-Gyamfi, Conrad~W. Safranek, Abid~A. Anwar, Andrew
+  Zhang, Aidan Gilson, Maxwell~B. Singer, Amisha Dave, Andrew Taylor, Aidong
+  Zhang, Qingyu Chen, and Zhiyong Lu.
+\newblock {MedCalc-Bench}: Evaluating large language models for medical
+  calculations.
+\newblock In \emph{Advances in Neural Information Processing Systems, Datasets
+  and Benchmarks Track}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.12036}.
+
+\bibitem[{U.S. Food and Drug
+  Administration}(2026{\natexlab{b}})]{fda2026humanfactors}
+{U.S. Food and Drug Administration}.
+\newblock Applying human factors and usability engineering to medical devices,
+  2026{\natexlab{b}}.
+\newblock URL
+  \url{https://www.fda.gov/regulatory-information/search-fda-guidance-documents/applying-human-factors-and-usability-engineering-medical-devices}.
+
+\bibitem[{International Medical Device Regulators Forum}(2015)]{imdrf2015qms}
+{International Medical Device Regulators Forum}.
+\newblock Software as a medical device ({SaMD}): Application of quality
+  management system, 2015.
+\newblock URL
+  \url{https://www.imdrf.org/sites/default/files/docs/imdrf/final/technical/imdrf-tech-151002-samd-qms.pdf}.
+
+\bibitem[{World Health Organization}(2009)]{who2009checklist}
+{World Health Organization}.
+\newblock Implementation manual {WHO} surgical safety checklist 2009: Safe
+  surgery saves lives, 2009.
+\newblock URL \url{https://www.who.int/publications/i/item/9789241598590}.
+
+\bibitem[{American Academy of Orthopaedic
+  Surgeons}(n.d.{\natexlab{b}})]{aaos2026preferred}
+{American Academy of Orthopaedic Surgeons}.
+\newblock Performance measures by orthopaedic subspecialty, n.d.{\natexlab{b}}.
+\newblock URL
+  \url{https://www.aaos.org/quality/research-resources/patient-reported-outcome-measures/performance-measures-by-orthopaedic-subspecialty/}.
+
+\bibitem[Lyman et~al.(2016)Lyman, Lee, Franklin, Li, Cross, and
+  Padgett]{lyman2016koosjr}
+Stephen Lyman, Yuo-Yu Lee, Patricia~D. Franklin, Wenjun Li, Michael~B. Cross,
+  and Douglas~E. Padgett.
+\newblock Validation of the {KOOS, JR}: A short-form knee arthroplasty outcomes
+  survey.
+\newblock \emph{Clinical Orthopaedics and Related Research}, 474\penalty0
+  (6):\penalty0 1461--1471, 2016.
+\newblock \doi{10.1007/s11999-016-4719-1}.
+\newblock URL
+  \url{https://link.springer.com/content/pdf/10.1007/s11999-016-4719-1.pdf}.
+
+\bibitem[{HealthMeasures}(2023)]{healthmeasures2023pf}
+{HealthMeasures}.
+\newblock {PROMIS} physical function user manual and scoring instructions,
+  2023.
+\newblock URL
+  \url{https://www.healthmeasures.net/images/PROMIS/manuals/Scoring_Manual_Only/PROMIS_Physical_Function_User_Manual_and_Scoring_Instructions_02202023.pdf}.
+
+\bibitem[{HealthMeasures}(n.d.)]{healthmeasures2026interpret}
+{HealthMeasures}.
+\newblock Interpret scores, n.d.
+\newblock URL \url{https://healthmeasures.net/interpret-scores/}.
+
+\bibitem[{HealthMeasures}(2026)]{healthmeasures2026license}
+{HealthMeasures}.
+\newblock Steps to license, 2026.
+\newblock URL \url{https://healthmeasures.net/implement/steps-to-license/}.
+
+\bibitem[Collins et~al.(2024)Collins, Moons, Dhiman, Riley, Beam,
+  et~al.]{collins2024tripod}
+Gary~S. Collins, Karel G.~M. Moons, Paula Dhiman, Richard~D. Riley, Andrew~L.
+  Beam, et~al.
+\newblock {TRIPOD+AI} statement: updated guidance for reporting clinical
+  prediction models that use regression or machine learning methods.
+\newblock \emph{BMJ}, 385:\penalty0 e078378, 2024.
+\newblock \doi{10.1136/bmj-2023-078378}.
+\newblock URL \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC11019967/}.
+
+\bibitem[{Clinical Data Interchange Standards
+  Consortium}(n.d.{\natexlab{a}})]{cdisc2026cdash}
+{Clinical Data Interchange Standards Consortium}.
+\newblock {CDASH} 2.1, n.d.{\natexlab{a}}.
+\newblock URL
+  \url{https://www.cdisc.org/standards/foundational/cdash/cdash-2-1}.
+
+\bibitem[{Clinical Data Interchange Standards
+  Consortium}(n.d.{\natexlab{b}})]{cdisc2026odm}
+{Clinical Data Interchange Standards Consortium}.
+\newblock {ODM} v2.0, n.d.{\natexlab{b}}.
+\newblock URL
+  \url{https://www.cdisc.org/standards/data-exchange/odm-xml/odm-v2-0}.
+
+\bibitem[Harris et~al.(2009)Harris, Taylor, Thielke, Payne, Gonzalez, and
+  Conde]{harris2009redcap}
+Paul~A. Harris, Robert Taylor, Robert Thielke, Jonathon Payne, Nathaniel
+  Gonzalez, and Jose~G. Conde.
+\newblock Research electronic data capture ({REDCap}) -- a metadata-driven
+  methodology and workflow process for providing translational research
+  informatics support.
+\newblock \emph{Journal of Biomedical Informatics}, 42\penalty0 (2):\penalty0
+  377--381, 2009.
+\newblock \doi{10.1016/j.jbi.2008.08.010}.
+\newblock URL \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC2700030/}.
+
+\bibitem[{World Wide Web Consortium}(2024)]{w3c2024wcag}
+{World Wide Web Consortium}.
+\newblock Web content accessibility guidelines ({WCAG}) 2.2, 2024.
+\newblock URL \url{https://www.w3.org/TR/WCAG22/}.
+
+\bibitem[{U.S. Food and Drug Administration}(2026{\natexlab{c}})]{fda2026cyber}
+{U.S. Food and Drug Administration}.
+\newblock Cybersecurity in medical devices: Quality management system
+  considerations and content of premarket submissions, 2026{\natexlab{c}}.
+\newblock URL
+  \url{https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cybersecurity-medical-devices-quality-management-system-considerations-and-content-premarket}.
+
+\bibitem[{U.S. Food and Drug
+  Administration}(2026{\natexlab{d}})]{fda2026hfinformation}
+{U.S. Food and Drug Administration}.
+\newblock Content of human factors information in medical device marketing
+  submissions, 2026{\natexlab{d}}.
+\newblock URL
+  \url{https://www.fda.gov/regulatory-information/search-fda-guidance-documents/content-human-factors-information-medical-device-marketing-submissions}.
+
+\bibitem[Tabassi(2023)]{tabassi2023airmf}
+Elham Tabassi.
+\newblock Artificial intelligence risk management framework ({AI RMF} 1.0),
+  2023.
+\newblock URL
+  \url{https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10}.
+
+\bibitem[{U.S. Food and Drug
+  Administration}(2025{\natexlab{a}})]{fda2025aidraft}
+{U.S. Food and Drug Administration}.
+\newblock Artificial intelligence-enabled device software functions: Lifecycle
+  management and marketing submission recommendations, 2025{\natexlab{a}}.
+\newblock URL
+  \url{https://www.fda.gov/regulatory-information/search-fda-guidance-documents/artificial-intelligence-enabled-device-software-functions-lifecycle-management-and-marketing}.
+
+\bibitem[{U.S. Food and Drug Administration}(2025{\natexlab{b}})]{fda2025pccp}
+{U.S. Food and Drug Administration}.
+\newblock Marketing submission recommendations for a predetermined change
+  control plan for artificial intelligence-enabled device software functions,
+  2025{\natexlab{b}}.
+\newblock URL
+  \url{https://www.fda.gov/regulatory-information/search-fda-guidance-documents/marketing-submission-recommendations-predetermined-change-control-plan-artificial-intelligence}.
+
+\end{thebibliography}

@@ -1,0 +1,32 @@
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Learning objectives and research questions}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Audience and relation to orthopedic work}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Scope and conventions}{3}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}The evidence path}{4}{subsection.1.4}%
+\contentsline {section}{\numberline {2}Orthopedic use cases: fracture detection, osteoarthritis grading, segmentation, landmarks, alignment, implant identification, and pre-operative planning}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Named systems and the orthopedic work they can support}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Fracture detection and localization}{6}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Grading, implant identity, and measured anatomy}{7}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}From components to a plan}{7}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Motion and rehabilitation use cases: gait, posture, range of motion, video, wearables, and monitoring}{8}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Camera and inertial measurements}{9}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Longitudinal monitoring and intervention evidence}{10}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}A synthetic evaluation sequence}{10}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Data and ground truth: clinical question, dataset origin, annotation protocols, reference standards, and sufficient sample coverage}{11}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Origin, representation, and the denominator}{12}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Annotation, adjudication, and label uncertainty}{12}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Independent partitions and leakage}{13}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Evaluation beyond accuracy: sensitivity, specificity, predictive values, calibration, subgroup performance, failure cases, and dataset shift}{15}{section.5}%
+\contentsline {subsection}{\numberline {5.1}A synthetic prevalence calculation}{15}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Orthopedic failure patterns hidden by a mean}{16}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Shift, monitoring, and change control}{17}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Internal and external clinical validation: human-plus-AI performance and effects on actual workflow}{18}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Three original studies, three distinct results}{19}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Toward prospective consequences}{21}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Multimodal models and data: imaging, notes, laboratory results, PROMs, gait, video, and wearables; verify the plan's MedGemma, MedSAM2/MedSAM3, and Medical ThaiLLM examples}{21}{section.7}%
+\contentsline {subsection}{\numberline {7.1}A decision-time boundary}{22}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Foundation and segmentation models by exact name}{22}{subsection.7.2}%
+\contentsline {section}{\numberline {8}The orthopedic surgeon's role in selecting the problem, creating labels, assessing evidence, and deciding whether a model should be built or used}{24}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Clinical work at each gate}{24}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Build, evaluate an existing tool, or defer}{25}{subsection.8.2}%
+\contentsline {section}{\numberline {9}Summary}{26}{section.9}%

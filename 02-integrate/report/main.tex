@@ -1,0 +1,46 @@
+% Report -- AI in Existing Productivity and Visual Tools
+% Compile:  latexmk -xelatex main.tex      (clean: latexmk -c)
+\documentclass[a4paper,12pt]{article}
+\usepackage[english]{../../_shared/latex/rr}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{decorations.pathreplacing}
+
+\rrsetshorttitle{AI Productivity Tools}
+\rrsetauthor{}
+\rrsetorg{}
+\rrsetaccessdate{8 November 2026}
+
+% ---------------------------------------------------------------------------
+% Local helpers
+% ---------------------------------------------------------------------------
+\newcommand{\chk}{(verified Nov 2026)}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ra}{\,$\rightarrow$\,}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+
+\rrtitle{Level 2 — INTEGRATE}{AI in Existing Productivity and Visual Tools}{}
+
+\begin{abstract}
+AI embedded in familiar documents, spreadsheets, slides, and visual editors can make orthopedic communication and academic production easier to draft and revise. The central finding of this report is that an editable artifact and a polished design do not establish that its clinical statements, calculations, or images are correct. Official product documentation describes capable drafting, formula, chart, and presentation workflows, but the cited documents do not measure orthopedic patient benefit. Original studies instead expose task-specific limits: generated spreadsheet formulas can fail when cell references shift; simplified orthopedic education text can improve readability while introducing omissions or language-specific errors; and musculoskeletal illustrations may be plausible yet unsuitable as research figures. This report follows an artifact from an approved source through AI assistance, independent verification, and a named human release decision. It distinguishes internal drafts, patient handouts, teaching decks, conference materials, and scientific figures by the claims each makes. Worked examples use synthetic data and deliberately avoid prescribing a postoperative regimen. Vendor capabilities and data terms are stated as verified on 8 November 2026, not as standing authorization to upload patient information. The practical conclusion is to use integrated AI for candidate transformations while retaining traceable sources, recalculating numerical outputs, checking visual anatomy and provenance, and reviewing the final exported artifact at its use size.
+\end{abstract}
+\rrkeywords{Orthopedics, embedded AI, productivity tools, patient education, scientific figures, verification}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{_p1}
+\input{_p2}
+\input{_p3}
+\input{_p4}
+\input{_p5}
+\input{_p6}
+
+\bibliography{refs}
+
+\end{document}

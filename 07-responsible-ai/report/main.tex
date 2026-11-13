@@ -1,0 +1,90 @@
+% Report -- Responsible AI Across the Orthopedic AI Ladder
+% Compile:  latexmk -xelatex main.tex      (clean: latexmk -c)
+\documentclass[a4paper,12pt]{article}
+\usepackage[english]{../../_shared/latex/rr}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage{longtable}
+\usepackage{calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\tikzset{stage/.style={rr/box, minimum height=1.1cm, text width=2.35cm, align=center, font=\small}, stageA/.style={stage, draw=rraccent, fill=rraccent!8}, mini/.style={rr/box, minimum width=0pt, inner sep=3pt, text width=1.65cm, align=center, font=\footnotesize}}
+
+\rrsetshorttitle{Responsible AI in Orthopedics}
+\rrsetauthor{}
+\rrsetorg{}
+\rrsetaccessdate{8 November 2026}
+
+% ---------------------------------------------------------------------------
+% Local helpers
+% ---------------------------------------------------------------------------
+\newcommand{\chk}{(verified Nov 2026)}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ra}{\,$\rightarrow$\,}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+
+\rrtitle{Responsible AI}{Responsible AI Across the Orthopedic AI Ladder}{Privacy, evidence, oversight, and accountability for six levels of practice}
+
+\begin{abstract}
+The six-level AI ladder in orthopedic practice moves from asking a model for information to integrating tools, conducting research, automating work, prototyping software, and developing clinical AI. Each level can increase the amount of patient information processed, the autonomy of software actions, or the consequence of an error. This report examines a proposed five-part safety rail: Privacy, Evidence, Verification, Human Oversight, and Accountability. It draws on the Thai Personal Data Protection Act and related notifications, DICOM confidentiality guidance, medical publication and research-ethics recommendations, original studies of fabricated references and automation bias, and broader AI risk-management frameworks. The evidence supports several specific cautions: removing names does not guarantee anonymity; a real citation may not support a generated claim; incorrect AI advice can change clinicians' decisions; and model performance alone does not establish a benefit for a human--AI workflow. The report separates binding Thai legal text from professional ethics, institutional approval, vendor terms, and the teaching framework itself. It applies the five checks to synthetic examples at all six levels and identifies decisions requiring local review. No cited study validates the exact safety rail as an orthopedic intervention. The practical conclusion is to select the least complex AI level that serves the task, require independent evidence and review proportional to impact, and retain a named human or institutional decision-maker before consequential use.
+\end{abstract}
+\rrkeywords{Orthopedics, Responsible AI, PDPA, Privacy, Evidence Verification, Human Oversight, Accountability}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+\label{sec:introduction}
+
+Artificial intelligence now enters orthopedic work at several distances from a patient: a public question about a guideline, an AI-assisted document, a research synthesis, a file-changing agent, a software prototype, or a model used in clinical workflow. The same model output can have different consequences depending on what information enters the system, whether a source is checked, who can approve an action, and whether a clinician can stop it. The six-level teaching plan therefore places Responsible AI beside the ladder as a continuous safety rail. This report examines the evidence and governance instruments that can support such a rail, and identifies which proposed procedures have not been validated in orthopedic practice~\cite{who2021governance,who2024multimodal,nist2023airmf}.
+
+\subsection{Research questions and learning objectives}
+The reader should be able to: (1) classify direct and indirect identifiers in text, DICOM images, and metadata; (2) audit an AI-generated claim against its original paper or guideline; (3) distinguish model accuracy from clinician-with-AI performance; (4) assign human and institutional responsibility for care, research, publication, and deployment; (5) identify the Thai legal instruments that a real data flow must examine; and (6) apply the five proposed checks at each of the six AI levels. These questions define the order of the report.
+
+\subsection{Audience and relation to orthopedic practice}
+The intended reader is an orthopedic surgeon or technically literate colleague who is new to AI governance. Orthopedic examples include a fictional hip-fracture teaching prompt, a synthetic rehabilitation handout, and a hypothetical wrist-radiograph model study. They show how the same type of data can move from teaching to research to clinical use, with a different evidence and approval burden at each stage. They are not treatment recommendations. A real department would need to determine its own data controller, approved systems, review path, and clinical authorization~\cite{government2019pdpa,wma2024helsinki,nist2023airmf}.
+
+\subsection{Scope, source hierarchy, and conventions}
+This report uses original studies for measured effects, official standards or guidance for technical and professional expectations, and the Thai Act and PDPC notifications for legal text. It does not provide a legal opinion, certify any vendor, or assume a universal hospital policy. All patient and workflow examples are synthetic. Time-sensitive source checks are dated in the relevant text or bibliography and should be rechecked before publication or deployment. The five-check rail and four-step clinical review loop are teaching proposals from the supplied plan, not externally validated safety interventions~\cite{government2019pdpa,nist2023airmf,wma2025ai}.
+
+\begin{keytakeaways}
+  \item Risk depends on data, action, consequence, and human authority.
+  \item Original studies, official guidance, and Thai law answer different questions.
+  \item All examples are synthetic and require local adaptation.
+  \item The five-check rail is a teaching framework, not a validated standard.
+\end{keytakeaways}
+
+\input{_p1}
+\input{_p2}
+\section{Summary}
+\label{sec:summary}
+
+Privacy begins by identifying direct and indirect personal information in notes, images, metadata, and the context of sharing. The Thai PDPA and DICOM confidentiality standard require separate legal and technical analyses. Removing a name does not establish that a radiograph or clinical summary is anonymous, while a wholly fictional case can support teaching without disclosing an actual patient's record~\cite{government2019pdpa,dicom2026confidentiality,garfinkel2023deidentifying}.
+
+Evidence verification begins with an atomic claim, not a plausible citation string. Original medical studies have measured fabricated or inaccurate references under particular model versions and prompts. The reviewer must confirm both bibliographic identity and whether the underlying paper or guideline supports the exact population, outcome, strength, and wording of the claim~\cite{gravel2023fake,mccavitt2026miscites,icmje2026references}.
+
+Human oversight requires more than a person seeing an AI output. Experiments in prescribing, image interpretation, biased diagnostic advice, and physician use of an LLM show that the effect of advice depends on task, correctness, interface, and user. The proposed think--compare--verify--decide loop gives a review structure, but its benefit for orthopedic outcomes has not been measured~\cite{goddard2014automation,jabbour2023impact,goh2024reasoning}.
+
+Accountability must remain assigned to people and institutions. Clinical decisions, research protocols, ethics review, publication consent, manuscript authorship, data access, and deployment are different responsibilities. A favorable model result or ethics approval cannot silently replace another gate~\cite{wma2022code,wma2024helsinki,icmje2026roles,who2026ethics}.
+
+Thai PDPA analysis begins with the actual purpose, actors, data and recipient. The Act and later PDPC rules cover health data, security, breach response, anonymization, and cross-border transfer; their application depends on the workflow and current official instruments. Professional ethics, local permission, and vendor terms answer separate questions. The exact legal and operational route for a real institution remains a decision for its authorized reviewers~\cite{government2019pdpa,pdpc2022security,pdpc2022breach,pdpc2023transfer28,pdpc2023transfer29,pdpc2024erasure}.
+
+Across the six levels, the proposed rail asks for privacy, evidence, verification, human oversight, and accountability. Its checks should become more demanding as autonomy and consequence increase. It is useful as a way to organize a review, but it does not by itself prove safety, legal compliance, or clinical benefit. A task should use the least complex level that can meet its objective with appropriate controls, and patient-facing use requires testing the actual human--AI workflow~\cite{nist2023airmf,autio2024genai,who2023regulatory}.
+
+\begin{keytakeaways}
+  \item Classify information before sending it to a tool.
+  \item Verify the exact claim against an original source.
+  \item Measure human--AI performance in the intended workflow.
+  \item Assign distinct owners for care, research, publication, and deployment.
+  \item Apply Thai law and local policy to the actual data flow.
+  \item Treat the five checks as a framework requiring evidence and adaptation.
+\end{keytakeaways}
+
+\bibliography{refs}
+
+\end{document}

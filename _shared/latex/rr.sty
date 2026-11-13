@@ -1,0 +1,380 @@
+%% rr.sty -- shared preamble for research reports (research-report skill)
+%% Engine: XeLaTeX (latexmk -xelatex).  Bibliography: natbib + BibTeX.
+%% Usage (from <topic>/report/main.tex):
+%%   \documentclass[a4paper,12pt]{article}
+%%   \usepackage{../../_shared/latex/rr}            % Thai captions (default)
+%%   \usepackage[english]{../../_shared/latex/rr}   % English captions
+%% Palette: edit the \definecolor block below, or \definecolor again in main.tex.
+%% Metadata: \rrsetseries \rrsetkind \rrsetauthor \rrsetorg \rrsetdate
+%%           \rrsetshorttitle \rrsetaccessdate
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{rr}[2026/11/08 v2.0 research report style]
+
+\newif\ifrr@thai \rr@thaitrue
+\DeclareOption{thai}{\rr@thaitrue}
+\DeclareOption{english}{\rr@thaifalse}
+\ProcessOptions\relax
+
+\RequirePackage{iftex}
+\RequireXeTeX
+
+% ---------------------------------------------------------------------------
+% Locate this package's folder (works with \usepackage{<relative path>/rr})
+% ---------------------------------------------------------------------------
+\edef\rr@dir{\ifx\CurrentFilePath\@empty\else\CurrentFilePath/\fi}
+\newcommand*\rr@fontdir{\rr@dir fonts/}
+
+% ---------------------------------------------------------------------------
+% Fonts: TH Sarabun New (Thai + Latin), DejaVu Sans Mono (code)
+% TH Sarabun New has a small x-height: Scale=1.333 makes the 12pt class
+% produce ~16pt Sarabun (the usual size for Thai official documents), while
+% all LaTeX size commands (\small, \large, ...) keep working.
+% ---------------------------------------------------------------------------
+\RequirePackage{fontspec}
+% (fontspec applies Ligatures=TeX to rm/sf by default, not to mono)
+\newcommand*\rr@sarabunopts{%
+  Path=\rr@fontdir, Extension=.ttf, Script=Thai, Scale=1.333,
+  UprightFont=THSarabunNew, BoldFont=THSarabunNew-Bold,
+  ItalicFont=THSarabunNew-Italic, BoldItalicFont=THSarabunNew-BoldItalic}
+\edef\rr@tmp{%
+  \noexpand\setmainfont[\rr@sarabunopts]{THSarabunNew}%
+  \noexpand\setsansfont[\rr@sarabunopts]{THSarabunNew}%
+  \noexpand\newfontfamily\noexpand\rr@thaicodefamily[\rr@sarabunopts]{THSarabunNew}}
+\rr@tmp
+\setmonofont[Path=\rr@fontdir, Extension=.ttf, Scale=0.85,
+  UprightFont=DejaVuSansMono, BoldFont=DejaVuSansMono-Bold,
+  ItalicFont=DejaVuSansMono-Oblique, BoldItalicFont=DejaVuSansMono-BoldOblique]
+  {DejaVuSansMono}
+\linespread{1.12}
+
+% ---------------------------------------------------------------------------
+% Thai line breaking (ICU dictionary-based word segmentation in XeTeX)
+% ---------------------------------------------------------------------------
+\ifrr@thai\XeTeXlinebreaklocale "th"\else\XeTeXlinebreaklocale "en"\fi
+\XeTeXlinebreakskip = 0pt plus 1pt
+\XeTeXlinebreakpenalty = 0
+\emergencystretch=3em
+% no single orphan/widow lines at page breaks
+\clubpenalty=10000
+\widowpenalty=10000
+\tolerance=2000
+\hbadness=3000
+
+% Thai characters inside monospace text -> switch to TH Sarabun New.
+% Only active where \rr@thaicodeon is used (code listings, \texttt).
+\newXeTeXintercharclass\rr@ThaiClass
+\count@="0E00
+\loop
+  \XeTeXcharclass\count@=\rr@ThaiClass
+  \ifnum\count@<"0E7F \advance\count@\@ne \repeat
+\newif\ifrr@inthai
+\newcommand*\rr@enterthai{%
+  \ifrr@inthai\else\rr@inthaitrue\rr@thaicodefamily\fi}
+\newcommand*\rr@leavethai{%
+  \ifrr@inthai\rr@inthaifalse\ttfamily\fi}
+\XeTeXinterchartoks 0 \rr@ThaiClass = {\rr@enterthai}
+\XeTeXinterchartoks 4095 \rr@ThaiClass = {\rr@enterthai}
+\XeTeXinterchartoks \rr@ThaiClass 0 = {\rr@leavethai}
+\XeTeXinterchartoks \rr@ThaiClass 4095 = {\rr@leavethai}
+\newcommand*\rr@thaicodeon{\XeTeXinterchartokenstate=\@ne}
+\let\rr@origtexttt\texttt
+\renewcommand*\texttt[1]{\rr@origtexttt{\rr@thaicodeon#1}}
+
+% ---------------------------------------------------------------------------
+% Page layout, colours, general packages
+% ---------------------------------------------------------------------------
+\RequirePackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm,
+  headheight=28pt,headsep=0.8cm,footskip=1.2cm]{geometry}
+\RequirePackage[dvipsnames,svgnames,table]{xcolor}
+\definecolor{rrprimary}{HTML}{1F3A5F}  % navy
+\definecolor{rraccent}{HTML}{C8102E}   % red accent
+\definecolor{rrgray}{HTML}{5A6270}
+\definecolor{rrkt}{HTML}{0E7C66}       % Key Takeaways (teal-green)
+\definecolor{rrnote}{HTML}{1F6FB2}
+\definecolor{rrwarn}{HTML}{C77700}
+\definecolor{rrdef}{HTML}{6B3FA0}
+\definecolor{rrcodebg}{HTML}{F6F8FA}
+
+\RequirePackage{indentfirst}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.25\baselineskip}
+\RequirePackage{enumitem}
+\setlist{itemsep=0.1em,topsep=0.3em,parsep=0pt}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{multirow}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{xurl}
+
+% Float placement: allow larger floats in text pages, fill float-only pages
+% further, and top-align float-only pages (no big vertical gap above a table)
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt plus 1fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+
+% ---------------------------------------------------------------------------
+% Names of document elements (Thai default, English with the [english] option)
+% ---------------------------------------------------------------------------
+\RequirePackage[font=small,labelfont={bf,color=rrprimary},labelsep=space,
+  skip=6pt]{caption}
+\ifrr@thai
+  \renewcommand{\figurename}{รูปที่}
+  \renewcommand{\tablename}{ตารางที่}
+  \renewcommand{\contentsname}{สารบัญ}
+  \renewcommand{\listfigurename}{สารบัญรูป}
+  \renewcommand{\listtablename}{สารบัญตาราง}
+  \renewcommand{\refname}{เอกสารอ้างอิง}
+  \renewcommand{\abstractname}{บทคัดย่อ}
+  \renewcommand{\appendixname}{ภาคผนวก}
+  \newcommand*\rr@keywordsname{คำสำคัญ}
+  \newcommand*\rr@defname{นิยาม}
+  \newcommand*\rr@notename{หมายเหตุ}
+  \newcommand*\rr@warnname{ข้อควรระวัง}
+  \newcommand*\rr@lstname{โค้ดที่}
+  \newcommand*\rr@lstlistname{สารบัญโค้ด}
+  \newcommand*\rr@accessedtext{เอกสารออนไลน์ (URL) ทุกรายการเข้าถึงเมื่อ}
+  \newcommand*\rr@defaultkind{รายงานการวิจัย (Research Report)}
+\else
+  \renewcommand{\refname}{References}
+  \newcommand*\rr@keywordsname{Keywords}
+  \newcommand*\rr@defname{Definition}
+  \newcommand*\rr@notename{Note}
+  \newcommand*\rr@warnname{Caution}
+  \newcommand*\rr@lstname{Listing}
+  \newcommand*\rr@lstlistname{List of Listings}
+  \newcommand*\rr@accessedtext{All online sources (URLs) accessed on}
+  \newcommand*\rr@defaultkind{Research Report}
+\fi
+
+% ---------------------------------------------------------------------------
+% Section headings
+% ---------------------------------------------------------------------------
+\RequirePackage[explicit]{titlesec}
+\titleformat{\section}{\Large\bfseries\color{rrprimary}}
+  {\thesection}{0.6em}{#1}[{\color{rrprimary}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\large\bfseries\color{rrprimary}}
+  {\thesubsection}{0.6em}{#1}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{rrgray}}
+  {\thesubsubsection}{0.6em}{#1}
+\titlespacing*{\section}{0pt}{1.4em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.4em}
+\titlespacing*{\subsubsection}{0pt}{0.9em}{0.3em}
+% Keep headings with their text: start a new page if less than N lines remain
+% (no extra break penalties, so pages are not cut short otherwise)
+\RequirePackage{etoolbox}
+% \penalty\@M (not a break point) first runs the page builder so \pagetotal is
+% current. If the page is already overfull (\pagetotal > \pagegoal) TeX will
+% break inside the preceding paragraph anyway, so no \newpage is issued:
+% forcing one there would leave a page holding a single carried-over line.
+\newcommand*\rr@needspace[1]{\par\penalty\@M
+  \ifdim\pagetotal>\z@
+    \ifdim\pagegoal>\pagetotal
+      \ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\newpage\fi
+    \fi
+  \fi}
+\pretocmd{\section}{\rr@needspace{8\baselineskip}}{}{}
+\pretocmd{\subsection}{\rr@needspace{6\baselineskip}}{}{}
+\pretocmd{\subsubsection}{\rr@needspace{5\baselineskip}}{}{}
+% Floats never drift into another section (\FloatBarrier at each \section)
+\RequirePackage[section]{placeins}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\RequirePackage[titles]{tocloft}
+\setlength{\cftbeforesecskip}{0.3em}
+\renewcommand{\cftsecfont}{\bfseries\color{rrprimary}}
+\renewcommand{\cftsecpagefont}{\bfseries}
+
+% ---------------------------------------------------------------------------
+% Metadata, date, headers/footers
+% ---------------------------------------------------------------------------
+\newcommand*\rr@series{}      % e.g. a course or programme name (optional)
+\newcommand*\rr@kind{\rr@defaultkind}
+\newcommand*\rr@author{}
+\newcommand*\rr@org{}
+\newcommand*\rr@label{}       % first argument of \rrtitle (e.g. "Week 3", "Report 1")
+\newcommand*\rr@title{}
+\newcommand*\rr@shorttitle{}
+\newcommand*\rr@thaimonth[1]{\ifcase#1\or มกราคม\or กุมภาพันธ์\or มีนาคม\or
+  เมษายน\or พฤษภาคม\or มิถุนายน\or กรกฎาคม\or สิงหาคม\or กันยายน\or
+  ตุลาคม\or พฤศจิกายน\or ธันวาคม\fi}
+\newcommand*\rrthaidate{\number\day\ \rr@thaimonth{\month}\ %
+  \the\numexpr\year+543\relax}
+\ifrr@thai\newcommand*\rr@date{\rrthaidate}\else\newcommand*\rr@date{\today}\fi
+% Optional overrides (use in the preamble)
+\newcommand*\rrsetdate[1]{\renewcommand*\rr@date{#1}}
+\newcommand*\rrsetauthor[1]{\renewcommand*\rr@author{#1}}
+\newcommand*\rrsetorg[1]{\renewcommand*\rr@org{#1}}
+\newcommand*\rrsetseries[1]{\renewcommand*\rr@series{#1}}
+\newcommand*\rrsetkind[1]{\renewcommand*\rr@kind{#1}}
+\newcommand*\rrsetshorttitle[1]{\renewcommand*\rr@shorttitle{#1}}
+
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{rrgray}\rr@series\ifx\rr@series\@empty\else\ifx\rr@label\@empty\else\ \textbullet\ \fi\fi\rr@label}
+\fancyhead[R]{\small\color{rrgray}\rr@shorttitle}
+\fancyfoot[C]{\small\color{rrgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rrgray!40}\leaders\hrule
+  height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\small\color{rrgray}\thepage}}
+
+% ---------------------------------------------------------------------------
+% Title page: \rrtitle{label}{title}{subtitle}
+% label = small accent line above the title ("Week 3", "Report 1", "2026", ...);
+% pass an empty {} to omit it.
+% ---------------------------------------------------------------------------
+\newcommand*\rrtitle[3]{%
+  \gdef\rr@label{#1}\gdef\rr@title{#2}%
+  \ifx\rr@shorttitle\@empty\gdef\rr@shorttitle{#2}\fi
+  \hypersetup{pdftitle={#2},pdfauthor={\rr@author},pdfsubject={#3}}%
+  \begin{titlepage}
+    \thispagestyle{empty}%
+    \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\raggedright
+    \noindent\begin{tikzpicture}[remember picture,overlay]
+      \fill[rrprimary] (current page.north west) rectangle
+        ([yshift=-6.2cm]current page.north east);
+      \fill[rraccent] ([yshift=-6.2cm]current page.north west) rectangle
+        ([yshift=-6.45cm]current page.north east);
+    \end{tikzpicture}%
+    \par\vspace*{-0.4cm}%
+    {\color{white}\fontsize{30}{34}\selectfont\bfseries
+      \ifx\rr@series\@empty\rr@kind\else\rr@series\fi\par}%
+    \vspace{0.4cm}%
+    {\color{white!85!rrprimary}\Large
+      \ifx\rr@series\@empty\else\rr@kind\fi\par}%
+    \vspace{2.6cm}%
+    \ifx\rr@label\@empty\else{\color{rraccent}\LARGE\bfseries #1\par}\vspace{0.6cm}\fi
+    {\color{rrprimary}\fontsize{34}{40}\selectfont\bfseries #2\par}%
+    \vspace{0.5cm}%
+    {\color{rrgray}\Large #3\par}%
+    \vfill
+    {\color{rrprimary}\rule{\linewidth}{0.6pt}\par}%
+    \vspace{0.3cm}%
+    {\large\bfseries \rr@author\par}%
+    {\rr@org\par}%
+    \vspace{0.2cm}%
+    {\color{rrgray}\rr@date\par}%
+  \end{titlepage}%
+  \setcounter{page}{1}%
+}
+
+% Abstract
+\renewenvironment{abstract}{%
+  \par\vspace*{0.5em}%
+  \begin{center}{\Large\bfseries\color{rrprimary}\abstractname}\end{center}%
+  \list{}{\leftmargin=1.5cm\rightmargin=1.5cm\listparindent=1.5em
+    \parsep=\parskip}\item\relax}
+  {\endlist\vspace{0.5em}}
+\newcommand*\rrkeywords[1]{\par\noindent\hspace*{1.5cm}%
+  \parbox{\dimexpr\linewidth-3cm}{\textbf{\rr@keywordsname:} #1}\par}
+
+% ---------------------------------------------------------------------------
+% Boxes: keytakeaways, definition, note, warning
+% (unbreakable by default so a short box never splits across pages;
+%  pass [breakable] for a long one, e.g. \begin{note}[breakable])
+% ---------------------------------------------------------------------------
+\RequirePackage[most]{tcolorbox}
+\tcbset{rr/base/.style={enhanced,breakable,arc=2pt,boxrule=0.6pt,
+  left=8pt,right=8pt,top=4pt,bottom=4pt,before skip=10pt,after skip=10pt,
+  fonttitle=\bfseries}}
+
+% Key Takeaways: bullet list, copy straight onto slides
+\newtcolorbox{rr@ktbox}[1][]{rr/base,colback=rrkt!6,colframe=rrkt,
+  boxrule=0.8pt,leftrule=4pt,arc=3pt,coltitle=white,colbacktitle=rrkt,
+  title={\large Key Takeaways},attach boxed title to top left={xshift=8pt,
+  yshift=-8pt},boxed title style={arc=2pt,boxrule=0pt},top=10pt,unbreakable,#1}
+\newenvironment{keytakeaways}[1][]
+  {\begin{rr@ktbox}[#1]\begin{itemize}[leftmargin=1.3em,
+     label={\color{rrkt}\textbullet},itemsep=0.25em]}
+  {\end{itemize}\end{rr@ktbox}}
+
+% Definition of a term: \begin{definition}{Term}...\end{definition}
+\newtcolorbox{definition}[2][]{rr/base,colback=rrdef!5,colframe=rrdef,
+  coltitle=white,title={\rr@defname: #2},unbreakable,#1}
+\newtcolorbox{note}[1][]{rr/base,colback=rrnote!6,colframe=rrnote,
+  coltitle=white,title={\rr@notename},unbreakable,#1}
+\newtcolorbox{warning}[1][]{rr/base,colback=rrwarn!8,colframe=rrwarn,
+  coltitle=white,title={\rr@warnname},unbreakable,#1}
+
+% ---------------------------------------------------------------------------
+% Code listings (listings: no shell-escape needed)
+% ---------------------------------------------------------------------------
+\RequirePackage{listings}
+\renewcommand{\lstlistingname}{\rr@lstname}
+\renewcommand{\lstlistlistingname}{\rr@lstlistname}
+\lstdefinestyle{rr}{
+  basicstyle=\ttfamily\small\rr@thaicodeon,
+  keywordstyle=\color{rrprimary}\bfseries,
+  commentstyle=\color{rrgray}\itshape,
+  stringstyle=\color{rraccent!80!black},
+  numberstyle=\tiny\color{rrgray},
+  backgroundcolor=\color{rrcodebg},
+  frame=single, rulecolor=\color{rrgray!40}, framesep=4pt,
+  xleftmargin=6pt, xrightmargin=6pt,
+  numbers=left, numbersep=8pt,
+  breaklines=true, breakatwhitespace=false,
+  postbreak=\mbox{\textcolor{rrgray}{$\hookrightarrow$}\space},
+  columns=fullflexible, keepspaces=true, showstringspaces=false,
+  tabsize=4, extendedchars=true, upquote=true,
+  captionpos=t, aboveskip=10pt, belowskip=6pt,
+}
+% listings only scans characters <= U+00FF; Thai characters would otherwise
+% bypass its token buffer and get reordered (e.g. "\nคำ" -> "\คำn").
+% Make every Thai code point an active "letter" inside listings.
+\def\rr@lstthai{%
+  \@tempcnta="0E01
+  \@whilenum\@tempcnta<"0E5C\do{%
+    \catcode\@tempcnta=\active
+    \begingroup\lccode`\~=\@tempcnta \lccode`\/=\@tempcnta
+    \lowercase{\endgroup\def~{\lst@ProcessLetter/}}%
+    \advance\@tempcnta\@ne}}
+\lst@AddToHook{SelectCharTable}{\rr@lstthai}
+\lstset{style=rr}
+\lstdefinelanguage{json}{morestring=[b]", morecomment=[l]{//}}
+
+% ---------------------------------------------------------------------------
+% TikZ
+% ---------------------------------------------------------------------------
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,fit,
+  calc,backgrounds,shadows}
+\tikzset{
+  rr/box/.style={draw=rrprimary,fill=rrprimary!6,rounded corners=3pt,
+    align=center,minimum height=1.1cm,minimum width=2.6cm,
+    inner sep=5pt,line width=0.7pt},
+  rr/accentbox/.style={rr/box,draw=rraccent,fill=rraccent!8},
+  rr/arrow/.style={-{Stealth[length=7pt]},line width=0.8pt,color=rrgray},
+}
+
+% ---------------------------------------------------------------------------
+% Bibliography: natbib + BibTeX (numeric, order of citation)
+% ---------------------------------------------------------------------------
+\RequirePackage[numbers,sort&compress]{natbib}
+\bibliographystyle{unsrtnat}
+\setlength{\bibsep}{0.3em}
+% unsrtnat ignores the BibTeX `urldate` field, so state the access date of
+% all online sources once, above the reference list:
+%   \rrsetaccessdate{15 October 2026}   (in the preamble)
+\newcommand*\rrsetaccessdate[1]{\def\bibpreamble{{\noindent\small
+  \color{rrgray}\rr@accessedtext\space #1\par}\medskip}}
+
+% ---------------------------------------------------------------------------
+% hyperref (load last)
+% ---------------------------------------------------------------------------
+\RequirePackage[colorlinks=true,linkcolor=rrprimary,
+  citecolor=rrkt,urlcolor=rrnote,bookmarksnumbered=true,
+  unicode=true]{hyperref}
+\RequirePackage{bookmark}
+\urlstyle{same}
+
+\endinput

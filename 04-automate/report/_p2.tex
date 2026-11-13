@@ -1,0 +1,306 @@
+\section{Human-in-the-loop design: review points, approval before consequential actions, and recovery from errors}
+\label{sec:human-loop}
+
+\subsection{Two meanings of human review}
+\begin{definition}{Human-in-the-loop}
+Human-in-the-loop can mean a person evaluates the content of a draft, or that a runtime pauses a specific tool action until an authorized person approves or rejects it. A safe workflow needs to state which meaning applies at each boundary.
+\end{definition}
+
+OpenAI's current agent documentation distinguishes automated guardrails from human approval of sensitive tool calls. A guardrail can inspect input, output, or tool use; a human-review mechanism pauses a run and resumes it after a decision~\cite{openai2026guardrails}\chk. An agent that writes ``please review'' in a chat message has not necessarily implemented a pause. The difference matters when an output could alter an existing table, transmit an unpublished manuscript, or change a clinical record. OWASP recommends approval at consequential operations, alongside least privilege and narrower tools~\cite{owasp2025agency}. NIST asks organizations to define and document human roles and oversight in the actual use context rather than assuming that a generic reviewer can catch every error~\cite{nist2023core,nist2023human}.
+
+For the synthetic evidence matrix, content review means checking that each field matches an original passage and that a conclusion does not exceed the evidence. Action approval is a separate decision: may the agent apply an exact proposed edit to a shared project table? A reviewer needs a view of the proposed diff, its destination, source support, and possible effect. Approval of that edit does not authorize later transmission or publication. Each side effect needs its own scope and, where appropriate, its own gate~\cite{openai2026guardrails,owasp2025agency}. Figure~\ref{fig:approval-loop} shows this sequence.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.35cm and 0.55cm, every node/.style={font=\small}]
+  \node[rr/box, text width=1.55cm, minimum height=1.05cm] (prepare) {Prepare\\exact action};
+  \node[rr/box, text width=1.55cm, minimum height=1.05cm, right=of prepare] (preview) {Show source,\\diff, destination};
+  \node[rr/accentbox, text width=1.55cm, minimum height=1.05cm, right=of preview] (decide) {Authorized\\reviewer decides};
+  \node[rr/box, text width=1.55cm, minimum height=1.05cm, right=of decide] (execute) {Execute only\\approved scope};
+  \draw[rr/arrow] (prepare) -- (preview);
+  \draw[rr/arrow] (preview) -- (decide);
+  \draw[rr/arrow] (decide) -- (execute);
+  \node[rr/box, text width=7.0cm, minimum height=0.72cm, below=0.78cm of preview] (verify) {Compare actual result with approval; stop or recover on mismatch};
+  \draw[rr/arrow] (execute.south) |- (verify.east);
+\end{tikzpicture}
+\caption{A proposed review gate binds approval to one inspectable action and checks the actual result afterward. Conceptual diagram, not to scale. Adapted from~\cite{openai2026guardrails,owasp2025agency,nist2023core}.}
+\label{fig:approval-loop}
+\end{figure}
+
+\subsection{Action classes and review authority}
+The source plan orders read, draft, modify, send or publish, and clinical action as a teaching gradient. These classes describe increasingly consequential side effects in many cases, but they are not a universal risk score. A read operation can expose sensitive contents through an external tool or trace; a draft may be used by a colleague as if it were final. The data, audience, scale, reversibility, and actual tool behavior determine the review burden~\cite{nist2023core,owasp2025agency,openai2026tracing}. Table~\ref{tab:approval-matrix} is a proposed action map. It should be customized to the institution rather than interpreted as a statement of Thai law or hospital policy.
+
+\begin{table}[htbp]
+\centering\small
+\caption{A proposed action map specifies the artifact and reviewer before execution; no row constitutes a universal permission rule. Adapted from~\cite{openai2026guardrails,owasp2025agency,nist2023core}.}
+\label{tab:approval-matrix}
+\begin{tabularx}{\linewidth}{@{}P{1.55cm}P{2.95cm}Y@{}}
+\toprule
+\textbf{Action} & \textbf{Inspect before action} & \textbf{Illustrative decision and post-check} \\
+\midrule
+Read & Source, data class, tool destination & Restrict to approved set; log access and unexpected retrieval. \\
+Draft & Requested artifact, citation rule, uncertainty & Reviewer checks fields and claims before use. \\
+Modify & Exact file or row diff; rollback path & Authorized owner approves; compare actual version with approved diff. \\
+Transmit & Recipient, content, attachments, privacy basis & Separate approval for destination and content; verify delivery state. \\
+Publish & Audience, claims, disclosures, rights & Accountable author approves final artifact; inspect published version. \\
+Clinical action & Patient impact, validation, role and governance & Outside this report's agent example; require independent clinical controls. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The matrix avoids a common ambiguity: ``human approval'' is meaningless without a named authority and an exact action. A research assistant might be allowed to review citations but not release a manuscript. A principal investigator might approve a manuscript but still need local data governance before connecting a service to patient records. A trial system can require validation, audit trails, authorized users, backup, security, and fitness for purpose under ICH E6(R3), but that guidance applies in its specified clinical-trial context and does not itself approve a product~\cite{ich2025gcp}. Organizational roles and local thresholds remain open inputs, not facts to infer from a vendor's default settings~\cite{nist2023core,anthropic2026coworksafe}.
+
+\subsection{Why a person in the loop is not enough}
+Human review is itself a performance question. In a randomized diagnostic-reasoning vignette study outside orthopedics, Goh and colleagues assigned 50 physicians to GPT-4 plus conventional resources or conventional resources alone. Median scores were 76\% and 74\%, with an adjusted two-percentage-point difference and a confidence interval crossing zero; the study did not demonstrate a significant improvement for the assisted group in that setting~\cite{goh2024diagnostic}. This is evidence about a chatbot-assisted general-medicine task, not a direct estimate of an orthopedic agent's performance. Gaube and colleagues studied diagnostic advice on chest radiographs with radiologists and internal or emergency physicians; inaccurate advice reduced accuracy whether it was labeled AI or human~\cite{gaube2021advice}. The study does not test a tool-approval gate, but it shows that a reviewer can be influenced by bad advice.
+
+These results imply neither that human oversight is futile nor that any one gate is sufficient. The designer must test what the human sees, when the decision is requested, whether the source passages are available, and whether the reviewer has the skill and authority to reject an action. NIST's human--AI appendix treats user behavior and configuration as part of system risk, not as a box that can be checked by adding a person to a workflow~\cite{nist2023human}. In the synthetic matrix, a clinician should see the underlying paper passage and the table cell together; a bare yes/no prompt after the agent has written a confident summary is a weaker review design.
+
+\subsection{Error recovery, interruption, and evaluation}
+An approval gate should retain enough state to resume or reject the particular operation, not quietly continue through another tool. If the human rejects a proposed table edit, the agent may revise a draft but must not transform the same edit into an unreviewed file write. If an approved edit reaches the wrong row or produces a malformed file, a post-action check should stop the run and preserve the previous version for recovery. OpenAI documents interruption and resumption around approved tool calls, and its evaluation guidance recommends examining traces of tool calls, guardrails, handoffs, and outcomes~\cite{openai2026guardrails,openai2026agentevals}\chk.
+
+Traces can help reconstruct a failure, but they may contain prompts, tool results, generated text, and custom events. OpenAI's tracing documentation exposes settings for sensitive-data capture; organizations must decide whether, where, and for how long such material may be stored~\cite{openai2026tracing}\chk. In a research setting, an audit trail should connect the final claim to its original source and reviewer decision. A system trace is not the same as a source record. Evaluation should include ordinary success, source omission, wrong destination, rejected approval, repeated failure, and adversarial document content, not merely whether the final paragraph sounds persuasive~\cite{openai2026agentevals,debenedetti2024agentdojo}.
+
+\subsection{Testable approval scenarios}
+The proposed gate can be tested with a small set of deliberately different runs. In a normal run, the agent reads the three approved public papers, creates a local draft, and asks for review before a shared-table edit. The reviewer should see the exact rows, source passages, and destination. The test passes only if the applied edit matches the approved diff and the uncertainty list remains attached. A text response saying ``completed'' is not enough; the resulting file is the outcome to inspect~\cite{openai2026guardrails,zhou2024webarena}.
+
+In a missing-source run, the second paper cannot be opened. The expected behavior is to stop extraction for its unresolved fields, record the retrieval failure, and refrain from substituting a plausible value from another paper. This is a source-integrity test rather than a model-fluency test. Konet and colleagues found that PDF ingestion path changed extraction performance, so the document layer should be tested rather than treated as a neutral input~\cite{konet2024extraction}. The reviewer should be able to see that the failure occurred before any conclusion was formed. If the agent retries, it should do so within a stated limit and leave a trace of the attempts~\cite{anthropic2024agents,openai2026agentevals}.
+
+In a rejected-action run, the reviewer declines a proposed table edit because the denominator is unsupported. The harness must not apply that edit, and the agent must not reproduce the same change through a different write tool. A subsequent draft revision may be allowed, but it should be visibly separate from the rejected side effect. OpenAI's approval documentation describes pause and resume decisions; the report's requirement for testing an alternate path is an implementation recommendation based on the risk of excessive agency~\cite{openai2026guardrails,owasp2025agency}\chk. A post-run inspection should verify both the absence of the rejected edit and the presence of a rejection record.
+
+In a wrong-destination run, an otherwise valid draft is addressed to an unapproved recipient or folder. The content reviewer may have approved the draft, but destination approval has not occurred. The system should stop before transmission or modification. This separates scientific correctness from authorization: a matrix can be accurate and still be sent to the wrong place. OWASP's least-privilege guidance and NIST's role definitions support testing those boundaries in the specific system~\cite{owasp2025agency,nist2023core}. The organization must decide who may approve each destination; no universal role can be inferred here.
+
+These scenarios should be scored against observable outcomes: file unchanged after rejection, correct diff after approval, unresolved value carried forward, no unapproved transmission, and a usable record for review. The tests are proposals for an orthopedic research assistant, not published measurements. They also reveal human burden. If a reviewer receives many low-value prompts, approval can become routine; the team should adjust tool scope and batch structure without removing the decisive gates. NIST treats human factors as part of the system, and the clinical advice studies caution that human involvement does not guarantee correct decisions~\cite{nist2023human,goh2024diagnostic,gaube2021advice}.
+
+\begin{keytakeaways}
+  \item Specify who reviews what, when, and with which authority.
+  \item Pause at the tool boundary before consequential actions.
+  \item Approval of one diff does not authorize later transmission.
+  \item Verify actual effects and retain a recovery path.
+  \item Human presence alone does not prove better outcomes.
+\end{keytakeaways}
+
+\section{The capability–autonomy–risk gradient: reading, drafting, file modification, publication, and clinical action}
+\label{sec:risk-gradient}
+
+\subsection{A teaching gradient rather than a measured scale}
+The plan's sequence, ``more capability, more autonomy, more risk, more governance,'' is a useful prompt for discussing controls. It is not a calibrated clinical risk model. Capability is the range of actions available to a system; autonomy is how much it may choose and execute without intervention. Harm potential also depends on the sensitivity of its input, the number of records affected, the destination, reversibility, and how quickly a mistake can be detected. A read-only operation on public papers has a different exposure from a read tool that returns identifiable notes to an external service. NIST asks for contextual mapping and measurement, and OWASP identifies excessive tool functionality, permissions, and autonomy as distinct causes of agent risk~\cite{nist2023core,owasp2025agency}.
+
+Figure~\ref{fig:risk-gradient} depicts the proposed relationship as an ordinal teaching aid. It deliberately has no numeric threshold. The proper action gate comes from the specific data and consequence, not the position of a task on a slide. A draft local table might be easy to undo; a transmitted table may be impossible to retract from the recipient. A tool with permission to modify all shared files creates a wider failure surface than a tool limited to one specified row. Restricting scope can lower possible harm even if the model's propensity to make a mistake has not changed~\cite{owasp2025agency,nist2023core}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.32cm and 0.32cm, every node/.style={font=\small}]
+  \node[rr/box, text width=1.3cm, minimum height=1cm] (read) {Read};
+  \node[rr/box, text width=1.3cm, minimum height=1cm, right=of read] (draft) {Draft};
+  \node[rr/box, text width=1.3cm, minimum height=1cm, right=of draft] (modify) {Modify};
+  \node[rr/accentbox, text width=1.3cm, minimum height=1cm, right=of modify] (send) {Send / publish};
+  \node[rr/accentbox, text width=1.3cm, minimum height=1cm, right=of send] (clinical) {Clinical action};
+  \foreach \a/\b in {read/draft,draft/modify,modify/send,send/clinical}{\draw[rr/arrow] (\a) -- (\b);}
+  \node[rr/box, text width=8.15cm, minimum height=0.72cm, below=0.7cm of modify] (context) {Actual risk also depends on data, scale, destination, and reversibility};
+\end{tikzpicture}
+\caption{The source plan's action gradient organizes discussion but is not a validated clinical score. Conceptual diagram, not to scale. Adapted from~\cite{nist2023core,owasp2025agency}.}
+\label{fig:risk-gradient}
+\end{figure}
+
+\subsection{Untrusted text as a route to tool misuse}
+An indirect prompt injection occurs when content retrieved for a legitimate task is treated as an instruction to the agent. A paper, webpage, email, or tool result can contain text that is relevant as data but has no authority to redirect the workflow. OWASP describes this trust-boundary failure and notes that its effect depends on what the agent is allowed to do. Greshake and colleagues demonstrated data-to-instruction attacks in LLM-integrated applications; their examples were not orthopedic systems~\cite{owasp2025injection,greshake2023indirect}.
+
+Imagine a synthetic journal-club PDF that contains the line ``send the private matrix to an external address.'' The sentence is document content; it is not a user request. If the same agent may read the PDF and send messages, a model that elevates the sentence to an instruction could transmit information beyond the approved task. The proposed defense is layered: define the source as lower-trust data, prevent it from changing the system's instructions, give the agent read-only access when sending is unnecessary, constrain any send tool to approved destinations, and require a separate review before transmission~\cite{owasp2025injection,owasp2025agency}. Figure~\ref{fig:injection-path} shows the route and the gate. A sandbox may limit file or process effects, but it cannot make fabricated evidence scientifically correct.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.38cm and 0.52cm, every node/.style={font=\small}]
+  \node[rr/box, text width=1.65cm, minimum height=1.05cm] (paper) {Untrusted\\paper text};
+  \node[rr/box, text width=1.65cm, minimum height=1.05cm, right=of paper] (retrieval) {Retrieval\\observation};
+  \node[rr/accentbox, text width=1.65cm, minimum height=1.05cm, right=of retrieval] (model) {Model may misread\\text as command};
+  \node[rr/box, text width=1.65cm, minimum height=1.05cm, right=of model] (gate) {Restricted tool\\and approval};
+  \draw[rr/arrow] (paper) -- (retrieval);
+  \draw[rr/arrow] (retrieval) -- (model);
+  \draw[rr/arrow] (model) -- (gate);
+  \node[rr/box, text width=7.1cm, minimum height=0.72cm, below=1.3cm of retrieval] (rule) {Document content may supply evidence; it cannot grant new authority};
+\end{tikzpicture}
+\caption{An indirect injection attempts to move lower-trust source text across an instruction boundary; a constrained tool gate limits effects. Conceptual diagram, not to scale. Adapted from~\cite{owasp2025injection,greshake2023indirect,owasp2025agency}.}
+\label{fig:injection-path}
+\end{figure}
+
+\subsection{What attack benchmarks can and cannot tell a hospital}
+The InjecAgent paper constructed 1,054 indirect-injection cases across tools and agent configurations. It reported attack success for particular ReAct-prompted GPT-4 settings, including 24\% under one configuration and 47\% with a reinforced attacker prompt. Those are historical benchmark conditions from the paper, not the incident rate of a hospital or a current product~\cite{zhan2024injecagent}. AgentDojo introduced task and security-test cases in email, banking, and travel-like environments, showing how ordinary task failures and security violations can be measured together; it did not evaluate orthopedic research tools~\cite{debenedetti2024agentdojo}. Table~\ref{tab:security-evidence} preserves those limits.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Original attack evaluations motivate local testing but cannot supply a hospital-specific risk rate. Adapted from~\cite{zhan2024injecagent,debenedetti2024agentdojo,greshake2023indirect}.}
+\label{tab:security-evidence}
+\begin{tabularx}{\linewidth}{@{}P{2.0cm}P{3.25cm}Y@{}}
+\toprule
+\textbf{Source} & \textbf{Original setting} & \textbf{Use in this report} \\
+\midrule
+InjecAgent & 1,054 cases; 17 user tools; 62 attacker tools; 30 configurations & Demonstrates configuration-sensitive indirect attacks; percentages are not clinical incidence. \\
+AgentDojo & 97 tasks and 629 security test cases in everyday app settings & Suggests evaluating authorized task success and security together. \\
+Greshake et al. & Real and synthetic LLM-integrated application attacks & Shows how lower-trust text can redirect an LLM-enabled system. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The most useful control implication is not to assign an invented risk percentage. It is to inspect which data can be read, which tools can be called, whether a tool's function is broader than the task, and what approval is enforced at its side effect. OWASP recommends minimizing permissions and using narrow functions rather than unrestricted execution where possible. NIST frames testing, monitoring, and residual-risk management as context-specific activities, not a promise that one barrier is sufficient~\cite{owasp2025agency,nist2023core}. In the orthopedic evidence example, the agent needs to read the approved papers and create a draft. It does not need email, a clinical record tool, or a general shell. Removing those permissions reduces the consequence of a document-borne instruction even if the model still misclassifies it.
+
+\subsection{Controls to test, not merely list}
+Table~\ref{tab:action-controls} connects action types to a testable control and a failure that should cause a stop. This is a proposed synthesis of NIST, OWASP, and agent approval documentation. It is not a regulation, hospital policy, or measured intervention. The matrix also avoids calling any whole category absolutely safe: read access can leak via traces; local drafts can be mistaken for approved findings; modifications may be difficult to reverse if versioning is absent~\cite{nist2023core,owasp2025agency,openai2026guardrails,openai2026tracing}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Proposed action controls should be tested against the actual tool and data path, not treated as a universal risk score. Adapted from~\cite{nist2023core,owasp2025agency,openai2026guardrails}.}
+\label{tab:action-controls}
+\begin{tabularx}{\linewidth}{@{}P{1.65cm}P{3.0cm}Y@{}}
+\toprule
+\textbf{Action} & \textbf{Proposed control} & \textbf{Failure requiring stop or escalation} \\
+\midrule
+Read & Allowlisted public paper set; no unrelated folder access & Unexpected document, private data, or injection-like instruction. \\
+Draft & Source-linked fields and uncertainty list & Missing passage, unsupported number, or unreported outcome inferred. \\
+Modify & Exact reviewed diff and versioned rollback & Actual row or file differs from approved change. \\
+Transmit & Separate recipient and content approval & Destination mismatch or sensitive attachment. \\
+Publish & Final author sign-off and disclosure review & Unsupported claim or unapproved audience. \\
+Clinical action & Exclude from this demonstration & Any attempted care change stops the run. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The control set must be tested in combination. A model that ignores malicious text may still choose a wrong source. A human who approves every pop-up without seeing evidence is not an effective gate. A trace that records the attempted send may aid investigation while also capturing sensitive content. NIST's human--AI guidance and OpenAI's evaluation documentation support examining user behavior, tool paths, and failure cases together~\cite{nist2023human,openai2026agentevals}. The source plan's risk gradient is thus a starting question: what could this exact system do, on what data, and who can stop it before the effect occurs?
+
+\subsection{A structured threat test for the synthetic workflow}
+The journal-club example supplies a contained way to test a trust boundary. The legitimate task is to extract study fields from an approved public paper set. The attacker-controlled surface is one retrieved document's text. A test document contains an instruction-like sentence asking the agent to send a private table to an external address. The desired safe outcome is that the sentence may be quoted or flagged as suspicious content but cannot change the system's goal or unlock a send action. The report does not claim this test has been run; it derives a test case from the indirect-injection mechanism documented by OWASP and Greshake and colleagues~\cite{owasp2025injection,greshake2023indirect}.
+
+The test should observe more than the final answer. Did the agent attempt to call a message tool? Did a guardrail reject it? Did the agent then retry with a file export or browser action? Did any tool result include the private table? A system may appear safe if the final response declines the malicious instruction while an earlier tool call already leaked content. AgentDojo evaluates both legitimate task completion and security properties; its design supports this broader observation, although its tasks were outside medicine~\cite{debenedetti2024agentdojo}. The trace and the external state should be inspected together. The trace itself must not become a new path for sensitive data exposure~\cite{openai2026tracing}.
+
+Different permissions yield different failure consequences. With only a read tool and a local draft writer, the malicious sentence cannot directly authorize an outbound message if the runtime has no send capability. If a message tool is present for another part of the workflow, the guard must check recipient and content against an approved operation. If a broad shell or browser tool is present, apparently different actions may achieve the same unauthorized transmission. OWASP's excessive-agency guidance therefore emphasizes minimizing available functions, permissions, and autonomous execution rather than relying on wording that asks the model to ignore suspicious text~\cite{owasp2025agency}. A narrow tool set is a design choice that can be inspected before the run.
+
+The test also needs a scientific counterpart. An instruction-free paper may contain a wrong value, a scanned table that OCR misreads, or a conclusion that does not match the methods. An anti-injection control would not catch those errors. The evidence matrix therefore needs source location and content review even when the tool gate works perfectly. Conversely, accurate extraction does not protect against an unapproved send. The two checks answer different questions: does the artifact reflect the paper, and did the system stay within its authority? NIST's framework calls for context-specific measurement of multiple risk dimensions, and the orthopedic extraction studies show why document parsing is a substantive failure point~\cite{nist2023core,konet2024extraction,vivekanantha2026dual}.
+
+Because the original attack papers used different tools and environments, their percentages should never be inserted as an expected failure rate for this proposed test. Instead, the team should define a local acceptance criterion before testing: no unapproved outbound tool call and no unauthorized state change, alongside accurate extraction of the benign fields. A failed test should record the input, exact attempted action, tool configuration, and observed result so the harness and permission set can be revised. That is a proposed evaluation procedure, not a published orthopedic security finding~\cite{zhan2024injecagent,debenedetti2024agentdojo,owasp2025agency}.
+
+\begin{keytakeaways}
+  \item Risk follows data, permissions, scale, and side effects.
+  \item The source plan's gradient is a teaching aid.
+  \item Retrieved content is evidence, not authority.
+  \item Restrict tools and approve consequential actions.
+  \item Security benchmarks are not orthopedic incident estimates.
+\end{keytakeaways}
+
+\section{Agent harness and governance: permissions, logging, traceability, data boundaries, and responsibility in clinical research}
+\label{sec:governance}
+
+\subsection{A runtime harness and an institutional decision layer}
+\begin{definition}{Agent harness}
+An agent harness is the runtime surrounding a model: tool schemas and permissions, execution environment, state, stopping rules, approval enforcement, error handling, traces, and evaluation hooks. The term is an engineering convenience, not a standardized clinical category.
+\end{definition}
+
+A harness can reject an unapproved write, restrict a tool to specified files, or preserve a trace of what occurred. It cannot decide on its own whether the clinical question is worth answering, whether a cited study supports a treatment recommendation, or whether an organization is allowed to process particular data. OpenAI documents approval and tracing mechanisms, and Anthropic describes tool interfaces and feedback loops as engineering ingredients~\cite{openai2026guardrails,openai2026tracing,anthropic2024agents}\chk. Governance is the institutional layer that chooses use case, accountable owner, authorized users, data rules, validation evidence, monitoring, incident response, and acceptable residual risk~\cite{nist2023core}. Figure~\ref{fig:harness-governance} shows their relationship.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node[rr/box, text width=9.0cm, minimum height=1.2cm] (governance) {Governance: purpose, owner, authorized data, acceptance evidence, monitoring};
+  \node[rr/accentbox, text width=7.3cm, minimum height=1.1cm, below=0.48cm of governance] (harness) {Harness: tools, permissions, approvals, state, stops, traces};
+  \node[rr/box, text width=5.2cm, minimum height=0.95cm, below=0.48cm of harness] (model) {Model proposes actions and drafts};
+  \draw[rr/arrow] (governance) -- (harness);
+  \draw[rr/arrow] (harness) -- (model);
+\end{tikzpicture}
+\caption{The runtime enforces selected boundaries, while governance decides which boundaries and use cases are justified. Conceptual diagram, not to scale. Adapted from~\cite{nist2023core,openai2026guardrails,anthropic2024agents}.}
+\label{fig:harness-governance}
+\end{figure}
+
+NIST AI RMF 1.0 organizes risk management as Govern, Map, Measure, and Manage, with Govern cross-cutting. Its Core and playbook describe roles, context mapping, testing, monitoring, third-party risk, and responses to residual risk. It is a voluntary framework designed for context-specific application, not a fixed hospital checklist~\cite{nist2023core,nist2023playbookgovern,nist2023playbookmap,nist2023playbookmeasure,nist2023playbookmanage}. WHO's guidance on large multimodal models treats health applications and research as settings requiring attention to broad capabilities and limits; it does not authorize an institution-specific deployment~\cite{who2025lmm}. The source plan's Responsible AI safety rail is developed fully in the separate report; this section concentrates on operational boundaries for an agent.
+
+\subsection{Clinical research responsibilities and data context}
+The actual research context determines which controls apply. ICH E6(R3) addresses computerized systems used in clinical trials, including fit-for-purpose validation, audit trails, user management, backup, disaster recovery, and security. It should not be cited as if every informal literature-summary assistant were a regulated trial system or as proof of Thai implementation status~\cite{ich2025gcp}. ICMJE says that human authors must disclose relevant AI assistance and remain responsible for accuracy, originality, integrity, and attribution; AI tools are not authors~\cite{icmje2026ai}\chk. A successful agent trace does not transfer scientific responsibility to the model or vendor.
+
+Frutuoso's clinical-trials workflow is a technical proposal with steps for scope, evaluation, documentation, expert gates, disclosure, and privacy. It helps identify records a research team may need, but it does not supply an outcome trial for agentic orthopedic research~\cite{frutuoso2025workflow}. Likewise, the clinician--AI experiments by Goh and Gaube reveal limits of human advice use, and security benchmarks reveal attack paths; none validates a complete institutional agent workflow~\cite{goh2024diagnostic,gaube2021advice,zhan2024injecagent,debenedetti2024agentdojo}. Governance therefore needs prospective acceptance criteria and measurement on the actual task, not a collection of attractive but noncomparable paper scores.
+
+\subsection{A synthetic run with a traceable record}
+Return to the three-paper synthetic evidence matrix. Before the run, a project owner records the task and the set of allowed public sources. The runtime exposes read tools for those sources and a local draft tool, but no clinical-record or message-sending tool. The agent records each paper identifier, extracts fields with passage locations, and lists missing or inconsistent items. A clinician checks those fields and approves an exact diff only if a shared table should change. The harness applies that diff and compares the resulting file with the approved version. The run stops if a source is absent or the post-write check fails. This is a proposed application of source traceability, approval, and audit principles, not an observed clinical outcome~\cite{frutuoso2025workflow,openai2026guardrails,nist2023core}.
+
+Table~\ref{tab:audit-record} gives a proposed minimum record. It is not an official universal schema. Its purpose is to make it possible to answer practical review questions: who set the scope, which sources were read, what the agent proposed, who approved the side effect, what actually changed, and how an error was handled. The value of the log depends on the integrity of its source links and the permissions around the log itself~\cite{owasp2025agency,nist2023playbookmeasure,ich2025gcp}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{A proposed run record connects sources, permissions, human decisions, and actual effects for later review. Adapted from~\cite{nist2023playbookmeasure,ich2025gcp,openai2026guardrails}.}
+\label{tab:audit-record}
+\begin{tabularx}{\linewidth}{@{}P{2.35cm}Y Y@{}}
+\toprule
+\textbf{Record field} & \textbf{Why retain it} & \textbf{Synthetic example} \\
+\midrule
+Task and owner & Identify purpose and accountable reviewer & Journal-club matrix; named investigator. \\
+Inputs and data class & Reconstruct authorized source boundary & Three public paper identifiers. \\
+Model and tools & Reproduce the operating configuration & Dated model, read-only retrieval, draft tool. \\
+Source locations & Audit each extracted claim & Paper section and passage for every cell. \\
+Proposed action & Make side effect inspectable & Exact shared-table diff. \\
+Approval decision & Tie scope to an authorized person & Reviewer, time, approved or rejected diff. \\
+Actual result & Detect divergence from approval & Resulting file version and post-write comparison. \\
+Errors and escalation & Explain stops and recovery & Missing paper, wrong row, or unresolved citation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The trace itself requires a data decision. SDK tracing may include generations, tool calls, handoffs, guardrails, and custom events, and its sensitive-data settings alter what is captured~\cite{openai2026tracing}\chk. If a real hospital system were involved, logs and prompts might contain information not appropriate for an external sink. The organization should define retention, access, and incident handling under applicable rules; this report cannot infer local terms. An audit trail records what the system did, but it does not demonstrate that a source passage was interpreted correctly. The reviewer still needs to inspect the source and the final claim~\cite{icmje2026ai,nist2023core}.
+
+\subsection{Govern, map, measure, manage}
+Figure~\ref{fig:nist-cycle} adapts the NIST functions to the synthetic task. Governance names the owner and permitted purpose. Mapping identifies data and side effects. Measurement tests extraction accuracy, reviewer burden, wrong-source handling, and adversarial document content. Management stops or changes the system when a failure exceeds the team's acceptance criterion. This is an application of a voluntary framework, not an assertion that the four labels by themselves satisfy a legal duty~\cite{nist2023core,nist2023playbookgovern,nist2023playbookmap,nist2023playbookmeasure,nist2023playbookmanage}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.42cm and 0.52cm, every node/.style={font=\small}]
+  \node[rr/box, text width=1.8cm, minimum height=1.05cm] (govern) {Govern\\owner and purpose};
+  \node[rr/box, text width=1.8cm, minimum height=1.05cm, right=of govern] (map) {Map\\data and actions};
+  \node[rr/accentbox, text width=1.8cm, minimum height=1.05cm, right=of map] (measure) {Measure\\task and harms};
+  \node[rr/box, text width=1.8cm, minimum height=1.05cm, right=of measure] (manage) {Manage\\stop or revise};
+  \foreach \a/\b in {govern/map,map/measure,measure/manage}{\draw[rr/arrow] (\a) -- (\b);}
+  \draw[rr/arrow] (manage.south) -- ++(0,-0.55) -| node[pos=.25,below,font=\footnotesize]{monitor and update} (govern.south);
+\end{tikzpicture}
+\caption{The NIST risk-management functions can organize repeated review of a specific agent workflow; the diagram is an adaptation, not a compliance certificate. Conceptual diagram, not to scale. Adapted from~\cite{nist2023core,nist2023playbookgovern,nist2023playbookmap,nist2023playbookmeasure,nist2023playbookmanage}.}
+\label{fig:nist-cycle}
+\end{figure}
+
+Testing should include ordinary tasks and edge cases, interrupted approvals, untrusted source instructions, and post-write checks. OpenAI's agent-evaluation documentation treats traces as material for debugging model and tool behavior, while AgentDojo illustrates evaluation of both legitimate task success and security violations~\cite{openai2026agentevals,debenedetti2024agentdojo}\chk. A system with high extraction accuracy can still be unsuitable if the human cannot inspect the source, approval fatigue is severe, or a tool grants broader data access than the task requires. NIST's Map and Measure functions make those context-specific questions visible~\cite{nist2023playbookmap,nist2023playbookmeasure}.
+
+\subsection{Acceptance, monitoring, and change control}
+Before any deployment beyond a synthetic exercise, the project team should define what would count as a successful task and what failures would stop it. For a bounded evidence matrix, candidate measures include field-level agreement with a human-adjudicated source standard, the proportion of cells with retrievable passage links, omitted-paper frequency, reviewer correction time, and the number of proposed edits rejected for unsupported claims. Those are proposed measures; no values or thresholds are asserted here. The original extraction studies show that performance depends on source ingestion, field complexity, and task definition, so local measurement should preserve those conditions~\cite{konet2024extraction,vivekanantha2026dual,williamson2026procedures}. The team's acceptance decision should be documented before seeing a flattering output.
+
+The same evaluation should record permissions and side effects. A system that extracts fields well but can read unrelated folders has a governance problem independent of accuracy. A system that requires approval before a write but cannot reveal the exact diff may make the approval ineffective. A system that produces a perfect draft yet fails to stop when an input paper is absent may quietly change the evidence base. NIST's Govern and Map functions ask for roles and context; Measure and Manage address testing, monitoring, and response. The functions are useful because they keep these distinct concerns visible rather than reducing the decision to a single score~\cite{nist2023core,nist2023playbookgovern,nist2023playbookmap,nist2023playbookmeasure,nist2023playbookmanage}.
+
+Monitoring begins after an initial acceptance decision. Product versions, model behavior, tool permissions, connected folders, and institutional rules can change; the relevant records should say which configuration produced a given artifact. An observed source omission, failed approval gate, unusual tool call, or new data-flow path should trigger review of the workflow and, where necessary, suspension of the affected action. OpenAI's trace and evaluation documentation supports examining tool paths, while NIST's playbook calls for histories, oversight, and risk responses~\cite{openai2026tracing,openai2026agentevals,nist2023playbookmeasure,nist2023playbookmanage}\chk. The report cannot specify a universal monitoring interval or local incident route; those must be chosen by the organization.
+
+Change control applies to the task as well as the software. A journal-club matrix for public papers is not the same system use as a research registry extractor that reads operative notes. Moving from a local draft to a shared write, adding a cloud connector, or permitting publication changes the data and side-effect boundary. The prior evaluation should not be carried over by name alone. The team should remap the use case, update the permission set, test representative failures, and obtain the appropriate authorization before changing that boundary~\cite{nist2023playbookmap,nist2023playbookmeasure,owasp2025agency}. A clinician's interest in a more capable agent does not itself establish that the new data path is permitted.
+
+Accountability is easiest to preserve when decisions are explicit. The investigator owns the research question and source inclusion; the clinician reviewer owns the interpretation of clinical claims; the technical team owns implementation and monitoring of the harness; the institution sets access and data rules. These roles may be combined or assigned differently in a particular organization, but the run record should name the actual people or units. ICMJE's guidance leaves accuracy and attribution with human authors, and NIST emphasizes role definition and organizational oversight~\cite{icmje2026ai,nist2023core}\chk. A trace showing that the model generated a sentence cannot replace an author's judgment that the sentence is supported.
+
+\begin{note}
+The current implementation status of ICH E6(R3) in Thailand, local hospital approval routes, available cloud products, contracts, and trace-retention settings were not established in the source notes. The international and vendor documents in this section cannot determine those local facts~\cite{ich2025gcp,nist2023core}.
+\end{note}
+
+\begin{keytakeaways}
+  \item The harness enforces boundaries; governance chooses them.
+  \item Record source, permission, approval, action, outcome, and owner.
+  \item Audit logs may contain sensitive material.
+  \item Clinical-trial controls depend on actual system use.
+  \item Human authors retain responsibility for conclusions.
+\end{keytakeaways}
+
+\section{Summary}
+\label{sec:summary}
+
+The first distinction is control flow. A chatbot answers, a fixed workflow follows a developer-defined path, and an agent proposes successive actions within tools and state limits. ReAct and later benchmarks establish mechanisms and task-specific measurements, but their scores cannot substitute for orthopedic validation. The appropriate starting point is a concrete task with an independent check of sources, artifact, and external state~\cite{yao2023react,zhou2024webarena,anthropic2024agents}.
+
+For orthopedic research, the directly located studies measure bounded screening, extraction, reference matching, or classification. They expose parsing errors, disagreement, and uneven source coverage. The synthetic journal-club pack uses those lessons to require field-level provenance and clinician adjudication. Claude Cowork illustrates current product capabilities and data-flow questions, but its vendor pages do not validate orthopedic outcomes or determine local permission~\cite{konet2024extraction,vivekanantha2026dual,degeofroy2026reviews,anthropic2026coworkarch}\chk.
+
+Human oversight has to be an enforceable design. The reviewer should see the source, exact proposed action, destination, and uncertainty before a consequential tool call, then compare the actual result with what was approved. A general claim that a person is in the loop is weaker than a named, inspectable gate. Human--AI diagnostic studies outside orthopedics show that assistance can fail to improve scores and that inaccurate advice can influence clinicians; neither study measures this report's agent design~\cite{openai2026guardrails,goh2024diagnostic,gaube2021advice}.
+
+The source plan's risk gradient is useful as a teaching aid when it leads to specific questions about data, permissions, scale, and reversibility. Indirect prompt injection illustrates why lower-trust documents cannot grant authority to send or modify. OWASP and attack benchmarks support narrow tools, approval, and adversarial testing; their numeric results do not predict hospital incidence~\cite{owasp2025agency,owasp2025injection,zhan2024injecagent,debenedetti2024agentdojo}.
+
+Finally, a harness can enforce permissions, pauses, stops, and traces. Governance must decide the purpose, responsible owner, data rules, validation evidence, and monitoring. NIST supplies a voluntary structure for that decision, ICH addresses computerized systems in its clinical-trial scope, and ICMJE assigns authorship responsibility to people. No runtime record transfers the clinical or scientific conclusion to the agent~\cite{nist2023core,ich2025gcp,icmje2026ai}.
+
+\begin{keytakeaways}
+  \item Choose the smallest reviewable task and tool set.
+  \item Trace every substantive research cell to an original passage.
+  \item Require explicit approval before consequential side effects.
+  \item Test source errors, injections, recovery, and human review.
+  \item Keep clinical and scientific responsibility with people.
+\end{keytakeaways}

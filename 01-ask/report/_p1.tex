@@ -1,0 +1,214 @@
+\section{Practical orthopedic uses: unfamiliar concepts, guidelines, treatment comparisons, journal clubs, case conferences, checklists, teaching, and patient explanations.}
+\label{sec:uses}
+
+\subsection{A bounded task and a reviewable artifact}
+
+An assistive conversational task starts with an intended artifact: a draft letter, an explanation, a comparison table, or a list of questions. The model's response is then an object for review, not an authoritative answer. In the orthopedic literature, much of the direct evidence concerns simulated notes, standardized questions, de-identified vignettes, or existing educational text. Those designs can test output properties, but they do not show that an unreviewed chatbot improves patient outcomes~\cite{caterson2024application,dagher2024guidelines,travis2025patient,nassar2026blinded}. Table~\ref{tab:taskmap} maps the proposed Level 1 uses to what can be checked. Its journal-club, case-conference, and checklist rows are instructional examples from the approved plan; no measured benefit for those particular workflows is inferred.
+
+\begin{definition}{Assistive conversational use}
+A clinician supplies a bounded, permitted task, inspects the generated artifact against original evidence and context, and retains the final decision and responsibility.
+\end{definition}
+
+\subsection{Choose a named tool and a first task}
+
+The source plan names \textbf{ChatGPT}, \textbf{Gemini}, and \textbf{Claude}. All three provide a conversational surface and document-upload or document-analysis paths, subject to the account and settings; none of the vendor pages establishes that its medical answer is correct~\cite{openai2026chatgptcapabilities,google2026geminifiles,anthropic2026claudefiles}\chk. Table~\ref{tab:chattools} assigns each a concrete starter task to make the workflow visible. These are interchangeable examples, not a performance ranking. Use an approved, non-identifiable paper or excerpt; the clinician checks the source before sharing any result.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Three tools explicitly named in the source plan can produce reviewable Level 1 drafts. File analysis is documented by their official help pages; the orthopedic tasks are proposed examples~\cite{openai2026chatgptcapabilities,google2026geminifiles,anthropic2026claudefiles}\chk.}
+\label{tab:chattools}
+\begin{tabularx}{\linewidth}{@{}P{2.0cm}Y Y@{}}
+\toprule
+\textbf{Tool} & \textbf{Try with an approved source} & \textbf{Save and check} \\
+\midrule
+ChatGPT & Upload an open-access knee-osteoarthritis paper; request a journal-club question, study-design summary, and three limitations. & Agenda with page or table locators; compare sample, outcomes, and effect sizes with the paper. \\
+Gemini app & Add a permitted guideline PDF; request a table of the population, recommendation wording, strength, and exceptions. & Source-linked draft; open the guideline edition and inspect each row. \\
+Claude & Attach a nonpatient teaching excerpt; request a plain-language draft and resident quiz with an answer rationale. & Two editable drafts; verify every claim and answer against the excerpt. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These operations fit Level 1 when a person supplies the bounded question and uses the response as a draft. A file upload is an input path, not a substitute for checking the displayed passage, current guideline edition, or local permission to use the file. Product access and upload behavior must be rechecked in the actual account~\cite{openai2026chatgptcapabilities,google2026geminifiles,anthropic2026claudefiles}\chk.
+
+\begin{table}[htbp]
+\centering\small
+\caption{A useful Level 1 task produces an artifact with an explicit human check; the study evidence varies by task. Adapted from~\cite{caterson2024application,dagher2024guidelines,travis2025patient}.}
+\label{tab:taskmap}
+\begin{tabularx}{\linewidth}{@{}P{0.18\linewidth}Y Y@{}}
+\toprule
+\textbf{Task} & \textbf{Candidate output and evidence status} & \textbf{Surgeon's check} \\
+\midrule
+Unfamiliar concept or resident quiz & Explanation or questions; orthopedic test studies are indirect evidence for learning. & Definitions, answer rationale, and difficulty. \\
+Guideline summary & Population, recommendation, strength, and exclusions; measured concordance varies by task. & Original edition, wording, and applicability. \\
+Treatment comparison & Structured options; vignette concordance is not a care outcome. & Contraindications, severity, and uncertainty. \\
+Journal club or case conference & Agenda and appraisal questions; proposed workflow. & Original paper and case facts. \\
+Checklist & Draft item list; proposed workflow. & Local policy and guideline source. \\
+Patient explanation & Simplified FAQ or handout; readability and fidelity have been studied. & Risks, alternatives, omissions, and comprehension plan. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A repeatable five-step process is to identify the audience, provide allowed source material, request a visible structure, compare the draft against the source, and make the final clinical edit. That process is a proposed synthesis of the source plan and observed model errors. It has not been prospectively tested as a package in orthopedic care. Its value is operational: the output and the standard against which it will be checked are defined before generation~\cite{caterson2024application,nassar2026blinded,aaos2021kneeoa}.
+
+\subsection{What the original orthopedic evaluations measured}
+
+Table~\ref{tab:useevidence} separates study designs and endpoints that are easily conflated. Caterson and colleagues used four elective and eleven fracture scenarios, retained a first response from each tested model, and asked three senior orthopedic clinicians to rate generated letters and management plans. ChatGPT letters scored 8.7/10 versus 7.3/10 for GPT-3 letters ($P=0.024$); management plans scored 7.9/10 versus 6.8/10 ($P<0.001$). The report also described omissions and inappropriate insertions. The numerical comparison concerns those simulated scenarios and rating criteria, not actual patient correspondence or outcomes~\cite{caterson2024application}.
+
+Dagher and colleagues compared ChatGPT-4 treatment recommendations on 100 de-identified vignettes across ten conditions with AAOS guidance and the treating attending's plan. Agreement was 90/100 with the selected guideline references and 78/100 with the attending plan. The authors identified mismatches involving severity, progression, patient factors, and surgical contraindications. Agreement with a broad guideline and agreement with one clinician's plan are distinct criteria; either can be informative without establishing autonomous clinical appropriateness~\cite{dagher2024guidelines}. In a narrower osteoarthritis study, Wang and colleagues asked models to classify the strength of 34 recommendations under four prompts and nine configurations, with five repetitions. The best configuration matched 62.9\% overall, but repetition consistency varied greatly. This result measures recommendation-strength classification, not a treatment choice, so it should not be pooled with the vignette rate~\cite{wang2024prompt,aaos2021kneeoa}.
+
+Arora and colleagues assessed 25 orthopedic therapeutic questions from eight subspecialties using three chatbots and six blinded expert reviewers. On the study's 500-point composite rubric, the evidence-indexed AskOE configuration scored 372.6, Bing 336.3, and the tested ChatGPT configuration 227.7; the latter's referencing score was 3.1/100 compared with 79.5/100 for AskOE. These are a 2024 expert-evaluation setup and particular configurations, not a ranking of all future tools or proof that a high-scoring system's citations need no check~\cite{arora2024blinded}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The original orthopedic studies measured different artifacts and endpoints, so their scores cannot be treated as one accuracy estimate. Adapted from~\cite{caterson2024application,dagher2024guidelines,gan2024integrating,nassar2026blinded}.}
+\label{tab:useevidence}
+\begin{tabularx}{\linewidth}{@{}P{0.19\linewidth}P{0.24\linewidth}Y@{}}
+\toprule
+\textbf{Study} & \textbf{Material and denominator} & \textbf{Measured outcome and boundary} \\
+\midrule
+Caterson et al. & 15 simulated elective/fracture scenarios & Clinician ratings of letters and plans; no patient outcome. \\
+Dagher et al. & 100 de-identified vignettes & Concordance with selected guidelines and attending plans. \\
+Gan et al. & 1,051 model MCQs; 110 student trial completers & Question accuracy and educational test scores; not clinical reasoning in practice. \\
+Nassar et al. & 806 patient documents; 86 fidelity comparisons & Readability and text fidelity; no patient comprehension test. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Patient explanations and educational drafts}
+
+Patient-facing prose requires a different review from clinician-facing shorthand. Travis and colleagues tested five standardized questions for each of six common procedures, yielding 30 generated answers, and had resident surgeons rate them. Their indexed abstract reports a mean adapted DISCERN score of 43.5/80, factual accuracy above 90\% by their rubric, and misleading or incomplete information in 36\% of answers. The full text was not available to the researchers for an independent table-level check, so these figures are attributed only to the original indexed abstract. The study did not test patient understanding or informed consent~\cite{travis2025patient}. Kasapovic and colleagues evaluated sheets for 20 procedures and reported a mean modified DISCERN score of 2.4/5; 20\% were categorized as dangerous by their assessment. Different prompts, scales, and samples prevent a direct pooled estimate~\cite{kasapovic2024quality}.
+
+Nassar and colleagues studied simplification of existing orthopedic patient information. Across 806 documents, English mean grade level fell from 8.6 to 6.1 after one model's simplification. A blinded comparison against human simplifications used 86 documents and found, among other differences, more Spanish hallucinations for the model. Lower grade level is evidence about readability, not proof that patients understand the material or that every risk survives simplification. The post hoc, unblinded analysis of a later model should not be merged with the blinded result~\cite{nassar2026blinded}.
+
+For teaching, Gan and colleagues tested a model on 1,051 orthopedic multiple-choice questions: 742 correct overall (70.60\%), including 83/142 case-analysis questions (58.5\%). Their subsequent undergraduate trial had 110 completers and reported a statistically significant orthopedic examination difference ($P=.04$). The abstract and Results text disagree on the intervention mean, and the body contains an inconsistent displayed mean difference. The report therefore does not reproduce a single disputed trial mean. The exam endpoint should not be translated into resident reasoning or patient-care performance~\cite{gan2024integrating}. The physician's task is to use an explanation or question set as a draft, then check its answer key and underlying source.
+
+\begin{note}
+The disagreement among means reported within Gan et al. requires author clarification. Only the sample, endpoint, and internally consistent reported result are used here~\cite{gan2024integrating}.
+\end{note}
+
+\clearpage
+\subsection{Running example: a source-bounded explanation}
+
+For a journal club, the clinician can run a concrete sequence in any of the three chat tools. First, select one open-access orthopedic paper and record its DOI and version. Second, attach the paper or an approved excerpt and ask: \emph{``Make a one-page journal-club sheet using only this paper. Give the clinical question, design, inclusion criteria, sample size, primary outcome, effect estimate with its table or page location, three limitations, and three questions for discussion. Write `not reported' when absent.''} Third, compare each returned number and locator with the original tables; strike unsupported items. Fourth, ask the tool to turn the corrected sheet into a resident discussion agenda. The final artifact is the checked agenda plus a discrepancy list, not a model recommendation to change practice. The workflow is an illustrative use of documented file analysis and the report's source-audit method; no time saving or learning gain is claimed for it~\cite{openai2026chatgptcapabilities,google2026geminifiles,anthropic2026claudefiles,caterson2024application}\chk.
+
+The fictional request is for a general explanation of knee-osteoarthritis treatment categories to use in resident teaching. A surgeon selects a relevant excerpt from the AAOS knee guideline, checks that its population and exclusions match the exercise, and requests a table containing each recommendation's wording, strength, and source passage. The surgeon then compares the draft with the original document and removes added treatment claims or missing qualifications. The AAOS guideline excludes inflammatory arthropathies and does not cover knee arthroplasty recommendations, so the prompt must not silently expand beyond its scope~\cite{aaos2021kneeoa}. Figure~\ref{fig:explanationloop} shows the proposed review loop. It is a conceptual teaching workflow, not a tested intervention.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node[rr/box,text width=0.67\linewidth,align=center] (source) {Clinician selects original guideline excerpt and checks scope};
+  \node[rr/box,text width=0.67\linewidth,align=center,below=of source] (draft) {AI drafts a structured explanation from that excerpt};
+  \node[rr/accentbox,text width=0.67\linewidth,align=center,below=of draft] (audit) {Clinician audits claims, risks, omissions, and reading level};
+  \node[rr/box,text width=0.67\linewidth,align=center,below=of audit] (final) {Clinician edits and approves the final teaching artifact};
+  \draw[rr/arrow] (source) -- (draft);
+  \draw[rr/arrow] (draft) -- (audit);
+  \draw[rr/arrow] (audit) -- (final);
+\end{tikzpicture}
+\caption{A source-bounded explanation can be checked at every handoff. Conceptual diagram, not to scale. Adapted from~\cite{aaos2021kneeoa,caterson2024application,travis2025patient}.}
+\label{fig:explanationloop}
+\end{figure}
+
+The same source can support a journal-club appraisal question, a case-conference outline, or a checklist draft. Those are examples of possible artifacts. Without a direct evaluation, their speed or educational benefit must remain unclaimed. The reliable unit of work is a human-checked artifact with a traceable source, not a polished response in isolation~\cite{caterson2024application,aaos2021kneeoa}.
+
+\subsection{A practical acceptance test for each artifact}
+
+The model's output should be reviewed according to the artifact's intended use rather than a single generic ``accuracy'' score. For a guideline summary, the first question is whether the model chose the correct source edition and population. The next is whether the response preserves recommendation strength, the direction of the recommendation, exceptions, and the distinction between what the guideline states and what the clinician infers. Wang and colleagues' experiment on strength classification shows that even this apparently mechanical field can change with prompt and configuration, while Dagher and colleagues' vignette study shows that broad guideline agreement can coexist with missed patient factors~\cite{wang2024prompt,dagher2024guidelines,aaos2021kneeoa}. A reviewer can therefore mark each row as source-faithful, overstated, incomplete, or unresolved and retain the exact passage supporting the verdict.
+
+For a treatment comparison, the reviewer should ask whether the answer uses the same population and outcome across options. A table that compares a surgical outcome from one study with an unrelated rehabilitation outcome from another may appear balanced even when the underlying evidence is not comparable. The prompt can require a separate column for study population, follow-up, and limitations. The clinician still has to read each original study and decide whether comparison is appropriate. Arora and colleagues' expert evaluation shows that an evidence-indexed system may receive a higher score under a study rubric than a general chatbot, but even such a system's answer remains a candidate synthesis rather than a substitute for the source articles~\cite{arora2024blinded}. The table's usefulness lies in exposing the comparison's assumptions.
+
+For patient information, a readability score is only one axis. The reviewer should check whether the text describes the intended procedure accurately, preserves important risks and alternatives, avoids false reassurance, and uses language suitable for the audience. Travis and colleagues found misleading or incomplete responses alongside high factual-accuracy ratings by their rubric, while Nassar and colleagues found lower reading grade levels without measuring actual patient comprehension. These results justify separate columns for readability, factual fidelity, omitted risks, and questions that a patient should be able to answer after reading; they do not establish that the generated document is safe for direct distribution~\cite{travis2025patient,nassar2026blinded}. A patient-facing final version should be edited and approved by the responsible clinician.
+
+The more lightly evidenced tasks need an honest label. A journal-club agenda can list the paper's question, design, outcome, potential bias, and discussion prompts; a case-conference outline can identify missing facts; a checklist can organize a local process. In this report they are \emph{proposed uses}, because the research notes did not establish original orthopedic outcome studies of these exact artifacts. Their acceptance tests remain useful: the agenda's statistics must match the paper, the case outline must match the supplied synthetic case, and the checklist must be reconciled with the institution's applicable protocol. The existence of a convenient AI draft does not itself justify a claim of time saved, educational benefit, or improved care~\cite{caterson2024application,gan2024integrating}.
+
+This artifact-specific review produces a more precise question than ``Was the AI correct?'' It asks which claim was checked, against which source, under which population and task, and who resolved a disagreement. In a small teaching exercise, the reviewer can deliberately include one missing recommendation strength and one citation that names a real paper but does not support the sentence. A resident can then practice finding each defect before the artifact is used. The exercise is synthetic and should be assessed as a local instructional test, not presented as published validation of Level 1 AI use~\cite{bhattacharyya2023fabricated,mccavitt2026hip}.
+
+\subsection{Choosing the narrowest useful Level 1 task}
+
+The source plan lists many possible uses, but a clinician does not need to ask a model to do all of them in one conversation. A narrow request is easier to verify because the input source, intended audience, and acceptance criterion can be stated explicitly. For example, a resident may ask for questions to raise at journal club rather than a verdict on whether a study should change practice. The questions can be compared with the paper's actual population, methods, and limitations. A conference chair may ask for a neutral agenda based on a synthetic case rather than a treatment plan. An author may request grammar changes in an abstract rather than an interpretation of new results. These are proposed task boundaries, not studied effectiveness claims; their logic follows from the observed distinction between a reviewable text artifact and an unvalidated clinical decision~\cite{caterson2024application,arora2024blinded}.
+
+The narrow-task approach also makes escalation visible. If a draft explanation relies on an uncited treatment claim, the next action is to identify and read the source, not to ask for a more persuasive version. If a guideline summary cannot identify its edition or recommendation strength, the task is incomplete even if its prose is fluent. If a patient handout omits a risk or alternative, it requires clinician correction before sharing. These stop conditions are derived from the original orthopedic studies' omissions, discordance, and patient-information limitations. They are more specific than a generic warning to ``check the AI'' because they identify what failed and what evidence is needed next~\cite{caterson2024application,dagher2024guidelines,travis2025patient,nassar2026blinded}.
+
+The same distinction governs teaching use. A quiz drafted by AI can be checked item by item against the intended curriculum; a resident's performance should be measured separately from the model's answer rate. Gan and colleagues' two-part study illustrates why: model MCQ accuracy and an undergraduate trial endpoint were reported in the same paper but answer different questions. A generated case-conference outline may help organize discussion, yet no direct study in the research notes establishes that it improves learning or care. The instructor should describe it as an illustrative tool and evaluate the learner's reasoning directly if a benefit claim is desired~\cite{gan2024integrating}. The artifact does not become evidence simply because it looks complete.
+
+\begin{keytakeaways}
+  \item Choose a bounded task and a reviewable artifact.
+  \item Simulated output ratings are not patient outcomes.
+  \item Readability, completeness, and accuracy need separate checks.
+  \item Guideline concordance depends on task and model configuration.
+  \item A surgeon verifies consequential statements before use.
+\end{keytakeaways}
+
+\section{Prompt design for clinical and academic questions: task, context, constraints, output format, and uncertainty.}
+\label{sec:promptdesign}
+
+\subsection{What a prompt can and cannot control}
+
+Official model guidance recommends making the task, context, and desired output explicit while testing the result. The guidance describes how particular products can be steered; it is not clinical efficacy evidence. OpenAI notes that prompt behavior is nondeterministic and model-dependent, and its reasoning-model guidance recommends direct instructions rather than assuming that an explicit ``think step by step'' command helps every model. Anthropic likewise recommends clear format, examples, and input delimiters. These recommendations were accessed on the report date and may change with models or products~\cite{openai2026prompt,openai2026reasoning,anthropic2026prompt}\chk.
+
+The six-field prompt in Figure~\ref{fig:promptanatomy} is a proposed instructional template. It is designed to expose what a reviewer needs to inspect: the task and audience; the permitted source; constraints; output schema; missing-evidence language; and a human review question. It does not ensure that the model preserves every fact, supplies correct references, or has calibrated uncertainty. Its purpose is to make those failures easier to find~\cite{openai2026prompt,wang2024prompt}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.45cm]
+  \node[rr/box,text width=0.76\linewidth] (a) {1. Task and audience: what artifact is needed, and for whom?};
+  \node[rr/box,text width=0.76\linewidth,below=of a] (b) {2. Allowed source: which excerpts may support the answer?};
+  \node[rr/box,text width=0.76\linewidth,below=of b] (c) {3. Constraints: what may not change or be inferred?};
+  \node[rr/box,text width=0.76\linewidth,below=of c] (d) {4. Output schema: which columns or sections expose the claim?};
+  \node[rr/box,text width=0.76\linewidth,below=of d] (e) {5. Uncertainty: how are absent facts marked?};
+  \node[rr/accentbox,text width=0.76\linewidth,below=of e] (f) {6. Human review: what must be checked in the original?};
+  \draw[rr/arrow] (a) -- (b); \draw[rr/arrow] (b) -- (c); \draw[rr/arrow] (c) -- (d); \draw[rr/arrow] (d) -- (e); \draw[rr/arrow] (e) -- (f);
+\end{tikzpicture}
+\caption{Six fields make a draft answer easier to inspect, but their full sequence is proposed rather than clinically validated. Conceptual diagram, not to scale. Adapted from~\cite{openai2026prompt,anthropic2026prompt,wang2024prompt}.}
+\label{fig:promptanatomy}
+\end{figure}
+
+\subsection{Measured prompt sensitivity in orthopedics}
+
+Wang and colleagues classified the strength of 34 AAOS knee-osteoarthritis recommendations using four prompt types across nine model configurations. Each item was repeated five times. The best overall recommendation-strength match was 62.9\% for one web GPT-4 and reflection-of-thought combination; among eight strong recommendations, that combination matched 77.5\% of 40 repeated responses, while the simple input--output prompt matched 30\% in the same subgroup. Prompt ranking differed among configurations, and repeated-answer reliability ranged from Fleiss $\kappa=-0.002$ to $0.984$. The study demonstrates sensitivity to prompt and model choices on this classification task, not a general winning prompt or a clinical treatment result~\cite{wang2024prompt,aaos2021kneeoa}.
+
+A second guideline-augmentation study compared answers to 34 orthopedic anesthesia questions. Its indexed abstract reports that supplied guidelines improved one model's pairwise preference score from 79.4\% to 91.2\%. The evaluator was an LLM judge informed by the guideline material, and the source called for independent human validation. The full text was not accessible for this research pass, so the report relies only on the original indexed abstract and does not draw a broader safety conclusion~\cite{szell2026guideline}. A general medical-benchmark study tested prompting strategies across four datasets and reported 72.6\% MedQA accuracy and 81.7\% on a medical MMLU subset for its best configuration. Those scores concern question answering, not orthopedic care~\cite{maharjan2024openmedlm}.
+
+Table~\ref{tab:promptlimits} distinguishes prompt changes from independent evidence checks. In the clinical-letter study, even a specified task and audience left omissions and inappropriate additions in the first responses. This is precisely why output structure must be paired with source comparison~\cite{caterson2024application}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Prompt features improve inspectability but do not independently establish evidence quality or clinical validity. Adapted from~\cite{wang2024prompt,caterson2024application,openai2026prompt}.}
+\label{tab:promptlimits}
+\begin{tabularx}{\linewidth}{@{}P{0.23\linewidth}Y Y@{}}
+\toprule
+\textbf{Prompt feature} & \textbf{What it can expose} & \textbf{Separate check still required} \\
+\midrule
+Audience and task & Intended artifact and tone & Whether claims fit the clinical question. \\
+Source boundary & Stated material for extraction & Whether every claim is actually in that material. \\
+Output schema & Missing cells, inconsistent categories & Whether categories and denominators are correct. \\
+Uncertainty instruction & Places where the model says ``not stated'' & Whether absence is genuine and confidence is calibrated. \\
+Review question & An explicit audit request & Independent reading of original evidence. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Two synthetic prompts and a repeatable check}
+
+For a guideline-summary exercise, the surgeon can provide an approved AAOS excerpt and ask: ``For orthopedic residents, make a table with population, recommendation, strength, and supporting source sentence. Use only the excerpt; write `not stated' when a field is absent. List exclusions and five points to check against the original before teaching.'' The surgeon then opens the original guideline, checks its publication date and population, and compares each table row. The exercise is about source fidelity, not a treatment recommendation~\cite{aaos2021kneeoa}.
+
+For an abstract-language exercise, the author can ask for grammar edits while requiring all numerical results, directions, methods, and citations to remain unchanged. A change table showing the original phrase, revised phrase, and reason lets the author inspect every substantive modification. No cited source establishes that this prompt guarantees preservation; it merely creates a more reviewable artifact. The author should compare the output with the approved manuscript~\cite{openai2026prompt}.
+
+To evaluate a local prompt procedure, hold the model version and source passages fixed, use several synthetic inputs with known answers, change one prompt field at a time, and record unsupported additions, omissions, and format failures. This small test follows the principle of evaluating prompt changes against known cases, not a claim that a successful local test proves clinical validity~\cite{openai2026prompt,wang2024prompt}. If the source cannot be retrieved, ``not stated'' or ``unresolved'' is preferable to a plausible completion. A requested confidence label is not a calibrated probability unless calibration has been measured for the task~\cite{wang2024prompt}.
+
+\subsection{How to inspect prompt changes without confusing form with evidence}
+
+Prompt revision is often reported as if the latest output were an independent improvement, but the comparison is meaningful only if the inputs and scoring rules are held stable. The orthopedic recommendation-strength experiment used repeated questions across several prompt and model configurations, making it possible to see both average agreement and answer-to-answer variability. Its strong-recommendation subgroup behaved differently from the aggregate result, and prompt ranking was not invariant across models. A local evaluation should therefore record the exact source excerpt, model or product version, prompt text, number of repetitions, and scoring criterion alongside any apparent gain. Otherwise a polished example may simply be a selected success~\cite{wang2024prompt}. This is an evaluation principle, not a demand that every clinician run a formal benchmark before drafting a handout.
+
+The first failure category is \emph{source leakage}: the model adds information from prior training or a different source despite an instruction to stay within the supplied excerpt. A source-bounded output schema can make this visible by requiring a supporting sentence for every row. The second category is \emph{omission}: the answer is grammatically complete but leaves out a risk, qualifier, or exclusion. Caterson and colleagues described omissions in letters and plans; patient-information evaluations likewise documented incomplete answers. The third category is \emph{category error}: a recommendation strength, patient population, or outcome is assigned the wrong label. Wang and colleagues measured precisely such strength-classification problems. The fourth category is \emph{unsupported certainty}: the answer presents a plausible clinical statement without a source or with an inaccessible citation~\cite{caterson2024application,travis2025patient,wang2024prompt,mccavitt2026hip}. Each failure requires a different correction.
+
+Consider a synthetic abstract-editing request. A useful output can include both revised prose and a change ledger. The ledger is not decorative: it lets the author see whether the model altered a denominator, reversed an effect direction, removed a limitation, or changed a citation. Those are substantive changes even if the sentence reads better. An instruction to preserve numbers is useful, but the author must still compare original and revised text character by character where a numerical or methodological claim appears. The evidence for this safeguard is the documented possibility of model insertions, omissions, and inaccurate citations, not a study that specifically validates this exact ledger prompt~\cite{caterson2024application,bhattacharyya2023fabricated}.
+
+A guideline-summary request has an additional source hierarchy. The model can be asked to report population, recommendation wording, strength, and exclusions from one approved source. The clinician should then open that source, not merely ask the model whether it followed the instruction. If the original document is inaccessible, the summary remains unresolved; an attractive table format does not change its evidentiary status. The AAOS knee guideline's explicit exclusions make this point concrete: a response that appears complete but extends a recommendation beyond the document's population has failed the task even when its general wording is medically plausible~\cite{aaos2021kneeoa}. The user of the prompt must decide whether to provide a different source, narrow the question, or leave the claim out.
+
+Finally, a prompt template should be treated as a versioned working aid. Official guidance differs across model families and changes over time, so a prompt tested on one configuration cannot be assumed to have identical behavior after a product update. The stable components are the clinician's task definition and independent acceptance test. OpenAI's and Anthropic's documentation can guide format and delimiting choices, while the original orthopedic study supplies a reminder that measurable correctness still has to be checked on the target task~\cite{openai2026prompt,openai2026reasoning,anthropic2026prompt,wang2024prompt}\chk.
+
+\begin{keytakeaways}
+  \item A prompt specifies a reviewable artifact, not clinical truth.
+  \item Source boundaries and missing-evidence labels expose failure points.
+  \item Orthopedic prompt rankings changed across model configurations.
+  \item A single successful prompt does not establish reliability.
+  \item Original-source checking remains a separate human step.
+\end{keytakeaways}

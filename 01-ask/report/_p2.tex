@@ -1,0 +1,274 @@
+\section{Prompt chaining: define the question, extract information, compare, critique, verify, and reach a human conclusion.}
+\label{sec:chain}
+
+\subsection{A sequence of bounded transformations}
+
+A single broad prompt can hide the path from a source to a recommendation. The six-stage sequence in Figure~\ref{fig:chain} instead makes each intermediate artifact inspectable: a clinician defines the question, an AI extracts from supplied material, an AI compares the extracts, an AI proposes a critique, the clinician verifies important claims, and the clinician states a conclusion. This is an instructional design from the approved plan, not a tested orthopedic intervention. Splitting work can expose an extraction error before it is repeated in a comparison, but it also introduces additional calls and possible context loss~\cite{openai2026accuracy,zhang2023snowball,liu2024lostmiddle}.
+
+\begin{definition}{Prompt chain}
+A sequence of constrained model requests in which an intermediate output becomes a reviewable input to the next request, with explicit source and human checkpoints.
+\end{definition}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.46cm]
+  \node[rr/accentbox,text width=0.72\linewidth,align=center] (q) {Clinician defines question and source boundary};
+  \node[rr/box,text width=0.72\linewidth,align=center,below=of q] (e) {AI extracts facts with source locations};
+  \node[rr/accentbox,text width=0.72\linewidth,align=center,below=of e] (g) {Human checks extraction before comparison};
+  \node[rr/box,text width=0.72\linewidth,align=center,below=of g] (c) {AI compares options and critiques gaps};
+  \node[rr/accentbox,text width=0.72\linewidth,align=center,below=of c] (v) {Clinician verifies against original sources};
+  \node[rr/box,text width=0.72\linewidth,align=center,below=of v] (d) {Clinician reaches and documents a conclusion};
+  \draw[rr/arrow] (q)--(e); \draw[rr/arrow] (e)--(g); \draw[rr/arrow] (g)--(c); \draw[rr/arrow] (c)--(v); \draw[rr/arrow] (v)--(d);
+\end{tikzpicture}
+\caption{The proposed chain leaves source and human checks visible before a conclusion is recorded. Conceptual diagram, not to scale. Adapted from~\cite{dhuliawala2023verification,openai2026accuracy,aaos2021kneeoa}.}
+\label{fig:chain}
+\end{figure}
+
+The key distinction is between an AI critique and external verification. A critique can suggest where a table may be incomplete. It cannot establish the content of a guideline that was not opened, or prove that a cited paper's methods support a clinical statement. A claim ledger can retain the generated sentence, purported source and location, actual source finding, verdict, and clinician correction. A ``source not accessible'' verdict remains unresolved. This workflow is a proposed control motivated by documented reference errors, not a measured patient-safety intervention~\cite{bhattacharyya2023fabricated,mccavitt2026hip}.
+
+\subsection{Evidence for independent checking and limits of chaining}
+
+Chain-of-Verification is a narrower research method than the six-stage orthopedic teaching sequence. The original authors generated an initial response, wrote verification questions, answered those questions independently of the draft, and revised. In their nonclinical Wikidata list task, few-shot precision for one Llama 65B setup rose from 0.17 to 0.36; in closed-book MultiSpanQA, F1 rose from 0.39 to 0.48 with a factored variant; long-form biography FactScore rose from 55.9 to 71.4 in another variant. Each figure belongs to its named task and configuration. The method reduced, but did not remove, errors and was not tested in orthopedic care~\cite{dhuliawala2023verification}. Table~\ref{tab:cove} keeps the evaluation conditions beside the numbers.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Chain-of-Verification improved selected nonclinical benchmark scores under specific variants, not an orthopedic safety endpoint. Adapted from~\cite{dhuliawala2023verification}.}
+\label{tab:cove}
+\begin{tabularx}{\linewidth}{@{}P{0.23\linewidth}P{0.24\linewidth}Y@{}}
+\toprule
+\textbf{Original task} & \textbf{Reported comparison} & \textbf{Interpretation boundary} \\
+\midrule
+Wikidata list generation & Precision 0.17 to 0.36 & Llama 65B few-shot setup, two-step variant. \\
+Closed-book MultiSpanQA & F1 0.39 to 0.48 & Factored verification variant. \\
+Long-form biographies & FactScore 55.9 to 71.4 & Factor-and-revise variant; general knowledge text. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+An original hallucination study found that models sometimes recognized their own earlier errors when separately queried, yet their explanations of those errors could add false claims. This shows why a model's self-approval is not equivalent to external evidence~\cite{zhang2023snowball}. Long-context experiments likewise found worse retrieval when relevant information was placed in the middle of some multi-document or key--value prompts. A chain should therefore carry concise, source-linked facts forward rather than assume that an expanding chat transcript preserves every critical detail~\cite{liu2024lostmiddle}. These findings are mechanism and workflow evidence from nonclinical settings. They identify risks to check, not a quantified orthopedic failure rate.
+
+\subsection{Worked source audit on a synthetic orthopedic question}
+
+Suppose a fictional resident is comparing the \emph{documented content} of an AAOS knee-osteoarthritis excerpt with a draft teaching note. The first request extracts target population, recommendation wording, strength, and location, writing ``not stated'' for a missing field. The next request constructs a side-by-side table only from those extracts. A critique request searches for mismatched wording, missing harms, or absent patient factors. The clinician finally opens the original guideline and decides which sentences in the teaching note need correction. The exercise deliberately does not choose a treatment for a patient~\cite{aaos2021kneeoa,aaos2026guidelines}\chk.
+
+Table~\ref{tab:errorchain} shows how a synthetic error would propagate if the source check were skipped. The table contains no measured model-performance rates. An extra model call can help a reviewer find a possible mismatch, but the check that resolves it is reading the actual publication~\cite{zhang2023snowball,aaos2021kneeoa}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{A synthetic extraction error can contaminate later stages until a reviewer checks the original source. Conceptual example adapted from~\cite{zhang2023snowball,aaos2021kneeoa}.}
+\label{tab:errorchain}
+\begin{tabularx}{\linewidth}{@{}P{0.22\linewidth}Y Y@{}}
+\toprule
+\textbf{Stage} & \textbf{Illustrative failure} & \textbf{Check} \\
+\midrule
+Extraction & A conditional sentence is copied without its qualifier. & Compare the extract with the cited guideline passage. \\
+Comparison & The shortened claim appears absolute beside another option. & Require source locations for each table cell. \\
+Critique & The model judges the absolute wording as coherent. & Ask what qualifiers are missing, then verify externally. \\
+Conclusion & The teaching note overstates evidence. & Clinician rewrites from the original wording and records uncertainty. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{What an auditable chain must retain}
+
+An intermediate answer becomes useful only if the next reader can reconstruct how it was obtained. In the proposed knee-osteoarthritis exercise, the extraction artifact should retain the source title, edition, passage location, exact wording, and the model's field assignment. The comparison artifact should point back to those extract rows rather than introduce a new unsourced statement. The critique can then mark a row as potentially incomplete, inconsistent, or outside scope without presenting its own assertion as established. The clinician's verification step records which original passage resolved the issue. This sequence is a reproducible teaching design built from the AAOS source hierarchy and published examples of citation error; it is not a studied clinical protocol~\cite{aaos2021kneeoa,aaos2026guidelines,mccavitt2026hip}\chk.
+
+The distinction between \emph{source location} and \emph{source support} matters throughout the chain. A page number attached to a sentence says where to look, but it does not prove that the page supports the generated interpretation. The reviewer must still examine the recommendation's target population, strength, and exceptions. A comparison can be syntactically symmetrical while being evidentially asymmetric: one option may have a guideline recommendation, another only a model inference, and a third no source at all. The output schema should keep those statuses separate rather than force every row into a falsely complete grid. The clinician can then decide whether a comparison is possible with the material at hand~\cite{aaos2021kneeoa,dagher2024guidelines}.
+
+There is also a cost to more steps. Every model transformation may drop a qualifier, change a denominator, or carry forward a fabricated citation. The nonclinical study of hallucination snowballing illustrates how a model can expand an initial mistake while explaining it. The long-context study shows that simply retaining the entire preceding conversation does not guarantee that relevant material remains salient. A practical chain should therefore pass a compact, source-linked ledger between steps and require a human check after the first extraction, where downstream contamination can be prevented. This is a reasoned control based on the observed mechanisms; its orthopedic outcome has not been measured~\cite{zhang2023snowball,liu2024lostmiddle}.
+
+The independent-check principle in Chain-of-Verification provides a useful comparison. Its verification questions were answered without conditioning on the initial generated answer, reducing the chance of merely repeating the first claim. Yet the published gains were on nonclinical benchmarks, and the final FactScore remained below perfect. In the orthopedic chain, independence should be stronger still: an external guideline or original paper supplies the factual check, and a clinician interprets it. Asking the same model to ``verify'' its own prior sentence may identify a candidate problem, but it cannot transform an inaccessible source into evidence~\cite{dhuliawala2023verification,openai2026truth}.
+
+The final record should show a conclusion proportionate to the evidence. If every consequential row is supported by the applicable source, the clinician may use the revised teaching note within its stated scope. If a row is unsupported or the source cannot be opened, the conclusion should describe the unresolved point and omit any stronger claim. This process makes uncertainty visible to a resident or colleague who later reviews the note. It does not allow the model to decide a real patient's treatment; that question lies beyond the synthetic exercise and requires direct clinical assessment and responsible human judgment~\cite{aaos2021hipfx,dagher2024guidelines}.
+
+\subsection{Failure modes at the handoffs}
+
+At the question-to-extraction handoff, the most common conceptual mistake is to leave the source boundary vague. If the prompt says only ``summarize the best treatment,'' the model can mix background knowledge, a remembered guideline, and the supplied excerpt without showing which sentence came from which source. A bounded extraction request instead asks for exact source locations and permits ``not stated.'' This does not guarantee obedience, but it creates a testable discrepancy when the model adds unsupported text. The AAOS knee-guideline example is especially useful because its target population and exclusions can be checked directly against the original publication~\cite{aaos2021kneeoa,openai2026accuracy}.
+
+At the extraction-to-comparison handoff, a wrong field can become a false basis for symmetry. Suppose one row records a recommendation's strength as ``strong'' when the guideline says otherwise. A later table can compare that row confidently with another option even if both option descriptions are grammatically clear. Wang and colleagues found that recommendation-strength classification changed across prompt and model configurations; thus, the strength field needs independent review before comparison, not only a final proofreading pass. The reviewer should also check that populations, outcomes, and time horizons are comparable before a table implies a like-for-like choice~\cite{wang2024prompt,aaos2021kneeoa}.
+
+At the comparison-to-critique handoff, a model may critique only what is already visible. It can flag a missing cell or contradictory wording, but it may not notice a clinical factor excluded from the supplied material. The Dagher vignette study identified errors involving severity and patient-specific factors even when recommendations often broadly aligned with guidelines. A critique prompt can therefore ask explicitly which relevant factors are absent, while the clinician decides whether the available source set is adequate. If essential context is missing, the conclusion should remain limited rather than silently treating the incomplete table as comprehensive~\cite{dagher2024guidelines}.
+
+At the critique-to-verification handoff, the main danger is mistaking an additional generated sentence for independent evidence. Chain-of-Verification reduced hallucinations in its tested nonclinical tasks by decoupling verification questions from the draft, but its results do not authorize a clinical ``verified'' label. The clinician must open the original source, confirm the cited passage, and test the exact assertion. If a source is inaccessible, the claim stays unresolved even if the model expresses high confidence. The reference studies in medicine show why this step cannot be skipped: publication titles and identifiers may be fabricated or inaccurately attached to a plausible answer~\cite{dhuliawala2023verification,bhattacharyya2023fabricated,mccavitt2026hip}.
+
+Finally, at verification-to-conclusion, a source-faithful extract may still be inapplicable to a specific clinical setting. A guideline recommendation's population, strength, and exceptions need interpretation by the responsible clinician. The proposed chain is therefore complete only when the human conclusion states what was supported, what remained uncertain, and what was outside the exercise's scope. This is a higher standard than a polished final paragraph, and it gives the next reviewer a traceable reason to accept, revise, or reject the draft~\cite{aaos2021hipfx,dagher2024guidelines}.
+
+\begin{keytakeaways}
+  \item The six-stage orthopedic chain is a proposed workflow.
+  \item Intermediate products need source links and review points.
+  \item Nonclinical verification gains do not establish clinical safety.
+  \item AI self-critique cannot replace original-source reading.
+  \item The clinician owns the conclusion and uncertainty.
+\end{keytakeaways}
+
+\section{Preserving clinical reasoning in resident education: think first, challenge AI, check evidence, and decide independently.}
+\label{sec:reasoning}
+
+\subsection{Separate the educational target from output polish}
+
+The proposed ``think first'' sequence asks a resident to record an initial rationale before seeing AI output, compare the differences, inspect original evidence, and explain a final decision to faculty. It is a pedagogical safeguard designed to keep reasoning observable. The complete sequence has not been evaluated in orthopedic residency. Its target is distinct from multiple-choice accuracy, writing style, confidence, or a clinical outcome~\cite{gan2024integrating,kumar2025writing,goh2024diagnostic}. Figure~\ref{fig:residentloop} depicts a supervised exercise, not an established efficacy pathway.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.48cm]
+  \node[rr/accentbox,text width=0.72\linewidth,align=center] (first) {Resident records initial features, alternatives, and uncertainty};
+  \node[rr/box,text width=0.72\linewidth,align=center,below=of first] (second) {AI provides a second opinion on a synthetic case};
+  \node[rr/box,text width=0.72\linewidth,align=center,below=of second] (compare) {Resident lists agreement, disagreement, and missing facts};
+  \node[rr/accentbox,text width=0.72\linewidth,align=center,below=of compare] (evidence) {Resident checks original evidence and revises rationale};
+  \node[rr/box,text width=0.72\linewidth,align=center,below=of evidence] (faculty) {Faculty reviews both rationales and the evidence trail};
+  \draw[rr/arrow] (first)--(second); \draw[rr/arrow] (second)--(compare); \draw[rr/arrow] (compare)--(evidence); \draw[rr/arrow] (evidence)--(faculty);
+\end{tikzpicture}
+\caption{A proposed resident exercise makes the before-and-after reasoning available for faculty review. Conceptual diagram, not to scale. Adapted from~\cite{mamede2012reflection,gan2024integrating,goh2024diagnostic}.}
+\label{fig:residentloop}
+\end{figure}
+
+Structured reflection has evidence in general medical education but is not the same intervention as adding an LLM. In one trial with 46 fourth-year students, delayed diagnostic accuracy after structured reflection was higher than after differential or immediate diagnosis on the reported measure (mean 0.66 versus 0.48 and 0.52). An earlier experiment among 36 internal-medicine residents found reflection improved accuracy on similar cases after an induced availability bias. Another randomized study showed reflection did not correct every induced error. These results motivate an explicit rationale and comparison step while leaving the orthopedic AI-learning effect unmeasured~\cite{mamede2012reflection,mamede2010availability,li2020availability}.
+
+\subsection{What orthopedic education studies do and do not establish}
+
+Gan and colleagues randomized 129 third-year undergraduates; 110 completed a two-week intervention. They reported an orthopedic examination difference with $P=.04$, while the model's separate question-answering evaluation yielded 742 correct answers among 1,051 questions, including 83/142 case-analysis items. The paper's inconsistent trial means warrant caution, and an examination is not a direct observation of independent patient-care reasoning~\cite{gan2024integrating}. Mendiratta and colleagues, using a different Orthopaedic In-Training Examination question set and model snapshot, reported 48.3\% overall success. The two test rates should not be averaged, because question difficulty, prompts, versions, and study designs differ~\cite{mendiratta2025oite,gan2024integrating}.
+
+Kumar and colleagues studied 36 orthopedic residents in a fixed-order, two-phase writing exercise. Scores for article structure, writing technique, and academic language improved during a later ChatGPT-assisted phase, but the reported differences in identifying research problems, knowledge of research types, and understanding methods were not statistically significant. Different article topics, practice over time, and the absence of a concurrent control limit causal claims. The measured benefit is closer to writing quality than to independent scientific reasoning~\cite{kumar2025writing}. Table~\ref{tab:educationendpoints} puts the endpoints side by side so a polished draft is not mistaken for better clinical judgment.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Orthopedic education studies use different learners and endpoints, and none tests the complete proposed think-first sequence. Adapted from~\cite{gan2024integrating,kumar2025writing,mendiratta2025oite}.}
+\label{tab:educationendpoints}
+\begin{tabularx}{\linewidth}{@{}P{0.21\linewidth}P{0.24\linewidth}Y@{}}
+\toprule
+\textbf{Study} & \textbf{Learner or system} & \textbf{What the endpoint supports} \\
+\midrule
+Gan et al. & Undergraduate student trial and separate model MCQs & Short-term test performance, not clinical decisions. \\
+Kumar et al. & 36 orthopedic residents in two writing phases & Writing rubric changes; fixed-order causal limit. \\
+Mendiratta et al. & Model on an in-training examination & Model question accuracy, not resident learning. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Physician-plus-AI results depend on workflow}
+
+General-medicine randomized vignette trials are relevant as cautions about transfer, not direct orthopedic evidence. In one diagnostic-reasoning trial with 50 physicians, the median expert-rubric score was 76\% with GPT-4 access and 74\% with conventional resources; the adjusted difference was 2 percentage points (95\% CI $-4$ to 8; $P=.60$). Providing access alone did not significantly improve the primary endpoint in that setting. An exploratory model-alone comparison scored higher than conventional-resource physicians, but that does not imply the clinician--model pair will automatically realize the model's standalone score~\cite{goh2024diagnostic}.
+
+In another trial of 92 generalist physicians on simulated management cases, GPT-4 assistance increased expert-rubric scores by an adjusted 6.5 percentage points (95\% CI 2.7 to 10.2; $P<.001$) while adding 119.3 seconds per case on average (95\% CI 17.4 to 221.2). Diagnosis and management are different tasks, and both trials used simulated cases. Together they show that workflow and endpoint matter, without proving a universal benefit or harm~\cite{goh2025management,goh2024diagnostic}. A later collaborative-workflow trial reported 85\% mean accuracy for AI-first, 82\% for AI-second-opinion, and 75\% for conventional resources, with no significant overall difference between the two AI timings ($P=.22$). It therefore does not establish clinician-first timing as clinically superior; the educational reason to record an initial answer is to make the learner's reasoning visible~\cite{everett2026teammate}.
+
+Erroneous suggestions can have measurable costs. In a non-orthopedic randomized vignette study of 44 physicians after AI-literacy training, the group receiving deliberately erroneous suggestions had mean diagnostic-reasoning accuracy 73.3\% versus 84.9\% for controls (adjusted difference $-14.0$ points, 95\% CI $-18.9$ to $-9.1$). This study does not measure the proposed resident sequence, but it supports testing whether learners challenge AI output instead of accepting a fluent suggestion~\cite{qazi2026bias}. The clinician-first exercise should therefore be evaluated on the quality of the initial and final rationale, not on text polish alone.
+
+\subsection{A faculty-observable learning protocol}
+
+The proposed exercise can be made precise enough to evaluate without claiming that it has already been validated. Before AI is shown, the resident records four components on a synthetic vignette: the salient facts, at least one plausible alternative explanation, a finding that would discriminate among alternatives, and a statement of uncertainty. The initial form is time-stamped and cannot be overwritten. After seeing an AI response, the resident marks each new suggestion as previously considered, genuinely new, unsupported by the provided facts, or contradicted by an original source. The final form states what changed and why. A faculty member reviews both forms and the cited evidence. This design is aligned with the documented benefit of structured reflection in some general-medical educational experiments, while its orthopedic AI-specific learning effect remains an open research question~\cite{mamede2012reflection,mamede2010availability,li2020availability}.
+
+Such a protocol needs more than a before-and-after score. One endpoint is \emph{reasoning visibility}: whether the resident named a discriminating finding and explained a change in judgment. Another is \emph{source fidelity}: whether the evidence actually supports the final claim. A third is \emph{resistance to erroneous suggestions}: whether the resident can reject a plausible but wrong AI statement. The Qazi vignette trial demonstrates why that last endpoint is worth measuring, although it used a different population and intervention. A fourth endpoint is \emph{knowledge retention} on a later assessment, which would be distinct from the immediate quality of the AI-assisted answer~\cite{qazi2026bias,gan2024integrating}. The report proposes these measures as a future evaluation design, not as published results.
+
+The distinction between a learner and a model taking the same examination is fundamental. Gan and colleagues measured both model MCQ performance and student outcomes, but the two scores answer different questions. Mendiratta and colleagues tested a model on another examination; its result describes that model and item set, not the resident's progress. Kumar and colleagues measured writing domains in a resident cohort, which is relevant to manuscript drafting but does not show a comparable gain in research-methods understanding. A teaching program should decide which skill it wants to improve before selecting a metric, then report the learner's unaided and assisted performance separately~\cite{gan2024integrating,mendiratta2025oite,kumar2025writing}.
+
+The physician trials also caution against a simple ``AI first'' or ``AI second'' rule for every task. In the diagnostic study, access to a model did not significantly improve the primary rubric score over conventional resources. In the management study, assistance improved its different expert rubric but increased time per case. Everett and colleagues found gains for two structured collaborative workflows, without a significant overall difference between their timing conditions. These trials are not orthopedic residency evaluations, but together they support a narrower inference: the workflow, task, and outcome must be specified before claiming a benefit. Recording a resident's initial rationale is justified pedagogically because it makes independent thought observable; it should not be advertised as the timing that clinical trials have proved safest~\cite{goh2024diagnostic,goh2025management,everett2026teammate}.
+
+Faculty feedback should end by separating the resident's contribution from the model's. The reviewer can identify sound initial reasoning, corrections made because of evidence, suggestions accepted without adequate support, and unresolved uncertainties. The final teaching artifact can show the verified answer and the reasoning trail, while any patient-specific decision remains a clinician's responsibility. This design is feasible as a supervised synthetic-case exercise precisely because it does not require sending identifiable patient records to a public model. A future study would still need to test whether the procedure improves independent reasoning after AI is removed~\cite{mamede2012reflection,qazi2026bias}.
+
+\subsection{How to interpret a future learning evaluation}
+
+If an orthopedic training program later evaluates a think-first exercise, its comparison should reflect the question the program actually cares about. A higher score on a quiz immediately after AI use might indicate that the tool supplied answers; it would not demonstrate independent reasoning. A delayed test without AI, blinded faculty assessment of initial and final rationales, or an error-detection exercise would address different aspects of learning. Gan and colleagues' undergraduate test and Kumar and colleagues' writing rubric show why endpoint labels are essential: both are educational results, but neither directly measures the full resident reasoning sequence proposed here~\cite{gan2024integrating,kumar2025writing}. The report does not claim one future design is uniquely correct; it identifies the outcomes that a claim would need to measure.
+
+The intervention should also be specified. ``Used AI'' could mean reading an answer before thinking, asking for a critique after writing a rationale, having the model draft a complete case presentation, or checking a cited guideline sentence. The Goh diagnostic and management trials used different tasks and endpoints and reached different primary results. Everett and colleagues compared structured timing workflows, but did not establish a significant difference between their two AI conditions. A future orthopedic study should record when the resident saw the AI output, what the model was allowed to read, what other resources were available, and whether faculty feedback occurred. Without those details, any improvement is hard to attribute to the think-first design~\cite{goh2024diagnostic,goh2025management,everett2026teammate}.
+
+Error exposure is another design choice. A learning system that always supplies a correct AI answer may not test whether a resident notices an unsupported suggestion. The Qazi experiment deliberately varied suggestion correctness and found worse diagnostic reasoning in the erroneous-suggestion condition despite AI-literacy training. That does not prove the same effect in orthopedics, but it shows why a future evaluation could include carefully designed synthetic errors and a clear faculty debrief. The outcome would be the resident's detection and explanation, not merely agreement with the model~\cite{qazi2026bias}. No real patient should be placed in an instructional error experiment.
+
+Finally, any study should separate immediate assistance from transfer after assistance is removed. A resident may produce a better report with AI while learning little about how to justify the conclusion independently. Conversely, a learner might spend longer on a supervised audit and improve the quality of explanation without a higher immediate speed score. The existing physician and resident studies already show that performance, time, and reasoning are distinct. An honest evaluation would report each measured endpoint and its uncertainty, then limit its conclusion to that endpoint and population~\cite{goh2025management,kumar2025writing,gan2024integrating}.
+
+\begin{keytakeaways}
+  \item Think-first is a teaching safeguard with untested orthopedic outcomes.
+  \item MCQ score, writing quality, and reasoning are different endpoints.
+  \item Tool access alone did not improve one diagnostic trial's primary score.
+  \item Workflow design changed results in later vignette trials.
+  \item Residents should explain and test disagreements with AI.
+\end{keytakeaways}
+
+\section{AI output as a starting point rather than a source: locate important claims and check original guidelines and papers.}
+\label{sec:audit}
+
+\subsection{Claim classification and a two-part citation check}
+
+An AI answer can contain definitions, numerical observations, causal interpretations, recommendations, and bibliographic claims in adjacent sentences. Each needs a different test. For a guideline summary, the reviewer records issuing body, edition and date, target population, exact recommendation and strength, exceptions, and location in the source. For a paper, the reviewer first confirms that title, authors, year, and DOI or PMID identify a real publication; then reads the methods and results to decide whether the publication supports the \emph{exact generated claim}. A real reference can still be irrelevant or overinterpreted~\cite{aaos2021hipfx,bhattacharyya2023fabricated,mccavitt2026hip}. Figure~\ref{fig:citationflow} expresses the two-part test.
+
+\begin{definition}{Verified citation}
+A publication whose identity has been confirmed and whose original content supports the specific sentence for which it is cited, within its population, design, and outcome limits.
+\end{definition}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=0.48cm]
+  \node[rr/box,text width=0.72\linewidth,align=center] (c) {Generated claim and purported citation};
+  \node[rr/box,text width=0.72\linewidth,align=center,below=of c] (i) {Check publication identity: title, authors, DOI or PMID};
+  \node[rr/accentbox,text width=0.72\linewidth,align=center,below=of i] (m) {Read original methods, population, outcomes, and results};
+  \node[rr/box,text width=0.72\linewidth,align=center,below=of m] (s) {Does the source support this exact sentence?};
+  \node[rr/accentbox,text width=0.72\linewidth,align=center,below=of s] (v) {Retain, qualify, correct, remove, or mark unresolved};
+  \draw[rr/arrow] (c)--(i); \draw[rr/arrow] (i)--(m); \draw[rr/arrow] (m)--(s); \draw[rr/arrow] (s)--(v);
+\end{tikzpicture}
+\caption{A citation is useful only after both bibliographic identity and support for the exact claim are checked. Conceptual diagram, not to scale. Adapted from~\cite{bhattacharyya2023fabricated,mccavitt2026hip,aaos2021hipfx}.}
+\label{fig:citationflow}
+\end{figure}
+
+The audit verdicts can be \emph{supported}, \emph{partly supported}, \emph{contradicted}, \emph{no source found}, or \emph{source inaccessible}. A contradicted or source-less claim should be removed or corrected; an inaccessible source cannot be stamped ``verified.'' Table~\ref{tab:claimaudit} supplies synthetic teaching examples. It is an illustration of the procedure, not a measurement of a model or patient.
+
+\begin{table}[htbp]
+\centering\small
+\caption{A synthetic claim ledger preserves the reason for each verdict and the required human action. Conceptual examples adapted from~\cite{aaos2021hipfx,bhattacharyya2023fabricated}.}
+\label{tab:claimaudit}
+\begin{tabularx}{\linewidth}{@{}P{0.27\linewidth}P{0.23\linewidth}Y@{}}
+\toprule
+\textbf{Illustrative generated claim} & \textbf{Audit verdict} & \textbf{Clinician action} \\
+\midrule
+``This guideline addresses older adults with hip fracture.'' & Supported only if the cited edition states that population. & Record the exact document and passage. \\
+``The guideline requires one operation for every patient.'' & Overstrong or contradicted when the source allows judgment. & Replace with source-faithful wording and exceptions. \\
+``A study proves improved patient outcomes.'' & Unresolved if only an output-rating abstract was read. & Obtain original methods/results or omit the outcome claim. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Original evidence of fabricated and inaccurate references}
+
+The reference problem has been directly measured. Bhattacharyya and colleagues asked an early ChatGPT-3.5 configuration to produce 30 short medical papers, then checked 115 generated references. Their Results categorized 47\% as fabricated, 46\% as real but inaccurate, and 7\% as fully authentic and accurate. Gravel and colleagues evaluated medical-question outputs from an early 2023 configuration and found 41 of 59 assessed references (69\%) fabricated. Those studies demonstrate a real failure mode in their prompts and versions, not a current universal fabrication rate~\cite{bhattacharyya2023fabricated,gravel2023fake}. Table~\ref{tab:refstudies} retains their denominators and keeps the orthopedic study separate.
+
+McCavitt and colleagues studied ChatGPT-4o mini against 19 AAOS hip-fracture recommendations using general, patient, and physician prompt wording. Four graders produced 228 advice responses and 228 reference requests. In the reported results, 76.3\% of advice responses aligned with the guideline and 88.2\% were rated excellent for clarity. Yet among 2,556 generated citations, only 1.1\% overlapped with AAOS guideline references and 7.9\% were fabricated; 91.0\% of PubMed-indexed citations had incorrect PMIDs. Agreement fell from 112/132 for strong recommendations to 20/36 for limited-strength ones. This precise task shows why clear wording, broad recommendation alignment, and dependable sourcing cannot be treated as the same property~\cite{mccavitt2026hip,aaos2021hipfx}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Fabrication and miscitation rates came from different model snapshots and reference checks, and should not be pooled. Adapted from~\cite{bhattacharyya2023fabricated,gravel2023fake,mccavitt2026hip}.}
+\label{tab:refstudies}
+\begin{tabularx}{\linewidth}{@{}P{0.21\linewidth}P{0.28\linewidth}Y@{}}
+\toprule
+\textbf{Study} & \textbf{Reference set} & \textbf{Reported finding} \\
+\midrule
+Bhattacharyya et al. & 115 generated medical references & 47\% fabricated; 46\% real but inaccurate; 7\% fully accurate. \\
+Gravel et al. & 59 evaluated references from medical answers & 41/59 fabricated under the study's review procedure. \\
+McCavitt et al. & 2,556 citations from AAOS hip-fracture prompts & 7.9\% fabricated; 1.1\% overlapped with CPG references. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Guidelines, applicability, and a synthetic audit}
+
+Guideline verification goes beyond checking a title. The surgeon should locate the issuing body's original edition, establish which population it covers, distinguish the recommendation's wording and strength, and check any exclusions or exceptions. The AAOS guideline index is a dated starting point for finding a document, while an individual guideline supplies its actual content. AAOS expressly cautions that clinical guidelines do not replace independent judgment~\cite{aaos2026guidelines,aaos2021hipfx}\chk. In the earlier 100-vignette study, the model's agreement with guideline references was 90/100 while agreement with treating plans was 78/100; an apparently high agreement number still left clinically important discordant cases. Conversely, a discrepancy with one attending does not automatically prove an error if a broad guideline permits several reasonable approaches~\cite{dagher2024guidelines}.
+
+As a synthetic teaching audit, suppose an AI note asserts, ``The AAOS hip-fracture guideline requires the same operation in every older adult.'' The reviewer labels the sentence a recommendation claim, opens the original guideline, records the exact population and recommendation, and checks whether the statement erases conditions or choices. The corrected note must reflect the source rather than an invented universal rule. The exercise intentionally does not choose an operation. A parallel paper audit checks whether a real DOI supports the note's population and outcome; merely finding the DOI does not complete the check~\cite{aaos2021hipfx,mccavitt2026hip}.
+
+Current product guidance also warns that plausible AI text can include fabricated studies and references. That statement is a product limitation, not evidence that every answer fails. The practical response is a visible claim ledger, a source that can be opened, and a clinician willing to leave a claim unresolved when evidence is missing~\cite{openai2026truth}\chk.
+
+\subsection{A reproducible claim-audit procedure}
+
+The first audit pass separates claims by type. A numerical claim needs a denominator, measure, and setting. A recommendation needs the issuing body, edition, target population, strength, and exceptions. A bibliographic claim needs identity checks; a causal claim needs a study design capable of supporting the inference. The reviewer should mark which words in the generated sentence exceed the source. Words such as ``all,'' ``always,'' ``requires,'' and ``proves'' can turn a conditional study finding into an unsupported universal statement. This is not a rule that those words are inherently wrong; it is a prompt to inspect the original methods and recommendation language~\cite{aaos2021hipfx,dagher2024guidelines,mccavitt2026hip}.
+
+The second pass verifies identity. The reviewer opens the original publisher, indexing, or issuing-body record and checks title, author list, year, DOI or PMID, and document version. A citation that leads to a real paper is only halfway verified. Bhattacharyya and colleagues distinguished fabricated references from real references with inaccurate details, and McCavitt and colleagues found many incorrect PMIDs among citations that otherwise resembled legitimate literature. That distinction matters: a bibliography can look plausible and still send the reader to the wrong publication or an unrelated guideline edition~\cite{bhattacharyya2023fabricated,mccavitt2026hip}. If the source cannot be opened, its content is not confirmed by the generated summary.
+
+The third pass asks whether the source supports the precise sentence. A paper may study output readability, while the draft claims better patient understanding. A vignette study may measure guideline alignment, while the draft claims improved real-world care. A student examination may show an immediate test-score difference, while the draft claims preserved clinical reasoning. In each example, the study's endpoint is narrower than the generated inference. The orthopedic patient-information, vignette, and education studies provide concrete examples of those boundaries~\cite{nassar2026blinded,dagher2024guidelines,gan2024integrating}. The clinician can revise the sentence to name the measured endpoint and its conditions, or remove it.
+
+The fourth pass records the result. A compact ledger contains claim, purported source, verified identity, relevant source passage, population or denominator, verdict, correction, and reviewer. The categories in Table~\ref{tab:claimaudit} allow more than a binary correct/incorrect label: a partly supported statement may need a qualifier; a contradicted one needs correction or removal; an inaccessible source stays unresolved. Keeping the ledger lets another clinician or coauthor reproduce the decision. The procedure is a proposed operational aid informed by published citation-error studies, not itself a clinical validation study~\cite{gravel2023fake,bhattacharyya2023fabricated,mccavitt2026hip}.
+
+For a guideline, the final question is applicability. The AAOS hip-fracture guideline's official title identifies older adults, but the actual recommendation and its strength must be read in the document; the guideline also cautions against treating its statements as a fixed protocol. A generated summary can correctly name the guideline and still overstate a conditional recommendation or miss a relevant exception. Dagher and colleagues' vignette result shows that agreement with selected guideline references did not eliminate disagreements involving patient factors. The clinician should therefore separate \emph{what the guideline says} from \emph{how it applies to this case}, and the latter cannot be outsourced to a generic response~\cite{aaos2021hipfx,dagher2024guidelines}.
+
+As a reproducible resident exercise, an instructor can prepare a synthetic paragraph with three claims: one faithfully supported by an AAOS passage, one paired with a real but irrelevant citation, and one for which the original source is unavailable. The resident should produce three different verdicts and explain each. Success is not simply spotting a fake reference; it is recognizing that source existence, source relevance, and clinical interpretation are separate decisions. The exercise uses no actual patient details and should be reported as a teaching example unless its own learning outcomes are later measured~\cite{aaos2021hipfx,bhattacharyya2023fabricated,mccavitt2026hip}.
+
+\begin{keytakeaways}
+  \item A plausible answer is a draft claim, not evidence.
+  \item Verify publication identity and support for the exact sentence.
+  \item Guideline population, strength, edition, and exceptions matter.
+  \item Orthopedic evidence shows clarity can coexist with miscitation.
+  \item Clinical interpretation remains the clinician's responsibility.
+\end{keytakeaways}

@@ -1,0 +1,110 @@
+% Report -- Developing and Evaluating Clinical Orthopedic AI
+% Compile:  latexmk -xelatex main.tex      (clean: latexmk -c)
+\documentclass[a4paper,12pt]{article}
+\usepackage[english]{../../_shared/latex/rr}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{decorations.pathreplacing}
+
+\rrsetshorttitle{Clinical Orthopedic AI}
+\rrsetauthor{}
+\rrsetorg{}
+\rrsetaccessdate{8 November 2026}
+
+% ---------------------------------------------------------------------------
+% Local helpers
+% ---------------------------------------------------------------------------
+\newcommand{\chk}{\space(verified Nov 2026)}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ra}{\,$\rightarrow$\,}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+
+\rrtitle{Level 6 — DEVELOP}{Developing and Evaluating Clinical Orthopedic AI}{}
+
+\begin{abstract}
+Clinical orthopedic AI should be developed from a specified decision and tested in the people, images, and workflow where its output would be used. This report examines seven connected tasks: choosing orthopedic imaging and movement applications, constructing data and reference standards, evaluating failure beyond overall accuracy, measuring clinician-plus-AI performance, assessing multimodal foundation models, and defining the surgeon's role in development. Original fracture, osteoarthritis, implant, alignment, gait, and rehabilitation studies show that useful measurement or retrospective diagnostic performance is possible, but each result depends on its population, reference, threshold, and acquisition conditions. External tests and subgroup analyses reveal weaknesses that a single accuracy or area-under-the-curve value can hide. Reader studies and live reporting studies show different effects on sensitivity, specificity, and time; none of the cited results alone demonstrates better patient outcomes across settings. Multimodal inputs can add information but can also introduce temporal leakage and workflow shortcuts. MedGemma, MedSAM-family projects, and Thai medical-language models are research or developer starting points whose names, intended uses, and orthopedic evidence must be distinguished. A surgeon contributes most by defining the clinical target, reference standard, consequential errors, human interaction, and outcome worth improving. The resulting evidence pathway runs from a clinical need through representative data, independent evaluation, human-team testing, and monitored use. All worked cases are synthetic, and no model in this report is endorsed for clinical deployment.
+\end{abstract}
+\rrkeywords{orthopedic artificial intelligence, medical imaging, clinical validation, dataset shift, multimodal models, human--AI teams}
+
+\clearpage
+{\small\tableofcontents}
+\clearpage
+
+\section{Introduction}
+\label{sec:introduction}
+
+The sixth level of the AI ladder concerns a clinical problem for which an existing tool may not fit. It does not follow that a surgeon should begin by training a model. A useful first statement names the eligible patient, the information available at a specific time, the decision to be changed, and the error that matters. The same radiograph can support different tasks: fracture presence, a location mark, an implant identity, or an alignment angle. A high score on one task does not establish performance on another~\cite{oudenijhuis2025radius,erne2022alignment,patel2021implants}. The purpose of this report is to make those task distinctions operational and to trace the evidence needed before clinical use.
+
+\subsection{Learning objectives and research questions}
+
+After reading, the reader should be able to:
+\begin{enumerate}
+\item Distinguish detection, grading, localization, segmentation, measurement, monitoring, and planning by their output and reference standard.
+\item Specify the unit of analysis, eligible population, annotation process, and independent partitions for an orthopedic dataset.
+\item Interpret sensitivity, specificity, predictive values, calibration, subgroup results, and no-output cases under a stated threshold.
+\item Separate model-only, clinician-only, and clinician-with-AI evidence from patient outcome evidence.
+\item Identify what current multimodal and medical foundation-model sources establish, and what orthopedic validation remains necessary.
+\item State the surgeon's decision-making role alongside statistical, engineering, patient, and institutional responsibilities.
+\end{enumerate}
+
+\subsection{Audience and relation to orthopedic work}
+
+The report addresses orthopedic surgeons and technical collaborators who are new to clinical AI development. It follows two recurring synthetic examples: an emergency wrist-radiograph fracture aid and a post-arthroplasty movement-monitoring study. The imaging example exposes the difference between a model's detection score and a changed clinical decision. The movement example separates agreement with a reference measurement from recovery benefit. Both demand clinician-defined endpoints and source-image review; neither is an approved local protocol or patient-specific recommendation~\cite{oudenijhuis2025radius,ghaffari2025gait,imdrf2025gmlp}.
+
+\subsection{Scope and conventions}
+
+Original studies and official guidance provide the factual basis. Every performance figure in the text belongs to the cited study's population, acquisition, reference standard, and test design. The marker \chk\ denotes time-sensitive model, publication, or guidance facts checked against an accessible source on 8 November 2026; it is not a promise about future status. All invented cases, sample tables, and calculations are explicitly synthetic. The report does not use identifiable patient information, provide a diagnostic recommendation, determine Thai regulatory clearance, or claim that retrospective performance alone establishes patient benefit. Privacy and legal governance are addressed in the separate Responsible AI report~\cite{imdrf2025gmlp,vasey2022decide,google2026medgemmacard}.
+
+\subsection{The evidence path}
+
+Clinical AI development has several distinct evidentiary transitions. A model can first demonstrate that a measurement or classification matches a chosen reference on held-out data. It can then be tested on patients, scanners, views, and institutions outside development. A reader study asks what happens when a clinician sees its output. A live workflow study asks whether the result arrives at the right time, changes an action, and produces additional work or error. A patient-outcome study finally measures consequences that matter to patients. These are progressively different questions, not interchangeable names for validation~\cite{imdrf2025gmlp,anderson2023fracture,oppenheimer2023prospective,prucker2026crossover,vasey2022decide}.
+
+The seven sections follow this sequence. The first two map plausible tasks and the available original evidence. Sections three and four show how dataset origin, labels, partitions, metrics, and shifts determine what a result means. Section five tests the human team. Section six assesses multimodal and named foundation-model claims. Section seven turns the accumulated evidence into a practical build, evaluate, or defer decision. The final decision remains a multidisciplinary clinical and institutional one; the evidence map supports it but does not replace it~\cite{imdrf2025gmlp,tejani2024claim,sounderajah2025stard}.
+
+\begin{keytakeaways}
+\item Begin with the clinical decision and its error costs.
+\item Tie every model score to a reference, population, threshold, and setting.
+\item External performance, human use, and patient benefit are different tests.
+\item Synthetic examples explain methods without asserting clinical effectiveness.
+\end{keytakeaways}
+
+\input{_p1}
+\input{_p2}
+\input{_p3}
+
+\section{Summary}
+\label{sec:summary}
+
+Orthopedic imaging tasks differ in what they return and what a clinician can do with the result. Original fracture, knee-grading, implant, and alignment studies report useful but setting-bound component performance. Detection, localization, segmentation, and measurement must be evaluated separately, including difficult cases and instances where no output is produced~\cite{oudenijhuis2025radius,vaattovaara2025knee,patel2021implants,erne2022alignment}.
+
+Camera, smartphone, and wearable studies can establish measurement agreement or association with recovery. They do not automatically show that a monitoring alert improves rehabilitation. The available intervention studies include bundled, non-AI-specific programs with mixed outcomes, reinforcing the need to test the entire care pathway~\cite{willi2026shoulder,ghaffari2025gait,mehta2020remote,jung2025wearable}.
+
+Representative data, documented reference standards, patient-level partitions, and independent test sets determine whether an apparently strong model result is interpretable. Aggregate accuracy can conceal poor performance in mild osteoarthritis, certain fracture anatomies, shifted image orientations, or low-prevalence risk settings. Predictive values and calibration matter when alerts would prompt action~\cite{tejani2024claim,vaattovaara2025knee,ruitenbeek2026multinational,lenskjold2024bias,benarie2026cutout}.
+
+The human-team studies show both improvement and limits. Aided readers gained sensitivity in some controlled or live sequences, while one high-baseline crossover found faster reading without a significant AUC gain. Neither model-only accuracy nor reader time is a patient outcome. Prospective assessment should capture overrides, false alerts, workload, downstream testing, and the consequences of missed cases~\cite{anderson2023fracture,oppenheimer2023prospective,prucker2026crossover,vasey2022decide}.
+
+Medical foundation and segmentation models offer development tools, not a shortcut past task-specific validation. Their versions, inputs, intended uses, and limitations must be stated precisely. The original plan's “Medical ThaiLLM” label is not a unique version identifier, so a specific product or performance claim remains unresolved~\cite{google2026medgemmacard,ma2025medsam2,zhu2024medicalsam2,liu2025medsam3,bdi2026thaillm,thaillm2026medicalcard}.\chk
+
+The surgeon's central role is to define an important decision, design clinically meaningful labels and failure review, assess the clinician-plus-AI pathway, and judge whether an existing tool, a research build, or a simpler workflow change best addresses the need. Data science, engineering, governance, and patient perspectives remain essential at their respective decision gates~\cite{imdrf2025gmlp,novak2026samurai}.
+
+\begin{keytakeaways}
+\item Build only for a specified clinical decision and testable outcome.
+\item Validate data, model, clinician interaction, and patient effect separately.
+\item Report error directions, missing outputs, subgroups, and workload.
+\item Treat foundation models as starting points requiring local evidence.
+\item Keep multidisciplinary review and monitoring ownership explicit.
+\end{keytakeaways}
+
+\begingroup
+\let\rrsavedv\v
+\let\rrsavedr\r
+\renewcommand{\v}[1]{{\ttfamily\rrsavedv{#1}}}
+\renewcommand{\r}[1]{{\ttfamily\rrsavedr{#1}}}
+\bibliography{refs}
+\endgroup
+
+\end{document}
