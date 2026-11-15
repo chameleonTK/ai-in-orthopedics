@@ -1,0 +1,19 @@
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1mm,y=1mm]
+\fill[slprimary!4] (9,64) .. controls (24,76) and (48,70) .. (63,65) .. controls (83,57) and (113,73) .. (151,64) -- (151,20) .. controls (124,12) and (106,22) .. (80,19) .. controls (53,16) and (27,12) .. (9,23) -- cycle;
+\draw[slprimary!12,line width=.6pt] (13,22) .. controls (51,12) and (111,12) .. (147,22);
+\foreach \x in {137,141,145,149}{\foreach \y in {66,70,74}{\fill[slprimary!20] (\x,\y) circle[radius=.45mm];}}
+\filldraw[fill=slprimary!3,draw=slprimary!25,rounded corners=2pt] (13.0,46) rectangle (55.0,69);
+\node at (34.0,60) {\includegraphics[width=26mm,height=12mm,keepaspectratio]{assets/logos/medgemma-slide.png}};
+\node[text width=39mm,align=center,text=slaccent,font=\fontsize{11}{12}\selectfont\bfseries] at (34.0,49) {MedGemma};
+\filldraw[fill=slprimary!3,draw=slprimary!25,rounded corners=2pt] (59.0,46) rectangle (101.0,69);
+\node[text width=39mm,align=center,text=slaccent,font=\fontsize{14}{16}\selectfont\bfseries] at (80.0,57.5) {Medical SAM 2};
+\filldraw[fill=slprimary!3,draw=slprimary!25,rounded corners=2pt] (105.0,46) rectangle (147.0,69);
+\node[text width=39mm,align=center,text=slaccent,font=\fontsize{14}{16}\selectfont\bfseries] at (126.0,57.5) {MedSAM3};
+\filldraw[fill=slprimary!3,draw=slprimary!25,rounded corners=2pt] (13.0,20) rectangle (55.0,43);
+\node at (34.0,31.5) {\includegraphics[width=26mm,height=12mm,keepaspectratio]{assets/logos/thaillm-slide.png}};
+\filldraw[fill=slprimary!3,draw=slprimary!25,rounded corners=2pt] (59.0,20) rectangle (101.0,43);
+\node[text width=39mm,align=center,text=slaccent,font=\fontsize{14}{16}\selectfont\bfseries] at (80.0,31.5) {\href{https://github.com/skhoha/SKELEX}{SKELEX}};
+\filldraw[fill=slprimary!3,draw=slprimary!25,rounded corners=2pt] (105.0,20) rectangle (147.0,43);
+\node[text width=39mm,align=center,text=slaccent,font=\fontsize{14}{16}\selectfont\bfseries] at (126.0,31.5) {\href{https://developers.google.com/health-ai-developer-foundations/medsiglip/model-card}{MedSigLIP}};
+\node[anchor=west,text=slmuted,font=\fontsize{8}{10}\selectfont] at (10,16) {Gemma / ThaiLLM family marks; other models use exact text names.};
+\end{tikzpicture}

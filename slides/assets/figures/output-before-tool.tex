@@ -1,0 +1,45 @@
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1mm,y=1mm]
+  \fill[slprimary,rounded corners=4mm] (51,59) rectangle (109,67);
+  \node[text=white,font=\fontsize{12}{14}\selectfont\bfseries] at (80,63) {What is the problem?};
+  \draw[slprimary!55,line width=1pt] (80,59)--(80,53) (19.5,53)--(140.5,53);
+  \foreach \x/\label/\mode/\shade/\ink/\icon in {
+    6/{I struggle to write\\a clear abstract}/{ASK / INTEGRATE}/10/slprimary/1,
+    36.25/{I am unsure which\\treatment is best}/RESEARCH/16/slprimary/2,
+    66.5/{I spend too long\\compiling data}/AUTOMATE/23/slprimary/3,
+    96.75/{Our follow-up data\\are hard to collect}/PROTOTYPE/32/slprimary/4,
+    127/{I struggle to spot\\subtle X-ray findings}/DEVELOP/100/white/5}{
+    \draw[slprimary!55,line width=1pt] (\x+13.5,53)--(\x+13.5,50);
+    \fill[slprimary] (\x+13.5,53) circle[radius=.45mm];
+    \filldraw[fill=white,draw=slprimary!12,rounded corners=2.4mm,line width=.5pt] (\x,22) rectangle (\x+27,50);
+    \fill[slprimary!8] (\x+13.5,44) circle[radius=3.8mm];
+    \begin{scope}[shift={(\x+13.5,44)},draw=slprimary,line width=.8pt,line cap=round,line join=round]
+      \ifnum\icon=1
+        \draw (-1.4,-2) rectangle (1.4,2);
+        \foreach \y in {-1,0,1}{\draw (-.8,\y)--(.8,\y);}
+      \fi
+      \ifnum\icon=2
+        \draw (-.5,.5) circle[radius=1.45mm]; \draw (.6,-.6)--(2.2,-2.2);
+      \fi
+      \ifnum\icon=3
+        \draw (-2.1,-1.6) rectangle (2.1,1.1);
+        \draw (-2.1,1.1)--(-1.1,2)--(.4,2)--(1,1.1);
+      \fi
+      \ifnum\icon=4
+        \draw (-1.2,1.7)--(-2.6,0)--(-1.2,-1.7) (1.2,1.7)--(2.6,0)--(1.2,-1.7) (.6,2)--(-.6,-2);
+      \fi
+      \ifnum\icon=5
+        \draw (0,2.2)--(2.1,1.1)--(2.1,-1.1)--(0,-2.2)--(-2.1,-1.1)--(-2.1,1.1)--cycle;
+        \draw (-2.1,1.1)--(0,0)--(2.1,1.1) (0,0)--(0,-2.2);
+      \fi
+    \end{scope}
+    \node[anchor=north west,inner sep=0,text width=24mm,align=left,text=slaccent,font=\fontsize{7}{9}\selectfont\bfseries]
+      at (\x+1.5,37.8) {\label};
+    \fill[slprimary!\shade,rounded corners=2.5mm] (\x+2,24.5) rectangle (\x+25,29.8);
+    \node[text=\ink,font=\fontsize{8.3}{10}\selectfont\bfseries] at (\x+13.5,27.15) {\mode};
+  }
+  \filldraw[fill=white,draw=slprimary!12,rounded corners=2.3mm,line width=.5pt] (6,11.5) rectangle (154,20.5);
+  \node[anchor=west,text=sltake,font=\fontsize{8.5}{10}\selectfont\bfseries] (lower-consequence) at (8,16) {LOWER CONSEQUENCE};
+  \node[anchor=east,text=red!65!black,font=\fontsize{8.5}{10}\selectfont\bfseries] (higher-consequence) at (152,16) {HIGHER CONSEQUENCE};
+  \draw[slprimary!45,line width=1.2pt,-{Stealth[length=2mm]}] ([xshift=1mm]lower-consequence.east)--([xshift=-1mm]higher-consequence.west);
+  \node[fill=white,inner xsep=2mm,text=slaccent,font=\fontsize{9}{11}\selectfont\bfseries] at (80,16) {ESCALATE REVIEW AS RISK INCREASES};
+\end{tikzpicture}

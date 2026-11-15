@@ -161,7 +161,7 @@
 \newcommand{\slsetlevel}[1]{\gdef\slcurrentlevel{#1}}
 \newcommand{\slprogress}{%
   \foreach \n/\lab [evaluate=\n as \x using {12+(\n-1)*19.8}] in
-    {1/ASK,2/INTEGRATE,3/RESEARCH,4/AUTOMATE,5/PROTOTYPE,6/DEVELOP,7/SAFE AI}{%
+    {1/ASK,2/INTEGRATE,3/RESEARCH,4/AUTOMATE,5/PROTOTYPE,6/DEVELOP,7/RESPONSIBLE AI}{%
     \ifnum\n=\slcurrentlevel
       \fill[slprimary] (\x,3.7) circle[radius=1.65mm];
       \node[anchor=west,text=slaccent,font=\fontsize{6}{7}\selectfont\bfseries] at (\x+3,3.7) {\lab};
@@ -193,7 +193,7 @@
     \node[anchor=north west,text=slmuted,font=\fontsize{9}{11}\selectfont] at (12,31) {#4};
     \node[anchor=west,text=slprimary,font=\fontsize{8}{10}\selectfont\bfseries] at (12,24) {THE 6 + 1 JOURNEY};
     \foreach \n/\lab [evaluate=\n as \x using {12+(\n-1)*20.9}] in
-      {1/ASK,2/INTEGRATE,3/RESEARCH,4/AUTOMATE,5/PROTOTYPE,6/DEVELOP,7/SAFE AI}{%
+      {1/ASK,2/INTEGRATE,3/RESEARCH,4/AUTOMATE,5/PROTOTYPE,6/DEVELOP,7/RESPONSIBLE AI}{%
       \fill[slprimary] (\x,17.5) circle[radius=2mm];
       \node[text=white,font=\fontsize{7}{8}\selectfont\bfseries] at (\x,17.5) {\n};
       \node[anchor=north,text=slaccent,font=\fontsize{6.5}{8}\selectfont\bfseries] at (\x,12.7) {\lab};
@@ -221,7 +221,7 @@
 \section{00 / Journey}
 \begin{frame}[plain]
 \slcover{PRACTICAL AI FOR ORTHOPEDIC SURGEONS}{Six steps + one safety rail}{แนวทางการประยุกต์ใช้ปัญญาประดิษฐ์ (AI) สำหรับศัลยแพทย์ออร์โธปิดิกส์ในเชิงปฏิบัติ}{A practical map from everyday assistance to clinical AI development}
-\note{Cover pattern. Seven checkpoints introduce the talk: ASK, INTEGRATE, RESEARCH, AUTOMATE, PROTOTYPE, DEVELOP and SAFE AI. The seventh is a safety rail that applies at every level.}
+\note{Cover pattern. Seven checkpoints introduce the talk: ASK, INTEGRATE, RESEARCH, AUTOMATE, PROTOTYPE, DEVELOP and RESPONSIBLE AI. The seventh is a safety rail that applies at every level.}
 \end{frame}
 
 \slsetlevel{1}\section{01 / ASK}

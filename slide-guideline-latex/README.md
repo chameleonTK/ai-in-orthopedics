@@ -39,6 +39,6 @@ Overleaf: Compiler = XeLaTeX, Main document = main.tex. Upload `main.tex` and `a
 
 ## Seven-checkpoint story
 
-The cover shows ASK, INTEGRATE, RESEARCH, AUTOMATE, PROTOTYPE, DEVELOP, and SAFE AI. Each content page uses the footer tracker. Set the active checkpoint immediately before a numbered section with `\slsetlevel{1}` through `\slsetlevel{7}`; then use the matching `\section{NN / title}`. The seventh checkpoint represents Responsible AI across all six practical levels.
+The cover shows ASK, INTEGRATE, RESEARCH, AUTOMATE, PROTOTYPE, DEVELOP, and RESPONSIBLE AI. Each content page uses the footer tracker. Set the active checkpoint immediately before a numbered section with `\slsetlevel{1}` through `\slsetlevel{7}`; then use the matching `\section{NN / title}`. The seventh checkpoint represents Responsible AI across all six practical levels.
 
 The `\slcover` macro draws the seven-checkpoint route on the title page. `\sldivider` retains the tracker on a section divider. Leave the `BRANDING SLOTS` block as the only place for identity details; its blank fields can be filled when the actual presenter and organization are known.

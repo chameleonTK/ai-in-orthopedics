@@ -1,0 +1,25 @@
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1mm,y=1mm]
+\foreach \x/\heading/\sample in {
+10/{Clarity and Reliability}/{228 AI-generated hip-fracture\linebreak management recommendations},
+82/{Agreement w/ Treatment Plan}/{100 orthopedic vignettes}}{
+  \fill[slprimary!5,rounded corners=3pt] (\x,25) rectangle (\x+68,74);
+  \fill[slprimary,rounded corners=3pt] (\x,71) rectangle (\x+68,74);
+  \node[anchor=west,text=slprimary,font=\fontsize{12}{14}\selectfont\bfseries] at (\x+4,66) {\heading};
+  \node[anchor=north west,text width=60mm,align=left,text=slmuted,font=\fontsize{9}{11}\selectfont] at (\x+4,64) {\sample};
+  \fill[slwarn!9,rounded corners=2pt] (\x+2,26) rectangle (\x+66,40);
+}
+\node[anchor=west,text=sltake,font=\fontsize{24}{26}\selectfont\bfseries] at (14,48) {88.2\%};
+\node[anchor=west,text width=33mm,align=left,text=slink,font=\fontsize{9}{11}\selectfont] at (43,48) {\mbox{Advice rated}\linebreak\mbox{excellent for clarity}};
+\node[anchor=west,text=slwarn,font=\fontsize{23}{25}\selectfont\bfseries] at (14,33) {7.9\%};
+\node[anchor=west,text width=33mm,align=left,text=slink,font=\fontsize{9.5}{11}\selectfont] at (43,33) {Fabricated citations\linebreak (of 2,556 citations)};
+\node[anchor=west,text=sltake,font=\fontsize{18}{20}\selectfont\bfseries] at (86,54) {90/100};
+\node[anchor=west,text width=36mm,align=left,text=slink,font=\fontsize{9}{11}\selectfont] at (110,54) {Agreed with\linebreak\mbox{Selected AAOS Guideline}};
+\node[anchor=west,text=sltake,font=\fontsize{18}{20}\selectfont\bfseries] at (86,44) {78/100};
+\node[anchor=west,text width=36mm,align=left,text=slink,font=\fontsize{9}{11}\selectfont] at (110,44) {Agreed with\linebreak physician's plan};
+\node[anchor=west,text width=58mm,align=left,text=slink,font=\fontsize{9.5}{11.5}\selectfont] at (87,32) {\textbf{But errors remain} when integrating\linebreak multiple factors or assessing disease\linebreak severity and progression.};
+\fill[sltake!8,rounded corners=2pt] (10,14) rectangle (150,23);
+\draw[sltake,line width=1.5pt] (10,14)--(10,23);
+\draw[sltake,line width=1pt,line cap=round,line join=round] (14,18.5)--(15.2,17.3)--(17.5,20);
+\node[anchor=west,text=sltake,font=\fontsize{12}{14}\selectfont\bfseries] at (20,18.5) {AI can produce useful drafts, but require independent verification.};
+\node[anchor=east,text=slmuted,font=\fontsize{7}{9}\selectfont] at (150,10.5) {Source: \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12854652/}{McCavitt et al. (2026)}; \href{https://pubmed.ncbi.nlm.nih.gov/39246048/}{Dagher et al. (2024)}.};
+\end{tikzpicture}

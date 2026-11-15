@@ -1,0 +1,14 @@
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1mm,y=1mm]
+\fill[slprimary!4] (9,64) .. controls (24,76) and (48,70) .. (63,65) .. controls (83,57) and (113,73) .. (151,64) -- (151,20) .. controls (124,12) and (106,22) .. (80,19) .. controls (53,16) and (27,12) .. (9,23) -- cycle;
+\draw[slprimary!12,line width=.6pt] (13,22) .. controls (51,12) and (111,12) .. (147,22);
+\foreach \x in {137,141,145,149}{\foreach \y in {66,70,74}{\fill[slprimary!20] (\x,\y) circle[radius=.45mm];}}
+\filldraw[fill=slprimary!3,draw=slprimary!25,rounded corners=2pt] (13.0,24) rectangle (55.0,66);
+\node at (34.0,49) {\includegraphics[width=32mm,height=18mm,keepaspectratio]{assets/logos/chatgpt-slide.png}};
+\node[text width=39mm,align=center,text=slaccent,font=\fontsize{14}{16}\selectfont\bfseries] at (34.0,32) {ChatGPT};
+\filldraw[fill=slprimary!3,draw=slprimary!25,rounded corners=2pt] (59.0,24) rectangle (101.0,66);
+\node at (80.0,49) {\includegraphics[width=32mm,height=18mm,keepaspectratio]{assets/logos/gemini-slide.png}};
+\node[text width=39mm,align=center,text=slaccent,font=\fontsize{14}{16}\selectfont\bfseries] at (80.0,32) {Gemini};
+\filldraw[fill=slprimary!3,draw=slprimary!25,rounded corners=2pt] (105.0,24) rectangle (147.0,66);
+\node at (126.0,49) {\includegraphics[width=32mm,height=18mm,keepaspectratio]{assets/logos/claude-slide.png}};
+\node[text width=39mm,align=center,text=slaccent,font=\fontsize{14}{16}\selectfont\bfseries] at (126.0,32) {Claude};
+\end{tikzpicture}

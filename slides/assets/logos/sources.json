@@ -1,0 +1,267 @@
+[
+  {
+    "tool": "chatgpt",
+    "source_page": "https://chatgpt.com/",
+    "asset_url": "https://chatgpt.com/cdn/assets/favicon.6a33781f61.svg",
+    "original_file": "chatgpt.svg",
+    "content_type": "image/svg+xml",
+    "bytes": 4381,
+    "retrieved": "2026-11-14",
+    "rendered_file": "chatgpt-slide.png"
+  },
+  {
+    "tool": "claude",
+    "source_page": "https://claude.com/",
+    "asset_url": "https://claude.com/icon.svg",
+    "original_file": "claude.svg",
+    "content_type": "image/svg+xml",
+    "bytes": 2558,
+    "retrieved": "2026-11-14",
+    "rendered_file": "claude-slide.png"
+  },
+  {
+    "tool": "gemini",
+    "source_page": "https://gemini.google.com/",
+    "asset_url": "https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png",
+    "original_file": "gemini.png",
+    "content_type": "image/png",
+    "bytes": 61823,
+    "retrieved": "2026-11-14",
+    "rendered_file": "gemini-slide.png"
+  },
+  {
+    "tool": "docs",
+    "source_page": "https://workspace.google.com/products/docs/",
+    "asset_url": "https://www.gstatic.com/images/branding/productlogos/docs_2026/v2/web/192px.svg",
+    "original_file": "docs.svg",
+    "content_type": "image/svg+xml",
+    "bytes": 2033,
+    "retrieved": "2026-11-14",
+    "rendered_file": "docs-slide.png"
+  },
+  {
+    "tool": "sheets",
+    "source_page": "https://workspace.google.com/products/sheets/",
+    "asset_url": "https://www.gstatic.com/images/branding/productlogos/sheets_2026q3/v1/web/192px.svg",
+    "original_file": "sheets.svg",
+    "content_type": "image/svg+xml",
+    "bytes": 1825,
+    "retrieved": "2026-11-14",
+    "rendered_file": "sheets-slide.png"
+  },
+  {
+    "tool": "slides",
+    "source_page": "https://workspace.google.com/products/slides/",
+    "asset_url": "https://www.gstatic.com/images/branding/productlogos/slides_2026/v2/web/192px.svg",
+    "original_file": "slides.svg",
+    "content_type": "image/svg+xml",
+    "bytes": 2622,
+    "retrieved": "2026-11-14",
+    "rendered_file": "slides-slide.png"
+  },
+  {
+    "tool": "word",
+    "source_page": "https://static2.sharepointonline.com/",
+    "asset_url": "https://static2.sharepointonline.com/files/fabric/assets/brand-icons/product/svg/word_48x1.svg",
+    "original_file": "word.svg",
+    "content_type": "image/svg+xml",
+    "bytes": 1594,
+    "retrieved": "2026-11-14",
+    "rendered_file": "word-slide.png"
+  },
+  {
+    "tool": "excel",
+    "source_page": "https://static2.sharepointonline.com/",
+    "asset_url": "https://static2.sharepointonline.com/files/fabric/assets/brand-icons/product/svg/excel_48x1.svg",
+    "original_file": "excel.svg",
+    "content_type": "image/svg+xml",
+    "bytes": 1485,
+    "retrieved": "2026-11-14",
+    "rendered_file": "excel-slide.png"
+  },
+  {
+    "tool": "powerpoint",
+    "source_page": "https://static2.sharepointonline.com/",
+    "asset_url": "https://static2.sharepointonline.com/files/fabric/assets/brand-icons/product/svg/powerpoint_48x1.svg",
+    "original_file": "powerpoint.svg",
+    "content_type": "image/svg+xml",
+    "bytes": 1791,
+    "retrieved": "2026-11-14",
+    "rendered_file": "powerpoint-slide.png"
+  },
+  {
+    "tool": "canva",
+    "source_page": "https://www.canva.dev/docs/",
+    "asset_url": "https://www.canva.dev/_next/static/media/apple-touch-180x180.b6aae4a9.webp",
+    "original_file": "canva.png",
+    "content_type": "binary/octet-stream",
+    "bytes": 16434,
+    "retrieved": "2026-11-14",
+    "rendered_file": "canva-slide.png"
+  },
+  {
+    "tool": "researchrabbit",
+    "source_page": "https://www.researchrabbit.ai/",
+    "asset_url": "https://cdn.prod.website-files.com/68367775ca3b1655a71e1698/68f169d618fea3828326bbe2_RR_icon_256.png",
+    "original_file": "researchrabbit.png",
+    "content_type": "image/png",
+    "bytes": 11462,
+    "retrieved": "2026-11-14",
+    "rendered_file": "researchrabbit-slide.png"
+  },
+  {
+    "tool": "consensus",
+    "source_page": "https://consensus.app/",
+    "asset_url": "https://consensus.app/favicon.svg",
+    "original_file": "consensus.svg",
+    "content_type": "image/svg+xml",
+    "bytes": 1348,
+    "retrieved": "2026-11-14",
+    "rendered_file": "consensus-slide.png"
+  },
+  {
+    "tool": "connectedpapers",
+    "source_page": "https://www.connectedpapers.com/",
+    "asset_url": "https://www.connectedpapers.com/favicon.ico",
+    "original_file": "connectedpapers.ico",
+    "content_type": "image/vnd.microsoft.icon",
+    "bytes": 67646,
+    "retrieved": "2026-11-14",
+    "rendered_file": "connectedpapers-slide.png"
+  },
+  {
+    "tool": "notebooklm",
+    "source_page": "https://notebook.google/",
+    "asset_url": "https://notebook.google/_/static/branding/v6/light_mode/favicon/favicon.svg",
+    "original_file": "notebooklm.svg",
+    "content_type": "image/svg+xml",
+    "bytes": 2470,
+    "retrieved": "2026-11-14",
+    "rendered_file": "notebooklm-slide.png"
+  },
+  {
+    "tool": "obsidian",
+    "source_page": "https://obsidian.md/",
+    "asset_url": "https://obsidian.md/images/obsidian-logo-gradient.svg",
+    "original_file": "obsidian.svg",
+    "content_type": "image/svg+xml",
+    "bytes": 4872,
+    "retrieved": "2026-11-14",
+    "rendered_file": "obsidian-slide.png"
+  },
+  {
+    "tool": "journalfinder",
+    "source_page": "https://journalfinder.elsevier.com/",
+    "asset_url": "https://journalfinder.elsevier.com/icon.png?icon.2gjrnn1bm1_t_.png",
+    "original_file": "journalfinder.png",
+    "content_type": "image/png",
+    "bytes": 360,
+    "retrieved": "2026-11-14",
+    "rendered_file": "journalfinder-slide.png"
+  },
+  {
+    "tool": "pubmed",
+    "source_page": "https://pubmed.ncbi.nlm.nih.gov/",
+    "asset_url": "https://cdn.ncbi.nlm.nih.gov/pubmed/a447896c-976f-490b-b86b-2668b65114a8/core/images/pubmed-logo-white.svg",
+    "original_file": "pubmed.svg",
+    "content_type": "image/svg+xml",
+    "bytes": 1661,
+    "retrieved": "2026-11-14",
+    "rendered_file": "pubmed-slide.png",
+    "note": "White official wordmark is rendered on a blue background for visibility in the white table."
+  },
+  {
+    "tool": "colab",
+    "source_page": "https://colab.research.google.com/",
+    "asset_url": "https://colab.research.google.com/img/colab_favicon_256px.png",
+    "original_file": "colab.png",
+    "content_type": "image/png",
+    "bytes": 4534,
+    "retrieved": "2026-11-14",
+    "rendered_file": "colab-slide.png"
+  },
+  {
+    "tool": "aistudio",
+    "source_page": "https://aistudio.google.com/welcome",
+    "asset_url": "https://www.gstatic.com/images/branding/productlogos/ai_studio/v1/web-512dp/logo_ai_studio_color_1x_web_512dp.png",
+    "original_file": "aistudio.png",
+    "content_type": "image/png",
+    "bytes": 58700,
+    "retrieved": "2026-11-14",
+    "rendered_file": "aistudio-slide.png"
+  },
+  {
+    "tool": "lovable",
+    "source_page": "https://lovable.dev/brand",
+    "asset_url": "https://lovable.dev/icon.svg",
+    "original_file": "lovable.svg",
+    "content_type": "image/svg+xml; charset=utf-8",
+    "bytes": 7019,
+    "retrieved": "2026-11-14",
+    "rendered_file": "lovable-slide.png"
+  },
+  {
+    "tool": "medgemma",
+    "source_page": "https://deepmind.google/models/gemma/medgemma/",
+    "asset_url": "https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/nav__dm__gemma__large.svg",
+    "original_file": "medgemma.svg",
+    "content_type": "image/svg+xml",
+    "bytes": 8285,
+    "retrieved": "2026-11-14",
+    "note": "Official Gemma family mark used beside MedGemma; not a separate MedGemma logo.",
+    "rendered_file": "medgemma-slide.png"
+  },
+  {
+    "tool": "medsam2",
+    "source_page": "https://medsam2.github.io/",
+    "asset_url": "https://medsam2.github.io/static/logo.png",
+    "original_file": "medsam2.png",
+    "content_type": "image/png",
+    "bytes": 896537,
+    "retrieved": "2026-11-14",
+    "rendered_file": "medsam2-slide.png"
+  },
+  {
+    "tool": "storm",
+    "source_page": "https://github.com/stanford-oval/storm",
+    "asset_url": "https://raw.githubusercontent.com/stanford-oval/storm/main/assets/logo.svg",
+    "original_file": "storm.svg",
+    "content_type": "image/svg+xml",
+    "bytes": 17313,
+    "retrieved": "2026-11-14",
+    "rendered_file": "storm-slide.png"
+  },
+  {
+    "tool": "scopus",
+    "source_page": "https://elsevier.libguides.com/Scopus",
+    "asset_url": "https://d2jv02qf7xgjwx.cloudfront.net/accounts/362936/images/Scopus_Product_Label_no_TM_graphite.png",
+    "original_file": "scopus.png",
+    "retrieved": "2026-11-14",
+    "rendered_file": "scopus-slide.png"
+  },
+  {
+    "tool": "thaillm",
+    "source_page": "https://thaillm.or.th/",
+    "asset_url": "https://thaillm.or.th/ThaiLLM-logo-color.png",
+    "original_file": "thaillm-color.png",
+    "retrieved": "2026-11-14",
+    "note": "Official color ThaiLLM family mark matching the user-supplied reference; replaces the white variant.",
+    "rendered_file": "thaillm-slide.png"
+  },
+  {
+    "tool": "hermes",
+    "source_page": "https://hermes-agent.nousresearch.com/",
+    "asset_url": "https://web-assets.nousresearch.com/marketing/efcd9b62d7bee4c15c650dc727c43b285b382213/assets/hermes-agent/icon.png",
+    "original_file": "hermes.png",
+    "rendered_file": "hermes-slide.png",
+    "retrieved": "2026-11-14"
+  },
+  {
+    "tool": "reviewer",
+    "source_page": "https://paperreview.ai/",
+    "original_file": "reviewer-brand.html",
+    "rendered_file": "reviewer-slide.png",
+    "retrieved": "2026-11-14",
+    "note": "Official HTML/CSS S brand component rendered at six times its website size, matching the supplied red-and-white reference."
+  }
+]

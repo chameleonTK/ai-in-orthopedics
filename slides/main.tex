@@ -161,7 +161,7 @@
 \newcommand{\slsetlevel}[1]{\gdef\slcurrentlevel{#1}}
 \newcommand{\slprogress}{%
   \foreach \n/\lab [evaluate=\n as \x using {12+(\n-1)*19.8}] in
-    {1/ASK,2/INTEGRATE,3/RESEARCH,4/AUTOMATE,5/PROTOTYPE,6/DEVELOP,7/SAFE AI}{%
+    {1/ASK,2/INTEGRATE,3/RESEARCH,4/AUTOMATE,5/PROTOTYPE,6/DEVELOP,7/RESPONSIBLE AI}{%
     \ifnum\n=\slcurrentlevel
       \fill[slprimary] (\x,3.7) circle[radius=1.65mm];
       \node[anchor=west,text=slaccent,font=\fontsize{6}{7}\selectfont\bfseries] at (\x+3,3.7) {\lab};
@@ -188,12 +188,12 @@
     \draw[slprimary!15,line width=.4pt] (0,86) .. controls (39,51) and (75,51) .. (114,16);
     \node[anchor=north east] at (152,84) {\brandlogo{9mm}};
     \node[anchor=north west,text=slprimary,font=\fontsize{10}{12}\selectfont\bfseries] at (12,76) {#1};
-    \node[anchor=north west,text width=136mm,align=left,text=slaccent,font=\fontsize{22}{26}\selectfont\bfseries] at (12,67) {#2};
+    \node[anchor=north west,text width=136mm,align=left,text=slaccent,font=\fontsize{26}{30}\selectfont\mdseries] at (12,62) {#2};
     \node[anchor=north west,text width=129mm,align=left,text=slink,font=\fontsize{14}{17}\selectfont] at (12,48) {#3};
     \node[anchor=north west,text=slmuted,font=\fontsize{9}{11}\selectfont] at (12,31) {#4};
     \node[anchor=west,text=slprimary,font=\fontsize{8}{10}\selectfont\bfseries] at (12,24) {};
     \foreach \n/\lab [evaluate=\n as \x using {12+(\n-1)*20.9}] in
-      {1/ASK,2/INTEGRATE,3/RESEARCH,4/AUTOMATE,5/PROTOTYPE,6/DEVELOP,7/SAFE AI}{%
+      {1/ASK,2/INTEGRATE,3/RESEARCH,4/AUTOMATE,5/PROTOTYPE,6/DEVELOP,7/RESPONSIBLE AI}{%
       \fill[slprimary] (\x,17.5) circle[radius=2mm];
       \node[text=white,font=\fontsize{7}{8}\selectfont\bfseries] at (\x,17.5) {\n};
       \node[anchor=north,text=slaccent,font=\fontsize{6.5}{8}\selectfont\bfseries] at (\x,12.7) {\lab};
@@ -231,158 +231,107 @@
 \begin{document}
 \section{00 / Journey}
 \begin{frame}[plain]
-\slcover{แนวทางการประยุกต์ใช้ปัญญาประดิษฐ์ (AI) สำหรับศัลยแพทย์ออร์โธปิดิกส์ในเชิงปฏิบัติ}{LEVELING UP AS \\\mbox{an AI-Powered Orthopedic Surgeon}}{}{From Asking AI $\rightarrow$ Using AI $\rightarrow$ Working with AI $\rightarrow$ Building with AI}
-\note{A practical journey for orthopedic surgeons and trainees: ASK, INTEGRATE, RESEARCH, AUTOMATE, PROTOTYPE, DEVELOP and SAFE AI.}
+\slcover{แนวทางการประยุกต์ใช้ปัญญาประดิษฐ์ (AI) สำหรับศัลยแพทย์ออร์โธปิดิกส์ในเชิงปฏิบัติ}{LEVELING\hspace{.16em}UP\hspace{.16em}AS\\\mbox{an\hspace{.16em}\textbf{AI-Powered}\hspace{.16em}Orthopedic\hspace{.16em}Surgeon}}{}{From Asking AI $\rightarrow$ Using AI $\rightarrow$ Working with AI $\rightarrow$ Building with AI}
+\note{A practical journey for orthopedic surgeons and trainees: ASK, INTEGRATE, RESEARCH, AUTOMATE, PROTOTYPE, DEVELOP and RESPONSIBLE AI.}
 \end{frame}
+
+\slsetlevel{0}
+\begin{frame}
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1mm,y=1mm]
+  \node[text=slaccent,font=\fontsize{26}{30}\selectfont\bfseries,align=center] at (80,47) {วันนี้คุณใช้ AI ทำอะไรอยู่?};
+\end{tikzpicture}
+\note{วันนี้คุณใช้ AI ทำอะไรอยู่? เปิดโอกาสให้ผู้เข้าร่วมทบทวนและแบ่งปันประสบการณ์ของตนเอง}
+\end{frame}
+
+\begin{frame}
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1mm,y=1mm,
+  bubble/.style={rounded corners=5mm,draw=slprimary!40,fill=slprimary!6,line width=.6pt,text=slink,text width=36mm,minimum height=14mm,inner sep=3mm,align=center,font=\fontsize{12}{15}\selectfont}]
+  \node[text=slaccent,font=\fontsize{26}{30}\selectfont\bfseries,align=center] at (80,47) {วันนี้คุณใช้ AI ทำอะไรอยู่?};
+  \node[bubble] at (30,70) {ถาม ChatGPT \\เกี่ยวกับวิธีการรักษา?};
+  \node[bubble] at (80,70) {ใช้ Gemini ใน Google Docs ร่างเอกสาร?};
+  \node[bubble] at (130,70) {ใช้ NotebookLM อ่าน paper?};
+  \node[bubble] at (30,24) {ค้นหางานวิจัยด้วย ResearchRabbit ?};
+  \node[bubble] at (80,24) {ใช้ AI เขียนโปรแกรม สำหรับ รพ.?};
+  \node[bubble] at (130,24) {พัฒนาโมเดล AI วิเคราะห์ X-ray?};
+\end{tikzpicture}
+\note{วันนี้คุณใช้ AI ทำอะไรอยู่? ใช้ตัวอย่างทั้งหกเป็นคำถามชวนสนทนาและให้ผู้เข้าร่วมแบ่งปันวิธีใช้ AI ของตนเอง}
+\end{frame}
+\slsetlevel{0}
 
 % Approved plan page 1; source report: 07-responsible-ai
-\begin{frame}{Choose AI from the task and its risk}
-\begin{center}\resizebox{.96\linewidth}{!}{\input{assets/figures/07-responsible-ai-safety-rail.tex}}\end{center}\takeaway{What must be produced, who will check it, and what happens if it is wrong?}
-\sourcetext{\href{https://airc.nist.gov/airmf-resources/airmf/5-sec-core/}{NIST (2023)} \textbullet\ \href{https://iris.who.int/bitstream/handle/10665/375579/9789240084759-eng.pdf}{WHO (2024)}}
-\note{“This is a practical map for choosing AI in orthopedic work. The goal is to match the task to a level we can verify and govern, not to reach the top of the ladder.” The six levels are operating modes. The safety rail is a proposed teaching framework, not a validated safety standard. Sources: AI Risk Management Framework Core; Ethics and governance of artificial intelligence for health: Guidance on large multi-modal models.}
+{\setbeamerfont{frametitle}{size=\fontsize{18}{22}\selectfont}
+\begin{frame}{Which AI level is right for your problem?}
+\input{assets/figures/07-responsible-ai-safety-rail.tex}
+\note{}
 \end{frame}
+}
 
 % Approved plan page 2; source report: 07-responsible-ai
-\begin{frame}{Six work modes, six reviewable artifacts}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.18\linewidth} p{0.38\linewidth} p{0.38\linewidth}@{}}\toprule
-\textbf{Mode} & \textbf{Artifact} & \textbf{Human check}\\\midrule
-ASK & Answer or teaching draft & Original source\\
-INTEGRATE & Document, sheet or visual & Finished file and export\\
-RESEARCH & Search and study record & Sources and methods\\
-AUTOMATE & Multi-file evidence packet & Fields, actions and file changes\\
-PROTOTYPE & Testable tool & Independent expected results\\
-DEVELOP & Model for a clinical decision & External and human--AI evaluation\\
-\bottomrule\end{tabular}
-\sourcetext{\href{https://airc.nist.gov/airmf-resources/airmf/5-sec-core/}{NIST (2023)} \textbullet\ \href{https://www.who.int/publications/i/item/9789240078871}{WHO (2023)}}
-\note{“These are different operating modes. A surgeon may use several levels in one week, but each task needs its own evidence and review path.”  Sources: AI Risk Management Framework Core; Regulatory considerations on artificial intelligence for health.}
+{
+\begin{frame}{Start with the problems before choosing a tool}
+\input{assets/figures/output-before-tool.tex}
+\note{Begin with the deliverable and the harm a mistake could cause. Match wording, evidence, a file packet, a prototype or a clinical model to the appropriate work mode. Escalate review with data sensitivity, permissions, scale and potential impact. Layout follows the user-supplied reference. Sources: https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ ; https://genai.owasp.org/llmrisk/llm062025-excessive-agency/ .}
 \end{frame}
+}
 % Practical completeness revision; follows approved plan page 2
-\begin{frame}{Which AI work have you already tried?}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.25\linewidth} p{0.69\linewidth}@{}}\toprule
-\textbf{Audience poll} & \textbf{Show the mode you have used}\\\midrule
-ASK & Ask a question or draft an answer\\
-INTEGRATE & Work in documents, sheets, slides or visuals\\
-RESEARCH & Review papers and keep an evidence record\\
-AUTOMATE & Delegate bounded multi-file work\\
-PROTOTYPE & Build and test a small tool\\
-DEVELOP & Build or appraise a clinical AI model\\
-\bottomrule\end{tabular}
-\sourcetext{\href{https://airc.nist.gov/airmf-resources/airmf/5-sec-core/}{NIST (2023)}}
-\note{Audience poll specified in approved presentation page 2. These are operating modes rather than a maturity score. Ask participants which they used and what they checked; no audience result is claimed. Sources: AI Risk Management Framework Core.}
+{
+\begin{frame}{Tools at each AI level}
+\input{assets/figures/tools-by-level.tex}
+\note{The two-column table maps tool examples named in the presentation and source plan, with the user-requested additions of SKELEX, MedSigLIP and Hermes Agent to their six work modes. Responsible AI applies to every row. Logos are original assets retrieved from official vendor sites or project repositories on 14 November 2026; provenance is recorded in assets/logos/sources.json and assets/logos/README.md. Claude's official mark identifies Claude, Cowork and Code; Gemma and ThaiLLM family marks identify their medical strands, not a distinct product logo or a clinically validated model. The Stanford Agentic Reviewer S mark and the color ThaiLLM mark follow the user-supplied references. Medical SAM 2 and MedSAM3 retain exact text names because their official project pages do not publish standalone logos. Scopus is omitted from this overview at the user's request. NotebookLM redirects to Gemini Notebook; the label follows the research source. This is an illustrative task map, not a product ranking or an endorsement. The safety-rail wording follows the user-supplied reference and the source plan.}
 \end{frame}
+}
 
 
 % Approved plan page 3; source report: 04-automate
-\begin{frame}{Start with the output and consequence}
-\begin{columns}[T,onlytextwidth]
-\column{.31\textwidth}\card{WORDING}{ASK / INTEGRATE}{Abstract edit; inspect the draft.}
-\column{.31\textwidth}\card{EVIDENCE}{RESEARCH /\\AUTOMATE}{Treatment question or evidence packet.}
-\column{.31\textwidth}\card{TOOL / MODEL}{PROTOTYPE /\\DEVELOP}{Follow-up form or X-ray model.}
-\end{columns}\takeaway{Escalate review with sensitivity, permissions, scale and impact.}
-\sourcetext{\href{https://airc.nist.gov/airmf-resources/airmf/5-sec-core/}{NIST (2023)} \textbullet\ \href{https://genai.owasp.org/llmrisk/llm062025-excessive-agency/}{OWASP (2025)}}
-\note{“Begin with the deliverable and the harm a mistake could cause. A more powerful tool is useful only if its extra access or autonomy is justified.”  Sources: AI Risk Management Framework Core; LLM06:2025 Excessive Agency.}
-\end{frame}
+
 \slsetlevel{1}\section{01 / ASK}
 \begin{frame}[plain]
-\sldivider{1}{ASK}{Create a checked teaching draft from a bounded source.}
-\note{Checkpoint 1. Create a checked teaching draft from a bounded source.}
+\sldivider{1}{ASK}{Generate a reviewable answer or draft.}
+\note{Checkpoint 1. Generate a reviewable answer or draft.}
 \end{frame}
+\begin{frame}{ASK tools}
+\input{assets/figures/tools-ask-gallery.tex}
+\note{Claude uses the official Claude mark. All identities reuse local assets with recorded official provenance in assets/logos/sources.json and README.md. These are examples, not rankings or evidence of clinical validation. Source: Level 1, Table 1; official identity assets.}
+\end{frame}
+
 
 % Approved plan page 4; source report: 01-ask
-\begin{frame}{Use conversational AI for bounded drafts}
-\smalllabel{CHATGPT / GEMINI / CLAUDE — CHOOSE A BOUNDED DRAFT}\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.24\linewidth} p{0.34\linewidth} p{0.36\linewidth}@{}}\toprule
-\textbf{Task} & \textbf{Draft artifact} & \textbf{Check}\\\midrule
-Journal club & Questions and critique & Paper supports each claim\\
-Case conference & Discussion outline & Missing facts stay missing\\
-Patient explanation & Plain-language draft & Clinician checks wording\\
-\bottomrule\end{tabular}\takeaway{ChatGPT-4 vignette study: 90/100 guideline; 78/100 attending-plan matches. No patient outcomes tested.}
-\sourcetext{\href{https://pubmed.ncbi.nlm.nih.gov/39246048/}{Tanios Dagher et al. (2024)}}
-\note{“A good first use is a draft I can inspect line by line. The value is in preparing material faster while the clinician checks the substance.” These are distinct concordance endpoints in de-identified orthopedic vignettes. Neither endpoint measures patient outcomes. Other candidate drafts include resident quizzes and abstract language edits. Sources: Dr. AI Will See You Now: How Do ChatGPT-4 Treatment Recommendations Align With Orthopaedic Clinical Practice Guidelines?.}
-\end{frame}
 % Practical completeness revision; follows approved plan page 4
-\begin{frame}{Choose a first ASK artifact you can check}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.34\linewidth} p{0.6\linewidth}@{}}\toprule
-\textbf{Practical task} & \textbf{Artifact and acceptance check}\\\midrule
-Unfamiliar concept / guideline & Explanation or treatment-comparison table; original source\\
-Checklist / case conference & Draft checklist or missing-fact list; local protocol\\
-Biostatistician discussion & Questions about design and analysis; expert decides\\
-Abstract language edit & Tracked draft; preserve numbers and qualifications\\
-Resident teaching / journal club & Quiz or critique questions; clinician checks content\\
-\bottomrule\end{tabular}\takeaway{Treat each as a proposed draft use, with a named reviewer.}
-\sourcetext{\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10941106/}{Jessica Caterson et al. (2024)} \textbullet\ \href{https://www.jmir.org/2024/1/e57037/}{Wenyi Gan et al. (2024)}}
-\note{The source Word plan explicitly includes questions before meeting a biostatistician. This is preparation for expert discussion, not statistical advice or a substitute for methodologist review. Candidate tasks are not claims of measured educational or patient benefit. Sources: Application of generative language models to orthopaedic practice; Integrating ChatGPT in Orthopedic Education for Medical Undergraduates: Randomized Controlled Trial.}
-\end{frame}
-
-
 % Approved plan page 5; source report: 01-ask
-\begin{frame}{Make a prompt easy to inspect}
-\begin{columns}[T,onlytextwidth]\column{.55\textwidth}\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.3\linewidth} p{0.64\linewidth}@{}}\toprule
-\textbf{Prompt field} & \textbf{Instruction}\\\midrule
-Task / audience & Guideline table for trainees\\
-Allowed source & Supplied excerpt only\\
-Constraints & Do not infer missing facts\\
-Output / uncertainty & Population, recommendation, strength, source sentence; “not stated”\\
-\bottomrule\end{tabular}\column{.40\textwidth}\card{SYNTHETIC PROMPT}{Copy and adapt}{Use only the supplied guideline excerpt. Return population, recommendation, strength and source sentence. Write “not stated” when absent.}\end{columns}
-\sourcetext{\href{https://developers.openai.com/api/docs/guides/prompt-engineering}{OpenAI (n.d.)} \textbullet\ \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10879172/}{Li Wang et al. (2024)}}
-\note{“A prompt can constrain what the model tries to do. It cannot certify that the source is applicable or that the answer is correct.” The six-field report template combines task and audience, allowed source, constraints, output schema, uncertainty and human review. Prompt rankings varied by model configuration; a well-formed prompt does not establish truth. Sources: Prompt engineering; Prompt engineering in consistency and reliability with the evidence-based guideline for LLMs.}
-\end{frame}
-
 % Approved plan page 6; source report: 01-ask
-\begin{frame}{Stage the question and keep intermediate work}
-\begin{center}\begin{tikzpicture}[node distance=6mm,flow/.style={-{Stealth[length=2mm]},draw=slmuted,line width=.8pt},stage/.style={draw=slprimary,fill=slprimary!6,rounded corners=3pt,minimum height=17mm,inner sep=2mm,align=center,font=\small,text width=12.833333333333332mm}]
-\node[stage] (n0) {Define};
-\node[stage,right=of n0] (n1) {Extract};
-\node[stage,right=of n1] (n2) {Compare};
-\node[stage,right=of n2] (n3) {Critique};
-\node[stage,right=of n3] (n4) {Verify};
-\node[stage,text width=16.5mm,right=of n4] (n5) {Human\\conclusion};
-\draw[flow] (n0) -- (n1);
-\draw[flow] (n1) -- (n2);
-\draw[flow] (n2) -- (n3);
-\draw[flow] (n3) -- (n4);
-\draw[flow] (n4) -- (n5);
-\end{tikzpicture}\end{center}\begin{itemize}\setlength\itemsep{2mm}
-\item Keep intermediate outputs and source links.
-\item For teaching: record an independent answer before AI.
-\end{itemize}
-\sourcetext{\href{https://arxiv.org/abs/2309.11495}{Dhuliawala et al. (2023)} \textbullet\ \href{https://arxiv.org/abs/2307.03172}{Liu et al. (2024)}}
-\note{“Splitting the task gives us places to catch an unsupported claim. For trainees, the first answer should be their own reasoning, so the AI becomes something to question.” The complete orthopedic chain and think-first protocol are proposed teaching workflows. They are not validated clinical interventions. Source-supported stages are a sequence of bounded transformations. Sources: Chain-of-Verification Reduces Hallucination in Large Language Models; Lost in the Middle: How Language Models Use Long Contexts.}
-\end{frame}
 % Practical completeness revision; follows approved plan page 6
-\begin{frame}{Let residents reason before they see AI}
-\begin{center}\begin{tikzpicture}[node distance=6mm,flow/.style={-{Stealth[length=2mm]},draw=slmuted,line width=.8pt},stage/.style={draw=slprimary,fill=slprimary!6,rounded corners=3pt,minimum height=17mm,inner sep=2mm,align=center,font=\small,text width=24.25mm}]
-\node[stage] (n0) {Think first};
-\node[stage,right=of n0] (n1) {Challenge AI};
-\node[stage,right=of n1] (n2) {Verify originals};
-\node[stage,right=of n2] (n3) {Decide and explain};
-\draw[flow] (n0) -- (n1);
-\draw[flow] (n1) -- (n2);
-\draw[flow] (n2) -- (n3);
-\end{tikzpicture}\end{center}\begin{itemize}\setlength\itemsep{2mm}
-\item Write an independent answer and its rationale.
-\item List agreement, disagreement and missing facts.
-\item Keep the final human explanation and corrections.
-\end{itemize}
-\sourcetext{\href{https://pubmed.ncbi.nlm.nih.gov/22515754/}{Mamede et al. (2012)} \textbullet\ \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC11519755/}{Goh et al. (2024)}}
-\note{The report proposes an independent-first teaching loop. Challenge the AI answer rather than copying it; inspect source evidence and retain the resident conclusion. The complete orthopedic protocol is proposed, not a tested intervention or demonstrated learning outcome. Sources: Reflection as a strategy to foster medical students' acquisition of diagnostic competence; Large Language Model Influence on Diagnostic Reasoning: A Randomized Clinical Trial.}
-\end{frame}
-
-
 % Approved plan page 7; source report: 01-ask
-\begin{frame}{A real citation may still fail the claim}
-\begin{columns}[T,onlytextwidth]
-\column{.31\textwidth}\card{IDENTITY}{Does it exist?}{Open the original DOI, PMID or guideline edition.}
-\column{.31\textwidth}\card{SUPPORT}{Does it say this?}{Match population, outcome, direction and recommendation strength.}
-\column{.31\textwidth}\card{RESOLUTION}{Keep an audit}{Mark supported, uncertain or unsupported; correct or remove.}
-\end{columns}\vspace{-1mm}\takeaway{A fluent explanation and citation fidelity are different endpoints.}
-\sourcetext{\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10277170/}{Bhattacharyya et al. (2023)} \textbullet\ \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12854652/}{McCavitt et al. (2026)}}
-\note{“A DOI or PMID is only the first check. I still need to open the paper and see whether it supports the exact sentence I plan to say.”  Sources: High Rates of Fabricated and Inaccurate References in ChatGPT-Generated Medical Content; ChatGPT-4o Mini Fabricates and Miscites Evidence for American Academy of Orthopaedic Surgeons Hip Fracture Clinical Practice Guidelines.}
+\begin{frame}{\fontsize{18}{21}\selectfont Conversational AI supports practical orthopedic work}
+\input{assets/figures/ask-usecases-revised.tex}
+\note{Six proposed uses from Table 2: learning and teaching (concept explanations and resident quizzes); guideline summarization (population, wording, strength and exclusions); treatment comparison (options and supporting evidence); journal clubs and case conferences (discussion and appraisal questions); checklists (review against local policy); patient communication (accessible explanations and FAQs). All drafts require a named human reviewer. Sources: Level 1, Table 2.}
 \end{frame}
+
+\begin{frame}{\fontsize{18}{21}\selectfont AI agreement does not replace verification}
+\input{assets/figures/ask-findings-revised.tex}
+\note{Dagher et al. tested ChatGPT-4 on 100 de-identified orthopedic vignettes across ten conditions: agreement with selected AAOS guideline references was 90/100, versus 78/100 with treating attending plans. Discrepancies involved severity, progression, patient factors and contraindications. These are distinct concordance endpoints, not clinical accuracy or patient outcomes. McCavitt et al. tested ChatGPT-4o mini against 19 AAOS hip-fracture recommendations with general, patient and physician prompts: 228 advice responses and 228 reference requests. Of 2,556 generated citations, 7.9\% were fabricated and 1.1\% overlapped with guideline references; 88.2\% of advice responses were rated excellent for clarity. Citation percentages have a different denominator from advice-clarity ratings. Different snapshots, settings and endpoints must not be pooled. Independently check every consequential recommendation and citation: confirm identity, then inspect the original passage for exact claim support and applicability. Sources: Level 1 PDF pp. 6–7, 26–27; dagher2024guidelines, mccavitt2026hip, caterson2024application, travis2025patient.}
+\end{frame}
+
+\begin{frame}{\fontsize{18}{21}\selectfont A structured prompt makes AI outputs easier to inspect}
+\input{assets/figures/ask-prompt-revised.tex}
+\note{User-supplied instructional example for orthopedic residents preparing a journal-club discussion. The seven prompt components specify a critical paper summary, an attached-paper-only source boundary, preservation of original numerical results, and no external evidence or causal claims unsupported by the study design. The requested output is a table with study design, population, intervention/comparator, primary outcome, key findings and source location, followed by three study limitations. Missing information is labelled ``not reported''; ambiguous interpretation is labelled ``uncertain'' with an explanation. The review question directs the resident to verify findings, numerical values and interpretations against the original Methods, Results or tables. Each numbered callout connects to its corresponding instruction. The retained three-box reminder states that a well-formed prompt improves inspectability and does not establish truth. This is a prompt template; no paper has been summarized and no study results are asserted.}
+\end{frame}
+
+\begin{frame}{\fontsize{18}{21}\selectfont Makes intermediate claims visible for verification}
+\input{assets/figures/ask-chain-revised.tex}
+\note{A prompt chain is a sequence of constrained requests whose intermediate outputs become reviewable inputs to later stages. The six-stage orthopedic chain is proposed instructional design, not a clinically validated intervention. Define, Verify and Conclude are clinician-controlled; Extract, Compare and Critique are AI-assisted. Human gates check extraction before comparison and original evidence before conclusion. The synthetic AAOS knee-OA teaching-note exercise chooses no treatment: define the supplied-source boundary; retain population, exact wording, recommendation strength, exclusions and source locations; compare statements; flag missing qualifiers and unsupported claims; open original passages; correct the note while preserving unresolved points. Chain-of-Verification gains concern selected nonclinical factuality benchmarks. More steps may introduce omissions, lose context or propagate errors; self-critique is not independent verification. For residents, retain the source-supported independent-first loop: write an initial answer and rationale, challenge AI suggestions, verify original evidence, and explain the final human decision. The full orthopedic think-first protocol remains proposed, not a demonstrated learning intervention. Sources: Level 1 physical PDF pp. 16–19, sections 4.1–4.5, Figure 3 and Table 6; dhuliawala2023verification, aaos2021kneeoa, liu2024lostmiddle, zhang2023snowball, openai2026accuracy; resident context mamede2012reflection and goh2024diagnostic.}
+\end{frame}
+
+
 \slsetlevel{2}\section{02 / INTEGRATE}
 \begin{frame}[plain]
-\sldivider{2}{INTEGRATE}{Review the finished document, sheet, slide or visual.}
-\note{Checkpoint 2. Review the finished document, sheet, slide or visual.}
+\sldivider{2}{INTEGRATE}{Work within AI-integrated platforms.}
+\note{Checkpoint 2. Work within AI-integrated platforms.}
 \end{frame}
+\begin{frame}{INTEGRATE tools}
+\input{assets/figures/tools-integrate-gallery.tex}
+\note{Product names and logos are examples, not a capability ranking. All identities reuse local assets with recorded official provenance in assets/logos/sources.json and README.md. These are examples, not rankings or evidence of clinical validation. Source: Level 2 report; official identity assets.}
+\end{frame}
+
 
 % Approved plan page 8; source report: 02-integrate
 \begin{frame}{Inspect the finished file before release}
@@ -442,9 +391,14 @@ Scientific figure & Anatomy, orientation, labels, implants and data.\\
 \end{frame}
 \slsetlevel{3}\section{03 / RESEARCH}
 \begin{frame}[plain]
-\sldivider{3}{RESEARCH}{Keep a verifiable evidence and study packet.}
-\note{Checkpoint 3. Keep a verifiable evidence and study packet.}
+\sldivider{3}{RESEARCH}{Build a traceable record of evidence and research.}
+\note{Checkpoint 3. Build a traceable record of evidence and research.}
 \end{frame}
+\begin{frame}{RESEARCH tools}
+\input{assets/figures/tools-research-gallery.tex}
+\note{The NotebookLM asset accompanies the report label Gemini Notebook; the documented official site redirect supports the naming. The reviewer S mark follows the supplied reference and recorded official brand rendering. Scopus is intentionally omitted, consistent with the approved overview. All identities reuse local assets with recorded official provenance in assets/logos/sources.json and README.md. These are examples, not rankings or evidence of clinical validation. Source: Level 3, research-tool map; official identity assets.}
+\end{frame}
+
 
 % Approved plan page 10; source report: 03-research
 \begin{frame}{Research quality needs a traceable decision chain}
@@ -659,9 +613,14 @@ Claims + journal & Claim ledger; current journal checklist\\
 \end{frame}
 \slsetlevel{4}\section{04 / AUTOMATE}
 \begin{frame}[plain]
-\sldivider{4}{AUTOMATE}{Delegate a bounded task with action gates.}
-\note{Checkpoint 4. Delegate a bounded task with action gates.}
+\sldivider{4}{AUTOMATE}{Automatically perform multi-step tasks under controls.}
+\note{Checkpoint 4. Automatically perform multi-step tasks under controls.}
 \end{frame}
+\begin{frame}{AUTOMATE tools}
+\input{assets/figures/tools-automate-gallery.tex}
+\note{The official Claude mark identifies Claude Cowork. Hermes is the user-requested addition already present in the overview and provenance; no additional capability claim is made. All identities reuse local assets with recorded official provenance in assets/logos/sources.json and README.md. These are examples, not rankings or evidence of clinical validation. Source: Level 4, agent-platform table; Hermes: approved overview.}
+\end{frame}
+
 
 % Approved plan page 20; source report: 04-automate
 \begin{frame}{An agent chooses the next action}
@@ -778,9 +737,14 @@ Reject / recover & Stop and restore prior artifact & Final file state inspected\
 \end{frame}
 \slsetlevel{5}\section{05 / PROTOTYPE}
 \begin{frame}[plain]
-\sldivider{5}{PROTOTYPE}{Test the idea against independent expected results.}
-\note{Checkpoint 5. Test the idea against independent expected results.}
+\sldivider{5}{PROTOTYPE}{Test new ideas using a coding agent.}
+\note{Checkpoint 5. Test new ideas using a coding agent.}
 \end{frame}
+\begin{frame}{PROTOTYPE tools}
+\input{assets/figures/tools-prototype-gallery.tex}
+\note{The official Claude mark identifies Claude Code. All identities reuse local assets with recorded official provenance in assets/logos/sources.json and README.md. These are examples, not rankings or evidence of clinical validation. Source: Level 5, tools table; official identity assets.}
+\end{frame}
+
 
 % Approved plan page 28; source report: 05-prototype
 \begin{frame}{A prototype makes assumptions testable}
@@ -882,9 +846,14 @@ Maintenance owner & Known failures, monitoring, updates and recovery\\
 
 \slsetlevel{6}\section{06 / DEVELOP}
 \begin{frame}[plain]
-\sldivider{6}{DEVELOP}{Appraise the clinical decision and human–AI workflow.}
-\note{Checkpoint 6. Appraise the clinical decision and human–AI workflow.}
+\sldivider{6}{DEVELOP}{Build a model to support a specific clinical decision.}
+\note{Checkpoint 6. Build a model to support a specific clinical decision.}
 \end{frame}
+\begin{frame}{DEVELOP tools}
+\input{assets/figures/tools-develop-gallery.tex}
+\note{The Gemma family mark accompanies MedGemma. The ThaiLLM family mark identifies its medical strand, without resolving Medical ThaiLLM to a unique model or version. Medical SAM 2 and MedSAM3 are distinct projects with no standalone official logos available, so exact text identities are used. SKELEX and MedSigLIP are user-requested additions shown by exact text name. SKELEX is an MAE-pretrained musculoskeletal radiograph model with reconstruction/anomaly-map code and downstream fine-tuning; MedSigLIP encodes medical images and text for retrieval and classification without text generation. Sources checked 15 November 2026: https://github.com/skhoha/SKELEX and https://developers.google.com/health-ai-developer-foundations/medsiglip/model-card. Existing detailed medical-model limitations and unresolved release/version status remain in the later original frame. All identities reuse local assets with recorded official provenance in assets/logos/sources.json and README.md. These are examples, not rankings or evidence of clinical validation. Source: Level 6, model-provenance table; official identity assets.}
+\end{frame}
+
 
 % Approved plan page 31; source report: 06-develop
 \begin{frame}{Begin with the clinical decision}
@@ -979,15 +948,17 @@ Prucker: two-reader study & Faster reads; no significant AUC change & No patient
 
 % Approved plan page 36; source report: 06-develop
 \begin{frame}{Identify medical models by exact provenance}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.3\linewidth} p{0.34\linewidth} p{0.3\linewidth}@{}}\toprule
+\fontsize{9.5}{11}\selectfont\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.05}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth} >{\raggedright\arraybackslash}p{0.34\linewidth} >{\raggedright\arraybackslash}p{0.3\linewidth}@{}}\toprule
 \textbf{Exact model / project} & \textbf{Source function} & \textbf{Orthopedic limit}\\\midrule
 MedGemma 1.5 4B & Image/text \(\rightarrow\) text developer model & Adapt and validate independently\\
 MedSAM2 / Medical SAM 2 & Distinct segmentation projects & Do not merge names or results\\
 MedSAM3 & Text-promptable segmentation preprint & Release / clinical status unverified\\
 ThaiLLM medical strand & Thai medical-language initiative & “Medical ThaiLLM” is version-ambiguous\\
+SKELEX & MSK X-ray MAE; anomaly maps & Fine-tune and test locally\\
+MedSigLIP & Image/text embeddings for retrieval & Validate orthopedic task/site\\
 \bottomrule\end{tabular}
-\sourcetext{\href{https://developers.google.com/health-ai-developer-foundations/medgemma/model-card}{Google (2026)} \textbullet\ \href{https://arxiv.org/abs/2504.03600}{Ma et al. (2025)} \textbullet\ \href{https://arxiv.org/abs/2408.00874}{Zhu et al. (2024)} \textbullet\ \href{https://arxiv.org/abs/2511.19046}{Liu et al. (2025)} \textbullet\ \href{https://bdi.or.th/thaillm/}{Big Data Institute (2026)}}
-\note{“These models may help a development team begin, but their names do not establish that a hospital can use them for a specific orthopedic decision. We need exact provenance and task-specific validation.” MedSAM3 is a separate preprint. Eir-8B is separately authored, not a verified ThaiLLM alias. One ThaiLLM 30B heading has an 8B performance row; do not assign a performance claim. Freeze decision time to prevent multimodal leakage. Source descriptions were checked in the reports in November 2026 and are not a new live verification. Sources: MedGemma 1.5 model card; MedSAM2: Segment Anything in 3D Medical Images and Videos; Medical SAM 2: Segment medical images as video via Segment Anything Model 2; ThaiLLM -- Thai Large Language Model.}
+\sourcetext{\href{https://developers.google.com/health-ai-developer-foundations/medgemma/model-card}{Google (2026)} \textbullet\ \href{https://arxiv.org/abs/2504.03600}{Ma et al. (2025)} \textbullet\ \href{https://arxiv.org/abs/2408.00874}{Zhu et al. (2024)} \textbullet\ \href{https://arxiv.org/abs/2511.19046}{Liu et al. (2025)} \textbullet\ \href{https://bdi.or.th/thaillm/}{Big Data Institute (2026)} \textbullet\ \href{https://github.com/skhoha/SKELEX}{SKELEX repository} \textbullet\ \href{https://developers.google.com/health-ai-developer-foundations/medsiglip/model-card}{Google: MedSigLIP}}
+\note{“These models may help a development team begin, but their names do not establish that a hospital can use them for a specific orthopedic decision. We need exact provenance and task-specific validation.” MedSAM3 is a separate preprint. Eir-8B is separately authored, not a verified ThaiLLM alias. One ThaiLLM 30B heading has an 8B performance row; do not assign a performance claim. Freeze decision time to prevent multimodal leakage. Existing source descriptions retain the reports' November 2026 scope. SKELEX and MedSigLIP were checked against their official repository and model card on 15 November 2026. SKELEX uses masked-autoencoder pretraining on musculoskeletal radiographs; its repository provides reconstruction/anomaly maps and downstream fine-tuning code, without establishing local clinical performance. MedSigLIP (google/medsiglip-448) maps medical images and text to embeddings and similarity scores for classification and retrieval; it does not generate reports. Both require task-specific local evaluation. Sources: MedGemma 1.5 model card; MedSAM2: Segment Anything in 3D Medical Images and Videos; Medical SAM 2: Segment medical images as video via Segment Anything Model 2; ThaiLLM -- Thai Large Language Model.}
 \end{frame}
 % Practical completeness revision; follows approved plan page 36
 \begin{frame}{Keep later information out of model inputs}
@@ -1033,9 +1004,9 @@ Build / evaluate existing / defer & Choose from the problem, data and evidence\\
 \note{The institutional source describes a radiology AI laboratory, chest-radiograph and brain-CT development, training/validation/testing, a cloud-server service for public hospitals and permission-controlled access. The analogy concerns institutional integration, not orthopedic effectiveness or patient benefit. Do not repeat a 610-hospital total, NHSO authorization, FDA status or current deployment count: those claims were not independently confirmed in the inspected primary source. Source boundaries are documented in siriraj-source.md.}
 \end{frame}
 
-\slsetlevel{7}\section{07 / SAFE AI}
+\slsetlevel{7}\section{07 / RESPONSIBLE AI}
 \begin{frame}[plain]
-\sldivider{7}{SAFE AI}{Own the decision, its evidence and the release record.}
+\sldivider{7}{RESPONSIBLE AI}{Own the decision, its evidence and the release record.}
 \note{Checkpoint 7. Own the decision, its evidence and the release record.}
 \end{frame}
 

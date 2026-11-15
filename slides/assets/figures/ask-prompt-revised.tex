@@ -1,0 +1,76 @@
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1mm,y=1mm]
+\node[anchor=south west,inner sep=0,text width=65mm,align=flush left,text=slaccent,font=\fontsize{8.5}{9.5}\selectfont\bfseries] at (35,70) {Example prompt: Preparing a journal club};
+\filldraw[draw=slprimary!18,fill=white,rounded corners=2mm,line width=.6pt] (35,11.5) rectangle (100,69);
+\begin{scope}[every node/.style={anchor=north west,inner xsep=1mm,inner ysep=.45mm,text width=59mm,align=flush left,fill=slprimary!7,rounded corners=1.2mm,font=\fontsize{7}{8.1}\selectfont,text=slink}]
+\hyphenpenalty=10000\relax
+\node (prompt-task) at (37,67.5) {Prepare a critical summary of the attached orthopedic research paper.};
+\node (prompt-audience) at ([yshift=-.6mm]prompt-task.south west) {Write for orthopedic residents preparing for a journal-club discussion.};
+\node (prompt-source) at ([yshift=-.6mm]prompt-audience.south west) {Use only information reported in the attached paper.};
+\node (prompt-constraints) at ([yshift=-.6mm]prompt-source.south west) {Preserve the original numerical results. Do not introduce external evidence or make causal claims unsupported by the study design.};
+\node (prompt-output) at ([yshift=-.6mm]prompt-constraints.south west) {\textbf{Create a table} with study design, population, intervention/comparator, primary outcome, key findings, and source location. Then list three study limitations.};
+\node (prompt-uncertainty) at ([yshift=-.6mm]prompt-output.south west) {\textbf{If information is absent,} write ``not reported.'' If its interpretation is ambiguous, mark it as ``uncertain'' and explain why.};
+\node (prompt-review) at ([yshift=-.6mm]prompt-uncertainty.south west) {\textbf{Review Questions:} Which findings, numerical values, or interpretations require verification against the original Methods, Results, or tables?};
+\end{scope}
+\coordinate (target-task) at ([yshift=-2mm]prompt-task.north west);
+\coordinate (target-audience) at (prompt-audience.west);
+\coordinate (target-source) at (prompt-source.west);
+\coordinate (target-constraints) at ([yshift=-2mm]prompt-constraints.north west);
+\coordinate (target-output) at (prompt-output.east);
+\coordinate (target-uncertainty) at (prompt-uncertainty.east);
+\coordinate (target-review) at (prompt-review.east);
+\foreach \n/\title/\detail/\y/\h/\target in {
+1/TASK/{What to do}/63/13/task,
+2/AUDIENCE/{Who it is for}/47.8/13/audience,
+3/{ALLOWED\\SOURCE}/{Where to obtain\\information}/32.6/13/source,
+4/CONSTRAINTS/{Rules and\\limitations}/17.4/13/constraints}{
+  \draw[slprimary!75,line width=.7pt] (31,\y) .. controls (34,\y) and ([xshift=-5mm]target-\target) .. (target-\target);
+  \fill[slprimary] (target-\target) circle[radius=.5mm];
+  \filldraw[fill=white,draw=slprimary!13,rounded corners=2mm,line width=.5pt] (4,\y-\h/2) rectangle (31,\y+\h/2);
+  \fill[slprimary!8] (8.5,\y+2) circle[radius=3mm];
+  \begin{scope}[shift={(8.5,\y+2)},draw=slprimary,line width=.65pt,line cap=round,line join=round]
+    \ifcase\n\or
+      \draw (0,0) circle[radius=1.8mm]; \draw (0,0) circle[radius=1mm]; \draw (0,0)--(2.2,2.2) (1.1,2.2)--(2.2,2.2)--(2.2,1.1);
+    \or
+      \draw (0,.9) circle[radius=.8mm]; \draw (-1.5,.6) circle[radius=.6mm]; \draw (1.5,.6) circle[radius=.6mm];
+      \draw (-1.2,-1.6) .. controls (-1.2,.1) and (1.2,.1) .. (1.2,-1.6) (-2.3,-1.4) .. controls (-2.3,-.1) and (-1.6,-.1) .. (-1.5,-.3) (2.3,-1.4) .. controls (2.3,-.1) and (1.6,-.1) .. (1.5,-.3);
+    \or
+      \draw (0,1.8)--(2,.5)--(0,-.8)--(-2,.5)--cycle; \draw (-2,-.3)--(0,-1.6)--(2,-.3) (-2,-1)--(0,-2.3)--(2,-1);
+    \or
+      \foreach \v in {-1.5,0,1.5}{\draw (-2,\v)--(2,\v);}
+      \foreach \u/\v in {1/1.5,-1/0,.5/-1.5}{\filldraw[fill=white] (\u,\v) circle[radius=.45mm];}
+    \fi
+  \end{scope}
+  \node[anchor=north west,inner sep=0,text width=17.5mm,align=flush left,text=slaccent,font=\fontsize{6.4}{7.2}\selectfont] at (12.5,\y+5) {\textbf{\n. \title}\\[.2mm]{\color{slmuted}\fontsize{6.2}{7.2}\selectfont\detail}};
+}
+\foreach \n/\title/\detail/\y/\target in {
+5/{OUTPUT\\STRUCTURE}/{How to format\\the answer}/59/output,
+6/UNCERTAINTY/{How to handle\\missing\\information}/32/uncertainty,
+7/{REVIEW\\QUESTION}/{What to check\\afterward}/17.5/review}{
+  \draw[slprimary!75,line width=.7pt] (103,\y) .. controls (101,\y) and ([xshift=5mm]target-\target) .. (target-\target);
+  \fill[slprimary] (target-\target) circle[radius=.5mm];
+  \filldraw[fill=white,draw=slprimary!13,rounded corners=2mm,line width=.5pt] (103,\y-6.5) rectangle (130,\y+6.5);
+  \fill[slprimary!8] (107.5,\y+2) circle[radius=3mm];
+  \begin{scope}[shift={(107.5,\y+2)},draw=slprimary,line width=.65pt,line cap=round,line join=round]
+    \ifnum\n=5
+      \draw[rounded corners=.3mm] (-1.8,-1.6) rectangle (1.8,1.6); \draw (-1.8,.5)--(1.8,.5) (-.5,-1.6)--(-.5,1.6) (-1.8,-.5)--(1.8,-.5);
+    \fi
+    \ifnum\n=6
+      \draw (0,0) circle[radius=1.8mm]; \node[text=slprimary,font=\fontsize{10}{10}\selectfont\bfseries,inner sep=0] at (0,0) {?};
+    \fi
+    \ifnum\n=7
+      \draw (-.4,.4) circle[radius=1.3mm]; \draw (.5,-.5)--(2,-2);
+    \fi
+  \end{scope}
+  \node[anchor=north west,inner sep=0,text width=17.5mm,align=flush left,text=slaccent,font=\fontsize{6.4}{7.2}\selectfont] at (111.5,\y+5) {\textbf{\n. \title}\\[.2mm]{\color{slmuted}\fontsize{6.2}{7.2}\selectfont\detail}};
+}
+\foreach \y/\label in {66/{A Well-formed\\Prompt},52/{Improves\\Inspectability}}{
+  \filldraw[fill=slprimary!7,draw=slprimary!20,rounded corners=1.6mm,line width=.5pt] (133,\y-5) rectangle (155,\y+5);
+  \node[inner sep=0,text width=19.5mm,align=center,text=slaccent,font=\fontsize{7.5}{8.6}\selectfont\bfseries] at (144,\y) {\label};
+}
+\draw[slprimary,line width=.8pt,-{Stealth[length=1.6mm]}] (144,61)--(144,57);
+\draw[slprimary,line width=.8pt,-{Stealth[length=1.6mm]}] (144,47)--(144,44);
+\filldraw[fill=red!5,draw=red!65!black,rounded corners=1.6mm,line width=.5pt] (133,32) rectangle (155,44);
+\draw[red!75!black,line width=1pt,line cap=round] (138.9,40.6)--(141.1,38.4) (138.9,38.4)--(141.1,40.6);
+\node[inner sep=0,text=red!75!black,font=\fontsize{7.5}{8.6}\selectfont\bfseries] at (145.3,39.5) {NOT};
+\node[inner sep=0,text width=19.5mm,align=center,text=red!75!black,font=\fontsize{7.5}{8.6}\selectfont\bfseries] at (144,36.2) {Establish Truth};
+\end{tikzpicture}

@@ -6,13 +6,15 @@ Guideline: `/Users/imtk/Desktop/AI in Orthopedics/slide-guideline-latex/main.tex
 Controlling plan: `/Users/imtk/Desktop/AI in Orthopedics/presentation.md`  
 Status: **APPROVED — existing user approval of presentation.md and instruction to create the deck now, with slight changes. No further approval round.**
 
-**Current revision: 73 frames** — one cover, 65 content frames and exactly seven checkpoint pages. The initial 50-frame table below is historical; current numbers and coverage are in `coverage-verification.md` and `build/revised-frame-map.json`.
+**Current approved revision (15 November 2026): 78 frames.** Split former page 9 into page 9, Six practical use cases, and page 10, Research findings, using the user's six use cases and study findings. The latest style update uses six icon cards with concise captions on page 9 and a good-finding-then-caution sequence in each page 10 panel: 88.2% clarity followed by 7.9% fabricated citations on the left, and 90/100 AAOS agreement plus 78/100 agreement with the physician's plan followed by patient-factor/severity/progression errors on the right. Full descriptions and additional study endpoints remain in presenter notes. The prior prompt and prompt-chain slides move to pages 11–12. Page 11 now uses the user-supplied seven-part orthopedic journal-club prompt, with its exact instructions and updated callout descriptions. The original slide title is retained; the bold example heading sits above, outside the prompt box. Component boxes have equal widths and top-aligned icons; the three stacked inspectability reminders are slimmer. Tools pages are now 8, 14, 20, 38, 49 and 58; model provenance is page 66. The current full sequence is in `build/revised-frame-map.json`. Earlier tables and revision notes below are historical.
+
+Revision sources: the user's supplied wording and `01-ask/report/main.pdf` with its corresponding TeX/bibliography. No other teaching content is added or removed. Verified total: **77 + 1 = 78**.
 
 ## Production decisions
 
 - **50 frames:** one cover, 42 plan content pages, exactly seven checkpoint divider pages. The final plan page becomes the frame titled exactly **Key Takeaways**, preserving its practical decision card substance.
-- Preserve the guideline's existing fonts, palette, cover, seven checkpoint titles and progress tracker. Every content frame shows all seven checkpoint labels and highlights the current checkpoint. Intro pages show the complete journey with ASK selected; their prose explains the rail applies throughout.
-- Exactly one checkpoint divider before each of ASK, INTEGRATE, RESEARCH, AUTOMATE, PROTOTYPE, DEVELOP and SAFE AI. No extra section-divider pages and no References frame.
+- Preserve the guideline's existing fonts, palette, cover, seven checkpoint titles and progress tracker. Every content frame shows all seven checkpoint labels and highlights the current checkpoint. The two user-requested audience-question pages (2–3) show the complete journey without an active checkpoint; other intro pages show ASK selected; their prose explains the rail applies throughout.
+- Exactly one checkpoint divider before each of ASK, INTEGRATE, RESEARCH, AUTOMATE, PROTOTYPE, DEVELOP and RESPONSIBLE AI. No extra section-divider pages and no References frame.
 - Levels RESEARCH and AUTOMATE retain 10 and 8 content pages respectively. Practical artifacts carry the story: prompt, citation audit, search record, evidence matrix, manuscript audit, bounded agent packet, independent fixture, model evaluation and release decision.
 - English is the report language. Retain the guideline's Thai cover subtitle if desired; keep report material and source names in English. No invented author, institution, logo, clinical image, patient example, data, demonstration result or new factual claim.
 - Each content frame has at most four short bullets per list; split into two columns/cards for the five-part safety rail or use a table. Presenter details belong in notes. Copy source diagrams as editable TikZ with guideline roles; select a readable subset of table rows rather than shrinking dense tables.
@@ -101,13 +103,13 @@ The **Plan** column points directly to the detailed objective, content and prese
 | 41 | 06 / DEVELOP; level 6 | Aggregate accuracy hides the errors that matter in practice | table | 06-develop:tab:synthetic-two-by-two | 34 | keep |
 | 42 | 06 / DEVELOP; level 6 | Clinical value must be tested with clinicians using the AI | two-column table + bullets | 06-develop:tab:human-ai; 06-develop:fig:evidence-ladder | 35 | keep |
 | 43 | 06 / DEVELOP; level 6 | Medical foundation models are starting points that need local evidence | table | 06-develop:tab:model-provenance | 36 | keep |
-| 44 | 07 / SAFE AI; level 7 | SAFE AI | section divider | `sldivider{7}{SAFE AI}`; Apply privacy, evidence, verification, oversight and accountability at every level. | checkpoint 7 of 7 | keep |
-| 45 | 07 / SAFE AI; level 7 | Privacy review begins before patient information reaches a tool | full-width figure | 07-responsible-ai:fig:privacy-flow | 37 | keep |
-| 46 | 07 / SAFE AI; level 7 | Evidence checks must verify the exact claim, not just its citation | full-width figure | 07-responsible-ai:fig:claim-audit | 38 | keep |
-| 47 | 07 / SAFE AI; level 7 | Human oversight needs authority to reject or stop an AI action | full-width figure | 07-responsible-ai:fig:oversight-loop | 39 | keep |
-| 48 | 07 / SAFE AI; level 7 | Clinical, research, publication, and deployment approvals remain separate | two-column table + bullets | 07-responsible-ai:tab:responsibility; 07-responsible-ai:fig:governance-layers | 40 | keep |
-| 49 | 07 / SAFE AI; level 7 | The five-check safety rail must grow stronger as consequences rise | figure + two-column checklist | 07-responsible-ai:fig:safety-rail; 07-responsible-ai:tab:level-gates | 41 | keep |
-| 50 | 07 / SAFE AI; level 7 | Key Takeaways | key takeaways | All seven report summaries and keytakeaways (closing four bullets) | 42 | keep |
+| 44 | 07 / RESPONSIBLE AI; level 7 | RESPONSIBLE AI | section divider | `sldivider{7}{RESPONSIBLE AI}`; Apply privacy, evidence, verification, oversight and accountability at every level. | checkpoint 7 of 7 | keep |
+| 45 | 07 / RESPONSIBLE AI; level 7 | Privacy review begins before patient information reaches a tool | full-width figure | 07-responsible-ai:fig:privacy-flow | 37 | keep |
+| 46 | 07 / RESPONSIBLE AI; level 7 | Evidence checks must verify the exact claim, not just its citation | full-width figure | 07-responsible-ai:fig:claim-audit | 38 | keep |
+| 47 | 07 / RESPONSIBLE AI; level 7 | Human oversight needs authority to reject or stop an AI action | full-width figure | 07-responsible-ai:fig:oversight-loop | 39 | keep |
+| 48 | 07 / RESPONSIBLE AI; level 7 | Clinical, research, publication, and deployment approvals remain separate | two-column table + bullets | 07-responsible-ai:tab:responsibility; 07-responsible-ai:fig:governance-layers | 40 | keep |
+| 49 | 07 / RESPONSIBLE AI; level 7 | The five-check safety rail must grow stronger as consequences rise | figure + two-column checklist | 07-responsible-ai:fig:safety-rail; 07-responsible-ai:tab:level-gates | 41 | keep |
+| 50 | 07 / RESPONSIBLE AI; level 7 | Key Takeaways | key takeaways | All seven report summaries and keytakeaways (closing four bullets) | 42 | keep |
 
 ## Content handling notes
 
@@ -118,7 +120,7 @@ The **Plan** column points directly to the detailed objective, content and prese
 - AUTOMATE pages 20–27 distinguish chat, fixed workflow and conditional tool use. Use Claude Cowork only as the report's dated product example. Reuse report field-level evidence and exact-action approval material. Page 26's four synthetic tests are source omission/conflict, malicious instruction, unauthorized side effect, and reject/recover; no invented pass rate.
 - PROTOTYPE pages 28–30 retain narrow orthopedic candidate tasks and independent expected outputs. Mention Claude Code, Colab, AI Studio and Lovable in notes or the task/tool cue where supported. Do not turn a source scoring fixture into a patient result or clinical score recommendation.
 - DEVELOP pages 31–36 cover intended use, motion measurement, data/labels, leakage, task-matched metrics, clinician-with-AI evaluation and model provenance. If page 34 uses numbers, copy exactly the report's **1,000 synthetic examinations**, 10% versus 50% prevalence, fixed 90% sensitivity/specificity, 50% versus 90% PPV. Page 35 keeps Anderson's 24 clinicians/175 cases and 0.90→0.94 AUC distinct from Prucker's two-reader speed result, with no patient-benefit claim. Page 36 identifies exact model families and leaves Medical ThaiLLM unresolved rather than inventing a model.
-- SAFE AI pages 37–41 apply all five checks. Privacy is the whole data flow; keep DICOM/metadata and contextual identifiers in notes. Governance wording is report-grounded education, not new legal advice or a claim of local authorization. Page 41 shows five checks in a table or two lists of three/two items, not six crowded bullets.
+- RESPONSIBLE AI pages 37–41 apply all five checks. Privacy is the whole data flow; keep DICOM/metadata and contextual identifiers in notes. Governance wording is report-grounded education, not new legal advice or a claim of local authorization. Page 41 shows five checks in a table or two lists of three/two items, not six crowded bullets.
 - Final page 42 is titled **Key Takeaways** and uses four practical actions from the approved closing page and report summaries: state the task/artifact; choose necessary capability; name evidence/check/reviewer; retain a draft or defer where authority/evidence is absent. Nothing follows it.
 
 ## Topic coverage
@@ -338,3 +340,24 @@ Current final deck: **73 pages**, 65 sourced content frames, exactly seven check
 | 62 | Make later PROM/readmission exclusion from predictor inputs explicit |
 
 All 13 contact sheets were reviewed, with dense/questionable pages opened individually and page 36 reopened after the final one-line content adjustment. No clipping, footer collision or main-content legibility defect remains. No crop, page split or removal was needed during this QA pass. The final official build checker exits **0** for 73 pages; see `VALIDATION.md`.
+
+## User-requested audience opening — 13 November 2026
+
+Inserted two slides as pages 2–3 after the cover: a centered Thai audience question, then the same question surrounded by the six supplied prompts in bubbles. Both use the standard content footer with no selected checkpoint. All former pages 2–73 shift forward by two pages. The cover remains page 1. The prompts are user-supplied discussion questions, so these two slides have no research source line.
+
+## Page 4 diagram revision
+
+Title: The right AI level depends on the task and its risk. Six ascending blue cards with editable line icons use the user-supplied ASK, INTEGRATE, RESEARCH, AUTOMATE, PROTOTYPE and DEVELOP descriptions. The lower bar reads More Capability → More Autonomy → More Risk → More Governance. No pages added or removed.
+
+## Opening-page revision — 14 November 2026
+
+Page 4 retains its current six-level diagram and now has a neutral tracker. Removed the former pages 5–7. New page 5 follows the supplied output/consequence decision-tree reference. New page 6 pairs a two-column Level/Tools table, with official identity assets, and the five-part Responsible AI safety rail. Both new pages have neutral trackers. The ASK checkpoint now begins on page 7; all former pages 8–75 follow unchanged, with page numbers reduced by one. The deck contains 74 pages. Logo provenance and text-only project identities are documented in `assets/logos/README.md` and `sources.json`.
+
+### Follow-up revisions — 14 November 2026
+
+Removed the four numbered risk factors from page 5. Page 6 now follows pages 8–9: the standard frame title, white background, booktabs rules, and existing typography. Hermes Agent joins Claude Cowork under AUTOMATE. The Stanford reviewer S mark and color ThaiLLM mark match the supplied references; Scopus is removed from this overview. Both tables, all six level rows, and the neutral tracker remain.
+
+
+### DEVELOP model additions — 15 November 2026
+
+Added the user-requested SKELEX and MedSigLIP to page 6 (level overview), page 57 (DEVELOP gallery) and page 65 (exact provenance table), with corresponding presenter notes and official source links. No frames added or removed. SKELEX: MAE-pretrained musculoskeletal X-ray foundation model with reconstruction/anomaly-map and downstream fine-tuning code. MedSigLIP: medical image/text embeddings for classification and retrieval, without text generation. Both remain developer starting points requiring task-specific local evaluation. Exact text names are used for both new gallery entries. Sources checked: https://github.com/skhoha/SKELEX and https://developers.google.com/health-ai-developer-foundations/medsiglip/model-card.

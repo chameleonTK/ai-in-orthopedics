@@ -1,0 +1,50 @@
+\newcommand{\sltoolmark}[3]{%
+  \begin{minipage}[c]{#3mm}\centering
+  \includegraphics[width=12mm,height=3.5mm,keepaspectratio]{assets/logos/#1-slide.png}\par
+  \vspace{.2mm}{\fontsize{5.8}{6.5}\selectfont #2\par}
+  \end{minipage}}
+\newsavebox{\slleveltable}
+\newsavebox{\slreviewtablebox}
+\newlength{\slreviewgap}
+\begin{columns}[T,onlytextwidth]
+\column{.76\textwidth}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.05}
+\global\setbox\slleveltable=\hbox{\begin{tabular}{@{}p{.20\linewidth} p{.77\linewidth}@{}}\toprule
+\textbf{Level} & \textbf{Tools}\\\midrule
+\textbf{1 ASK} &
+\sltoolmark{chatgpt}{ChatGPT}{25}\sltoolmark{gemini}{Gemini}{25}\sltoolmark{claude}{Claude}{25}\\[1.2mm]
+\textbf{2 INTEGRATE} &
+\sltoolmark{docs}{Docs}{10.8}\sltoolmark{sheets}{Sheets}{10.8}\sltoolmark{slides}{Slides}{10.8}\sltoolmark{canva}{Canva}{10.8}\sltoolmark{word}{Word}{10.8}\sltoolmark{excel}{Excel}{10.8}\sltoolmark{powerpoint}{PowerPoint}{10.8}\\[1.2mm]
+\textbf{3 RESEARCH} &
+\sltoolmark{storm}{STORM}{15.3}\sltoolmark{pubmed}{PubMed}{15.3}\sltoolmark{consensus}{Consensus}{15.3}\sltoolmark{researchrabbit}{ResearchRabbit}{15.3}\sltoolmark{connectedpapers}{Connected Papers}{15.3}\par\vspace{1mm}
+\sltoolmark{notebooklm}{Gemini Notebook}{15.3}\sltoolmark{obsidian}{Obsidian}{15.3}\sltoolmark{reviewer}{Stanford\\Agentic Reviewer}{15.3}\sltoolmark{journalfinder}{Journal Finder}{15.3}\\[1.2mm]
+\textbf{4 AUTOMATE} &
+\sltoolmark{claude}{Claude Cowork}{38}\sltoolmark{hermes}{Hermes Agent}{38}\\[1.2mm]
+\textbf{5 PROTOTYPE} &
+\sltoolmark{claude}{Claude Code}{19}\sltoolmark{colab}{Google Colab}{19}\sltoolmark{aistudio}{Google AI Studio}{19}\sltoolmark{lovable}{Lovable}{19}\\[1.2mm]
+\textbf{6 DEVELOP} &
+\sltoolmark{medgemma}{MedGemma}{12.7}\parbox[c][6.5mm][c]{12.7mm}{\centering\fontsize{6.5}{8}\selectfont Medical\\SAM 2}\parbox[c][6.5mm][c]{12.7mm}{\centering\fontsize{7}{8}\selectfont MedSAM3}\sltoolmark{thaillm}{ThaiLLM}{12.7}\parbox[c][6.5mm][c]{12.7mm}{\centering\fontsize{7}{8}\selectfont SKELEX}\parbox[c][6.5mm][c]{12.7mm}{\centering\fontsize{7}{8}\selectfont MedSigLIP}\\
+\bottomrule
+\end{tabular}}
+\usebox{\slleveltable}
+\column{.22\textwidth}
+\small\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.1}
+\newcommand{\slreviewtable}{\begin{tabular}{@{}p{\linewidth}@{}}\toprule
+\textbf{Responsible AI}\\\midrule
+{\fontsize{8}{10}\selectfont\textbf{Privacy}}\par
+{\fontsize{7}{8.5}\selectfont\color{slmuted}Appropriate data input}\\\noalign{\vskip\slreviewgap}
+{\fontsize{8}{10}\selectfont\textbf{Evidence}}\par
+{\fontsize{7}{8.5}\selectfont\color{slmuted}Original source support}\\\noalign{\vskip\slreviewgap}
+{\fontsize{8}{10}\selectfont\textbf{Verification}}\par
+{\fontsize{7}{8.5}\selectfont\color{slmuted}Independent checks}\\\noalign{\vskip\slreviewgap}
+{\fontsize{8}{10}\selectfont\textbf{Human oversight}}\par
+{\fontsize{7}{8.5}\selectfont\color{slmuted}Authority to reject}\\\noalign{\vskip\slreviewgap}
+{\fontsize{8}{10}\selectfont\textbf{Accountability}}\par
+{\fontsize{7}{8.5}\selectfont\color{slmuted}Named decision owner}\\
+\bottomrule
+\end{tabular}}
+\setlength{\slreviewgap}{2mm}
+\sbox{\slreviewtablebox}{\slreviewtable}
+\addtolength{\slreviewgap}{\dimexpr(\ht\slleveltable+\dp\slleveltable-\ht\slreviewtablebox-\dp\slreviewtablebox)/4\relax}
+\slreviewtable
+\end{columns}
