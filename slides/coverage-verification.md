@@ -1,3 +1,9 @@
+# INTEGRATE redesign — 15 November 2026
+
+Current pages 15–18 follow `plan-pages-15-18.md`: page 15 shows four tool/function columns; page 16 pairs wrong cells, stale charts and incorrect anatomy with checks and a source-to-release flow; page 17 distinguishes patient handout review from scientific figure review, including anatomy, labels, orientation, implants and fabricated details; page 18 shows the explicitly retracted rat figure and two separate 24/24 study-rating endpoints. The rat figure is not part of the musculoskeletal study. All four pages cite public primary sources rather than internal reports. Total remains 78 pages; earlier mappings below are historical.
+
+---
+
 # Current two-page ASK split — 15 November 2026
 
 The deck has 78 pages. Former page 9 is now page 9, Six practical use cases, and page 10, Research findings. Page 9 presents six use cases as icon cards with shortened captions. Page 10 pairs positive findings with cautions: the left panel starts with 228 AI-generated hip-fracture management recommendations and 88.2% excellent advice clarity, followed by 7.9% fabricated citations (explicitly out of 2,556 citations). The right panel starts with 90/100 selected-AAOS-guideline agreement and 78/100 agreement with the physician's plan in 100 orthopedic vignettes, followed by errors integrating patient factors and assessing disease severity and progression. The full descriptions and 1.1% guideline-reference overlap remain in presenter notes. Pages 1–8 retain their content; former pages 10–77 move to 11–78 with unchanged content apart from their automatic page numbers. Tools galleries are now 8, 14, 20, 38, 49 and 58; the model-provenance table is page 66. `build/revised-frame-map.json` records all 78 frames.
@@ -132,3 +138,36 @@ Pages 2–3 contain the user-supplied Thai audience question and six discussion 
 ## Rendering verification
 
 Official `build_check.py` exited **0** for the final 73-page deck. All 13 final contact sheets were visually reviewed, and questionable/new dense slides were opened individually. All 65 content frames have source lines; all 73 have notes. All non-cover pages retain the complete seven-mode tracker, confirmed in the rendered PDF text as well as visual review. No slides were cropped into images, no report-PDF screenshots were used, and no final QA page split was necessary. See `VALIDATION.md` for the final build hash and per-page corrections.
+
+
+## RESEARCH pages 21–36 revision — 25 November 2026
+
+The user-supplied revised plan replaces current PDF pages 21–36 one-for-one. The deck remains 78 pages, with the RESEARCH tools gallery on page 20 and AUTOMATE beginning on page 37. Revised assets are editable page fragments in `assets/figures/research/`, reusing the existing palette, local tool logos and journey footer. A six-stage research tracker appears on these pages; its active stages are QUESTION, SEARCH and STUDY EVIDENCE.
+
+| Current PDF pages | Revised coverage |
+|---|---|
+| 21 | Six stages and research-artifact traceability |
+| 22–23 | Nine-tool comparison: features, use and limitations |
+| 24–27 | Clinical uncertainty, FINER, PICOTS and STORM with evaluation limits |
+| 28–32 | Database and supplementary searching, PubMed draft, Consensus, citation networks and search records |
+| 33–36 | Underlying-study linkage, extraction schema, Gemini Notebook workflow, extraction studies and provisional gaps |
+
+The worked TKA question targets patient-reported function at 12 months. Page 36 deliberately retains a synthetic 3-month study as indirect evidence and the impossible 31/30 numerator as a red extraction warning. Public interface images illustrate tool entry points; no worked query or extraction was executed. Provenance: `assets/figures/research/IMAGE-SOURCES.md`. The approved plan and final checks are in `build/research-pages-21-36/`.
+
+This revision implements only requested pages 21–36 of the supplied 21–45 plan; it does not insert the plan’s subsequent design, manuscript or submission pages. Original main-source comments and all source frames outside 21–36 are preserved.
+
+
+## RESEARCH continuation — nine pages inserted on 25 November 2026
+
+The approved plan’s pages 37–45 are inserted after the revised page 36. All 78 existing frames are retained. The deck now has 87 pages, with the original page 37 AUTOMATE divider moving to page 46. Research pages 21–45 now cover the full six-stage plan.
+
+| Current PDF pages | Added coverage |
+|---|---|
+| 37–39 | Study design, estimand, data dictionary, synthetic code checks, Obsidian and Gemini Notebook |
+| 40–42 | Claim ledger, confidence intervals, citation accuracy, AI manuscript critique and its evidence limits |
+| 43–44 | Journal verification and AI-use documentation |
+| 45 | Verifiable research artifacts, traceability, verification and human accountability |
+
+The new frames reuse the existing research components, fonts, navigation, colors and logos. Editable fragments are `assets/figures/research/page-37.tex` through `page-45.tex`. Public tool entry screenshots are instructional illustrations, with provenance in `assets/figures/research/IMAGE-SOURCES.md`. The source plan is `plan-pages-37-45.md`. No journal match, manuscript upload, AI review or analysis experiment was performed.
+
+Tools-gallery positions are now ASK 8, INTEGRATE 14, RESEARCH 20, AUTOMATE 47, PROTOTYPE 58 and DEVELOP 67. The original page mapping, preservation checks and review notes are in `build/research-pages-37-45/`.

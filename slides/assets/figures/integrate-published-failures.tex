@@ -1,0 +1,14 @@
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1mm,y=1mm,
+  every node/.style={inner sep=0,align=left},line cap=round,line join=round]
+
+\foreach \y/\label in {59/Wrong anatomy,50/Wrong label,41/Wrong orientation,31/Wrong implant configuration}{
+  \node[anchor=west,align=flush left,text width=17mm,inner sep=1mm,minimum height=6mm,fill=slwarn!8,rounded corners=2pt,text=slwarn,font=\fontsize{7}{8.5}\selectfont] at (10,\y) {\hyphenpenalty=10000 \label};
+}
+\node at (56,47) {\href{https://www.frontiersin.org/news/2024/02/16/frontiers-statement-concerning-the-article-cellular-functions-of-spermatogonial-stem-cells}{\includegraphics[width=47mm,height=39mm,keepaspectratio]{assets/figures/frontiers-retracted-rat-2024.jpg}}};
+\node[anchor=north west,text width=70mm,text=slmuted,font=\fontsize{7}{9}\selectfont] at (10,21) {Sources: \href{https://www.frontiersin.org/news/2024/02/16/frontiers-statement-concerning-the-article-cellular-functions-of-spermatogonial-stem-cells}{Frontiers statement, 16 February 2024}};
+\fill[slprimary!5,rounded corners=3pt] (84,14) rectangle (150,73);
+\node[anchor=north west,align=flush left,text width=60mm,text=slink,font=\fontsize{9.5}{10.5}\selectfont] at (87,71) {\hyphenpenalty=10000 ChatGPT-4-generated musculoskeletal illustrations received \textbf{below-average ratings} for annotation accuracy and research usability.};
+\node[anchor=north west,text width=60mm,text=slmuted,font=\fontsize{7}{8.5}\selectfont] at (87,55) {From 24 generated illustrations / 4 expert reviewers};
+\node at (117,32.5) {\includegraphics[width=60mm,height=37mm,keepaspectratio]{assets/figures/ajmera-2024-ankle-illustrations.jpg}};
+\node[anchor=north west,text=slmuted,font=\fontsize{7}{9}\selectfont] at (87,12) {Sources: \href{https://pubmed.ncbi.nlm.nih.gov/38438538/}{Ajmera et al. (2024)}};
+\end{tikzpicture}

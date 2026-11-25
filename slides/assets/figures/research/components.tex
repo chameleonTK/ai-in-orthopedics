@@ -1,0 +1,18 @@
+\definecolor{researchred}{HTML}{B23A3A}
+\newcommand{\researchnav}[1]{%
+  \foreach \n/\lab [evaluate=\n as \x using {10+(\n-1)*23.5}] in {1/QUESTION,2/SEARCH,3/LIT. REVIEW,4/{DESIGN / ANALYSIS},5/MANUSCRIPT,6/SUBMISSION}{%
+    \ifnum\n=#1
+      \fill[slprimary,rounded corners=1.2pt] (\x,68) rectangle (\x+22.5,72);
+      \node[text=white,font=\fontsize{6.5}{7.5}\selectfont\bfseries] at (\x+11.25,70) {0\n\enspace\lab};
+    \else
+      \fill[slprimary!6,rounded corners=1.2pt] (\x,68) rectangle (\x+22.5,72);
+      \node[text=slmuted,font=\fontsize{6.5}{7.5}\selectfont] at (\x+11.25,70) {0\n\enspace\lab};
+    \fi
+  }}
+\newcommand{\researchtakeaway}[1]{%
+  \fill[sltake!7,rounded corners=2pt] (10,17.5) rectangle (150,22.5);
+  \fill[sltake] (10,17.5) rectangle (11,22.5);
+  \node[anchor=west,text width=135mm,text=sltake,font=\fontsize{9}{10.5}\selectfont\bfseries] at (13,20) {#1};}
+\newcommand{\researchsources}[1]{%
+  \node[anchor=south west,text width=140mm,align=left,text=slmuted,font=\fontsize{6.5}{7.5}\selectfont] at (10,11.5) {Source: #1};}
+\tikzset{research canvas/.style={remember picture,overlay,shift={(current page.south west)},x=1mm,y=1mm,every node/.style={inner sep=0,align=left},line cap=round,line join=round},research card/.style={draw=slprimary!25,fill=slprimary!5,rounded corners=2pt,line width=.5pt},research text/.style={text=slink,font=\fontsize{9}{10.5}\selectfont},research small/.style={text=slmuted,font=\fontsize{7.5}{9}\selectfont},research heading/.style={text=slprimary,font=\fontsize{10}{11.5}\selectfont\bfseries},research arrow/.style={-{Stealth[length=1.5mm]},draw=slprimary!65,line width=.7pt}}

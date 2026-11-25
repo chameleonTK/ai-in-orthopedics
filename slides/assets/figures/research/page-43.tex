@@ -1,0 +1,55 @@
+\begin{tikzpicture}[research canvas]
+  \researchnav{6}
+
+  \path[research card] (10,42) rectangle (56,65);
+  \node[research text,text=slprimary,anchor=west] at (12,62.5)
+    {\textbf{Manuscript title and abstract}};
+  \node[research small,text=slink,anchor=north west,font=\fontsize{7.15}{9}\selectfont] at (12,59.8)
+    {\textit{Home-Based versus Supervised}\\
+     \textit{Outpatient Rehabilitation Following}\\
+     \textit{Total Knee Arthroplasty: A Comparative}\\
+     \textit{Study of Functional Outcomes}};
+
+  \path[research card] (60,42) rectangle (109,65);
+  \node[anchor=west] at (62,62.5) {\includegraphics[width=4mm]{assets/logos/elsevier-2019-slide.png}};
+  \node[research text,text=slprimary,anchor=west] at (67.5,62.5)
+    {\textbf{Elsevier Journal Finder}};
+  \node[anchor=north west] at (62,59.9)
+    {\includegraphics[width=45mm,trim=218bp 500bp 316bp 245bp,clip]{assets/figures/research/journalfinder-public-interface.png}};
+
+  \path[research card] (113,42) rectangle (150,65);
+  \node[research text,text=slprimary,anchor=west] at (115,62.5) {\textbf{Candidate journals}};
+  \foreach \x/\candidate in {115/A,126.3/B,137.6/C}{%
+    \path[draw=slprimary!25,fill=white,rounded corners=1pt,line width=.4pt]
+      (\x,50) rectangle (\x+10.4,59.5);
+    \node[research text,text=slprimary] at (\x+5.2,54.75) {\textbf{\candidate}};
+  }
+  \draw[research arrow] (56.6,53.7)--(59.3,53.7);
+  \draw[research arrow] (109.6,53.7)--(112.3,53.7);
+
+  \node[research text,text=slprimary,anchor=west] at (10,38.7)
+    {\textbf{Independently verify each candidate}};
+  \node[research text,text=slprimary,anchor=east] at (150,38.7)
+    {\textbf{Then select a journal}};
+  \draw[slprimary!30,line width=.45pt] (10,36.5)--(150,36.5);
+  \draw[slprimary!20,line width=.4pt] (74,35.5)--(74,16.5);
+  \foreach \y/\criterion/\source in {
+    32.5/{Aims and scope}/{Official journal website},
+    27.8/{Article type}/{Guide for Authors},
+    23.1/{Research audience}/{Recent journal articles},
+    18.4/{Indexing}/{Authoritative indexing database}}{%
+    \node[research small,text=slink,anchor=west] at (10,\y) {\textbf{\criterion}};
+    \node[research small,text=slink,anchor=west,text width=37mm] at (35,\y) {\source};
+  }
+  \foreach \y/\criterion/\source in {
+    32.5/{Publication charges}/{Official journal fee information},
+    27.8/{Reporting requirements}/{Guide for Authors},
+    23.1/{AI-use policy}/{Current journal and publisher rules}}{%
+    \node[research small,text=slink,anchor=west] at (76,\y) {\textbf{\criterion}};
+    \node[research small,text=slink,anchor=west,text width=42mm] at (106,\y) {\source};
+  }
+
+  \researchsources{\href{https://journalfinder.elsevier.com/}{Elsevier Journal Finder};}
+\end{tikzpicture}
+
+\note{Use the synthetic TKA manuscript to demonstrate the sequence from manuscript title and abstract to Journal Finder, candidate journals, independent verification and final selection. Elsevier's journal selection guidance describes matching a title and abstract to Elsevier journals. The public interface shown here has Match my abstract selected. No title or abstract was submitted, and candidates A, B and C illustrate placeholders for a future shortlist. For each real candidate, use the official journal website for its aims and scope, the Guide for Authors for article types and reporting requirements, recent papers for audience, official journal fee information for publication charges, and the current journal and publisher instructions for AI-use rules. Verify indexing in the relevant authoritative database. PubMed is a citation search resource, PubMed Central is a full-text archive, and MEDLINE is a bibliographic database of indexed citations. Search the NLM Catalog by title or ISSN and read Current Indexing Status to verify whether the journal is currently indexed in MEDLINE. A match identifies a candidate for assessment and provides no prediction of editorial acceptance.}

@@ -1,0 +1,82 @@
+\begin{tikzpicture}[research canvas]
+\researchnav{0}
+
+\foreach \stage/\heading/\artifact/\responsibility/\tools [evaluate=\stage as \x using {10+23.5*(\stage-1)}] in {
+  1/Question/{PICOTS and\\question record}/{Clinical relevance\\and feasibility}/STORM,
+  2/Search/{Search strategy\\Screening log}/{Retrieval and\\eligibility}/{PubMed, Consensus\\ResearchRabbit\\Connected Papers},
+  3/{Lit. Review}/{Verified\\literature matrix\\Gap statement}/{Extraction accuracy\\and appraisal}/{Gemini Notebook\\Obsidian},
+  4/{Design and\\analysis}/{Protocol, data\\dictionary and\\analysis plan}/{Scientific and\\statistical validity}/{Obsidian\\Gemini Notebook},
+  5/Manuscript/{Claim ledger\\Revision record}/{Accuracy and\\interpretation}/{Stanford Agentic\\Reviewer\\Gemini Notebook},
+  6/Submission/{Journal checklist\\and AI-use\\disclosure}/{Publication\\compliance}/{Elsevier Journal\\Finder}}{
+  \draw[research card] (\x,32.1) rectangle (\x+22.5,64.6);
+  \fill[slprimary] (\x+4.6,61.3) circle[radius=1.75mm];
+  \node[text=white,font=\fontsize{7.5}{8.5}\selectfont\bfseries] at (\x+4.6,61.3) {0\stage};
+  \node[research heading,anchor=north west,font=\fontsize{9}{8.5}\selectfont\bfseries] at (\x+1.4,58.4) {\heading};
+  \node[research text,anchor=north west,font=\fontsize{8}{8.2}\selectfont\bfseries] at (\x+1.4,52.3) {\artifact};
+  \draw[slprimary!25] (\x+1.4,44.3) -- (\x+21.1,44.3);
+  \node[research small,anchor=north west,text=slink,font=\fontsize{7.2}{7.2}\selectfont] at (\x+1.4,43.3) {\responsibility};
+  \node[research small,anchor=north west,font=\fontsize{6.5}{6}\selectfont] at (\x+1.4,38.3) {\tools};
+  \ifnum\stage<6
+    \draw[research arrow,-{Stealth[length=.7mm,width=.9mm]}] (\x+22.1,55.8) -- (\x+23.85,55.8);
+  \fi
+}
+
+\begin{scope}[draw=slprimary,line width=.65pt]
+  \begin{scope}[shift={(27.9,61.3)}]
+    \draw (0,0) circle[radius=1.65mm];
+    \draw (-.5,.55) .. controls (-.4,1) and (.55,1) .. (.55,.4)
+      .. controls (.55,.05) and (0,.03) .. (0,-.35);
+    \fill[slprimary,draw=none] (0,-.85) circle[radius=.17mm];
+  \end{scope}
+  \begin{scope}[shift={(51.4,61.3)}]
+    \draw (-.3,.3) circle[radius=1.1mm] (.5,-.55) -- (1.5,-1.55);
+  \end{scope}
+  \begin{scope}[shift={(74.9,61.3)}]
+    \draw (-1.5,-1.2) rectangle (1.5,1.2) (-1.5,.4) -- (1.5,.4)
+      (-1.5,-.4) -- (1.5,-.4) (-.3,-1.2) -- (-.3,1.2);
+  \end{scope}
+  \begin{scope}[shift={(98.4,61.3)}]
+    \draw (-1.55,1.15) -- (-1.55,-1.15) -- (1.55,-1.15)
+      (-1.05,-.45) -- (-.35,.35) -- (.35,.05) -- (1.25,1.05);
+  \end{scope}
+  \begin{scope}[shift={(121.9,61.3)}]
+    \draw (-1.1,-1.4) -- (-1.1,1.4) -- (.5,1.4) -- (1.1,.8) -- (1.1,-1.4) -- cycle;
+    \draw (-.65,.35) -- (.65,.35) (-.65,-.2) -- (.65,-.2) (-.65,-.75) -- (.3,-.75);
+  \end{scope}
+  \begin{scope}[shift={(145.4,61.3)}]
+    \draw (-1.5,-.35) -- (-.65,-1.2) -- (1.35,1.1);
+  \end{scope}
+\end{scope}
+
+\foreach \x/\principle/\action in {
+  13.2/Traceability/Trace claims to original evidence,
+  60.2/Verification/Independently check AI outputs,
+  107.2/Accountability/Assign a human to each decision}{
+  \fill[slprimary!9] (\x,28.2) circle[radius=3.1mm];
+  \node[research heading,anchor=west] at (\x+4.7,29.65) {\principle};
+  \node[research small,anchor=west,text=slink] at (\x+4.7,26.6) {\action};
+}
+
+\begin{scope}[draw=slprimary,line width=.65pt]
+  \begin{scope}[shift={(13.2,28.2)}]
+    \draw[rotate=44,rounded corners=.65mm] (-2.08,-.62) rectangle (-.06,.62);
+    \draw[rotate=44,rounded corners=.65mm] (.06,-.62) rectangle (2.08,.62);
+    \draw[rotate=44] (-.85,0) -- (.85,0);
+  \end{scope}
+  \begin{scope}[shift={(60.2,28.2)}]
+    \draw (0,1.9) -- (1.65,1.35) -- (1.65,.2)
+      .. controls (1.65,-.8) and (.8,-1.45) .. (0,-1.95)
+      .. controls (-.8,-1.45) and (-1.65,-.8) .. (-1.65,.2) -- (-1.65,1.35) -- cycle;
+    \draw (-.8,.1) -- (-.25,-.45) -- (.85,.65);
+  \end{scope}
+  \begin{scope}[shift={(107.2,28.2)}]
+    \draw (-.45,.98) circle[radius=.7mm];
+    \draw (-2,-1.5) -- (-2,-.95) .. controls (-2,.28) and (.65,.28) .. (.65,-.95) -- (.65,-1.5);
+    \draw (1.05,-.3) -- (1.53,-.8) -- (2.45,.3);
+  \end{scope}
+\end{scope}
+
+\researchtakeaway{AI can speed research. Validity needs sound methods, good evidence and human judgment.}
+\researchsources{\href{https://training.cochrane.org/handbook}{Cochrane Handbook}; \href{https://doi.org/10.1136/bmj.n71}{PRISMA 2020}; \href{https://www.icmje.org/recommendations/}{ICMJE Recommendations}.}
+\end{tikzpicture}
+\note{Read each stage from the artifact to retain, to the check a researcher owns, to the tools that can assist. Keep the PICOTS and question decision record, search strategy and screening log, verified literature matrix and gap statement, protocol with data dictionary and analysis plan, claim ledger and revision record, and journal checklist with AI-use disclosure. Record who signs off at every stage. Link consequential claims to original evidence and independently verify consequential AI outputs against original papers, analysis outputs, or the applicable journal instructions. The goal is a process in which evidence is accessible, decisions are documented, and scientific conclusions can be independently examined. AI can speed up parts of the work. Validity still depends on research methodology, evidence quality, and human judgment. The pipeline is an illustrative synthesis of the cited guidance.}

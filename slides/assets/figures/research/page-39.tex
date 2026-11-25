@@ -1,0 +1,40 @@
+\begin{tikzpicture}[research canvas,
+  concept/.style={research text,fill=white,draw=slprimary!20,rounded corners=1.5pt,
+    minimum width=23mm,minimum height=6.5mm,align=center,
+    font=\fontsize{8}{8.5}\selectfont}]
+  \researchnav{4}
+
+  \node[anchor=west] at (10,62.5)
+    {\includegraphics[width=5mm,height=5mm,keepaspectratio]{assets/logos/obsidian-slide.png}};
+  \node[research heading,anchor=west,font=\fontsize{12}{14}\selectfont\bfseries] at (17,62.5) {Obsidian};
+
+  \path[research card] (10,24.5) rectangle (79,60);
+  \node[concept] (question) at (23.5,54) {\textbf{Research question}\\PICOTS revisions};
+  \node[concept] (literature) at (23.5,43) {\textbf{Literature}\\Notes and links};
+  \node[concept] (methods) at (23.5,32) {\textbf{Methodology}\\Design and protocol};
+  \node[concept] (dictionary) at (65.5,54) {\textbf{Data dictionary}\\Variable definitions};
+  \node[concept] (analysis) at (65.5,43) {\textbf{Analysis plan}\\Statistical methods};
+  \node[concept] (decisions) at (65.5,32) {\textbf{Research decisions}\\Issues and rationale};
+  \node[research text,text=white,fill=slprimary,rounded corners=2pt,align=center,
+    minimum width=16mm,minimum height=12mm,font=\fontsize{7.4}{8.4}\selectfont\bfseries]
+    (tka) at (44.5,43) {TKA\\Rehabilitation\\Research};
+  \draw[slprimary!55,line width=.6pt]
+    (question.east)--(tka.north west) (literature.east)--(tka.west)
+    (methods.east)--(tka.south west) (dictionary.west)--(tka.north east)
+    (analysis.west)--(tka.east) (decisions.west)--(tka.south east);
+
+  \node[anchor=north west] at (82,65)
+    {\includegraphics[width=68mm]{assets/figures/research/obsidian-user-reference-v2.png}};
+
+  % \node[research small] at (44.5,35.2)
+  %   {Question $\leftrightarrow$ Evidence $\leftrightarrow$ Gap $\leftrightarrow$ Protocol $\leftrightarrow$ Analysis};
+  % \node[research text,anchor=west,text=slnote,font=\fontsize{9}{10}\selectfont] at (12,30)
+  %   {\textbf{Human review gate} \enspace Verify citations and resolve decisions with the study team.};
+  % \node[research small,anchor=west,text=slink] at (12,26.9)
+  %   {Use approved systems for clinical data, statistical software for analysis, and expert review for methods.};
+  % \researchtakeaway{Link decisions to evidence and verify changes before updating the protocol.}
+
+  \researchsources{\href{https://obsidian.md}{Obsidian (2026)}}
+\end{tikzpicture}
+
+\note{Obsidian helps organize a connected research knowledge base. Keep PICOTS revisions, literature notes and links to evidence together with the protocol, variable definitions and analysis plan. Record open decisions, revisions and their rationales, and link them to supporting notes. The presenter-supplied screenshot shows linked notes, a graph view and backlinks on desktop and mobile using writing and travel-planning examples; it contains no TKA research findings. Backlinks help trace connections and revisions. Obsidian does not replace an institution-approved clinical data-management system, statistical software or expert methodological review.}

@@ -1,0 +1,57 @@
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1mm,y=1mm,
+  every node/.style={inner sep=0,align=left},line cap=round,line join=round]
+
+\foreach \x/\title in {10/Wrong cells,58/Stale chart,106/Wrong anatomy}{
+  \fill[slprimary!4,rounded corners=3pt] (\x,20) rectangle (\x+44,70);
+  \node[anchor=west,text=slprimary,font=\fontsize{13}{15}\selectfont\bfseries] at (\x+3,66) {\title};
+}
+\begin{scope}[shift={(32,50)},scale=.8,shift={(-32,-53)}]
+\begin{scope}[shift={(17,43)}]
+\fill[white,rounded corners=2pt] (0,0) rectangle (26,21);
+\foreach \x in {8.67,17.33}{\draw[slmuted!65,line width=.6pt] (\x,0)--(\x,21);}
+\foreach \y in {4.2,8.4,12.6,16.8}{\draw[slmuted!65,line width=.6pt] (0,\y)--(26,\y);}
+\filldraw[fill=green!15,draw=green!45!black,line width=1.2pt] (8.67,8.4) rectangle (26,12.6);
+\filldraw[fill=red!12,draw=red!70!black,line width=1.2pt] (8.67,4.2) rectangle (26,8.4);
+\draw[slaccent,line width=1.5pt,rounded corners=2pt] (0,0) rectangle (26,21);
+\end{scope}
+\end{scope}
+\begin{scope}[shift={(80,50)},scale=.8,shift={(-80,-53)}]
+\begin{scope}[shift={(65,43)}]
+\draw[slaccent,line width=1.5pt,rounded corners=2pt] (18,21)--(0,21)--(0,0)--(28,0)--(28,11);
+\foreach \x/\h in {3/6,9/9,15/12}{\fill[slprimary,rounded corners=1pt] (\x,2) rectangle (\x+4,\h);}
+\begin{scope}[shift={(25,18)},rotate=-45,scale=.9]
+\draw[slaccent,line width=2.2pt,rounded corners=2pt] (-2,1)--(-2,5)--(2,5)--(2,1);
+\draw[slaccent,line width=2.2pt,rounded corners=2pt] (-2,-1)--(-2,-5)--(2,-5)--(2,-1);
+\draw[red!75!black,line width=1.6pt] (-4,0)--(4,0);
+\end{scope}
+\end{scope}
+\end{scope}
+\begin{scope}[shift={(128,50)},scale=.8,shift={(-128,-53)}]
+\begin{scope}[shift={(117,41)},scale=.78]
+\path[fill=slprimary!15] (5,0)--(6,14)..controls (6,18) and (11,18)..(12,20)--(12,22)
+  ..controls (8,27) and (10,30)..(14,30)..controls (18,30) and (20,27)..(16,22)
+  --(16,20)..controls (17,18) and (22,18)..(22,14)--(23,0)--cycle;
+\draw[white,line width=1pt] (14,20)--(14,8);
+\path[fill=slprimary!45,draw=white,line width=.6pt] (12.8,18)..controls (7,18) and (7,12)..(8,10)
+  ..controls (10,9) and (13,10)..(12.8,18);
+\path[fill=slprimary!45,draw=white,line width=.6pt] (15.2,18)..controls (21,18) and (21,12)..(20,10)
+  ..controls (18,9) and (15,10)..(15.2,18);
+\foreach \y in {12,14,16}{\draw[white,line width=.7pt] (8,\y)..controls (10,\y-1) and (11,\y-1)..(12.5,\y);}
+\path[fill=red!60,draw=white,line width=.6pt] (8,8)..controls (10,10) and (16,10)..(18,8)
+  ..controls (16,5) and (11,5)..(9,3)..controls (7,3) and (7,6)..(8,8);
+\end{scope}
+\end{scope}
+\foreach \x/\center in {43/32,139/128}{
+  \begin{scope}[shift={(\center,50)},scale=.8,transform shape,shift={(-\center,-53)}]
+  \filldraw[fill=yellow!75!orange,draw=white,line width=1pt,rounded corners=1pt] (\x,51)--(\x-6,41)--(\x+6,41)--cycle;
+  \node[text=slaccent,font=\fontsize{16}{16}\selectfont\bfseries] at (\x,44.8) {!};
+  \end{scope}
+}
+\foreach \x/\failure in {
+10/{Formulas/charts in sheets may use the wrong cells},
+58/{Generated chart may\linebreak not link to the\linebreak updated data},
+106/{Generated Image may not be anatomical correct}}{
+  \node[anchor=north west,text width=38mm,text=slink,font=\fontsize{11}{12.5}\selectfont] at (\x+3,35.5) {\failure};
+}
+\node[anchor=east,text=slmuted,font=\fontsize{7}{9}\selectfont] at (150,11) {Sources: \href{https://aclanthology.org/2024.findings-eacl.158/}{Zhao et al. (2024)}; \href{https://pubmed.ncbi.nlm.nih.gov/38438538/}{Ajmera et al. (2024)}.};
+\end{tikzpicture}

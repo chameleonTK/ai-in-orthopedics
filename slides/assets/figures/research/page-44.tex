@@ -1,0 +1,60 @@
+\begin{tikzpicture}[research canvas]
+  \researchnav{6}
+
+  \begin{scope}[shift={(0,65)},yscale=1.254,shift={(0,-65)}]
+  \fill[slprimary!12] (10,61) rectangle (98,65);
+  \foreach \y in {58.25,47.25,36.25}{
+    \fill[slprimary!4] (10,\y-2.75) rectangle (98,\y+2.75);
+  }
+  \draw[slprimary!25,line width=.45pt] (10,33.5) rectangle (98,65)
+    (39,33.5)--(39,65) (72,33.5)--(72,65);
+  \foreach \y in {61,55.5,50,44.5,39}{
+    \draw[slprimary!25,line width=.35pt] (10,\y)--(98,\y);
+  }
+  \foreach \x/\label in {12/{AI application},41/{What to document},74/{Possible location}}{
+    \node[research small,text=slprimary,anchor=west,font=\fontsize{8}{9}\selectfont\bfseries]
+      at (\x,63) {\label};
+  }
+  \foreach \y/\application/\record/\placement in {
+    58.25/{Language editing}/{Tool, purpose,\\author review}/{Declaration or\\acknowledgment},
+    52.75/{Literature assistance}/{Tool, search role,\\source verification}/{Methods or\\declaration},
+    47.25/{Data extraction}/{Model, procedure,\\validation}/{Methods},
+    41.75/{Statistical analysis\\and coding}/{Model, code, tests,\\reproducibility}/{Methods},
+    36.25/{Manuscript critique}/{Tool, purpose,\\author revisions}/{Declaration\\where required}}{
+    \node[research small,text=slink,anchor=west,text width=26mm,font=\fontsize{8}{9.2}\selectfont\bfseries]
+      at (12,\y) {\application};
+    \node[research small,text=slink,anchor=west,text width=29mm,font=\fontsize{8}{9.2}\selectfont]
+      at (41,\y) {\record};
+    \node[research small,text=slink,anchor=west,text width=23mm,font=\fontsize{8}{9.2}\selectfont]
+      at (74,\y) {\placement};
+  }
+
+  \end{scope}
+
+  \path[research card] (101,33) rectangle (150,65);
+  \node[research heading,anchor=west,font=\fontsize{9}{10}\selectfont\bfseries] at (103,62.7)
+    {Illustrative AI-use declaration};
+  % \node[research small,anchor=west] at (103,59.6) {Manuscript language editing};
+  \draw[slprimary!25,line width=.4pt] (103,58.2)--(148,58.2);
+  \node[research text,anchor=north west,align=flush left,text width=45mm,font=\fontsize{8.2}{10.5}\selectfont]
+    at (103,57) {``We used [tool and version] for language editing and organization. We reviewed and revised its output and take responsibility for the manuscript's accuracy, originality and integrity.''};
+  \fill[slprimary!12,rounded corners=1.5pt] (101,25.5) rectangle (150,30.5);
+  \node[research heading] at (125.5,28) {AI $\ne$ Author};
+
+  % \foreach \x/\heading/\guidance in {
+  %   10/{ICMJE}/{Human authors remain accountable.},
+  %   55/{Elsevier}/{Distinguishes research use from manuscript preparation.},
+  %   101/{Orthopedic editors (2023)}/{Document AI use in research and reporting.}}{
+  %   \node[research small,text=slprimary,anchor=west,font=\fontsize{8}{9}\selectfont\bfseries]
+  %     at (\x,31.4) {\heading};
+  %   \node[research small,text=slink,anchor=north west,text width=43mm,font=\fontsize{8}{8.5}\selectfont]
+  %     at (\x,29.75) {\guidance};
+  % }
+
+  \researchtakeaway{Check current journal policy, disclosure placement, confidentiality and AI figure rules.}
+  \researchsources{\href{https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html}{ICMJE, Use of AI by Authors}
+    \enspace\textbullet\enspace \href{https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals}{Elsevier, Generative AI Policies for Journals}
+    \enspace\textbullet\enspace \href{https://doi.org/10.2106/JBJS.23.00293}{Leopold et al. (2023)}.}
+\end{tikzpicture}
+
+\note{What was AI used for, and how did the authors check its contribution? Language editing, literature assistance, data extraction and analysis have different implications for the manuscript and its reproducibility. Record the tool and version, its purpose and the checks appropriate to the task. The table shows possible locations and the declaration is an illustrative language-editing example. ICMJE recommends describing how AI was used in the cover letter and in the appropriate section of the submitted work. Human authors retain responsibility for accuracy, integrity and originality. Elsevier distinguishes research-process uses, which it places in Methods, from manuscript preparation, which it addresses through an AI declaration and its stated exceptions. A 2023 editorial by editors of four orthopedic journals called for documenting AI use in research and reporting in Methods and mentioning it in Acknowledgments. Check the current instructions for the chosen journal and article type, including the submission form, confidentiality of unpublished work and any restrictions on AI-generated figures.}

@@ -1,6 +1,6 @@
 \newcommand{\sltoolmark}[3]{%
   \begin{minipage}[c]{#3mm}\centering
-  \includegraphics[width=12mm,height=3.5mm,keepaspectratio]{assets/logos/#1-slide.png}\par
+  \ifstrequal{#1}{pubmed}{\includegraphics[width=12mm,height=3.5mm,keepaspectratio,trim=0bp 190bp 0bp 190bp,clip]{assets/logos/pubmed-user-reference.png}}{\includegraphics[width=12mm,height=3.5mm,keepaspectratio]{assets/logos/#1-slide.png}}\par
   \vspace{.2mm}{\fontsize{5.8}{6.5}\selectfont #2\par}
   \end{minipage}}
 \newsavebox{\slleveltable}

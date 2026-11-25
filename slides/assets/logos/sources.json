@@ -263,5 +263,31 @@
     "rendered_file": "reviewer-slide.png",
     "retrieved": "2026-11-14",
     "note": "Official HTML/CSS S brand component rendered at six times its website size, matching the supplied red-and-white reference."
+  },
+  {
+    "tool": "pubmed-user-reference",
+    "source_page": "https://pubmed.ncbi.nlm.nih.gov/",
+    "asset_url": "https://www.stm-publishing.com/wp-content/uploads/2011/07/720px-US-NLM-PubMed-Logo.png",
+    "original_file": "pubmed-user-reference.png",
+    "retrieved": "2026-11-25",
+    "note": "User-selected replacement used on page 20; surrounding whitespace clipped in LaTeX."
+  },
+  {
+    "tool": "elsevier-2019",
+    "source_page": "https://en.wikipedia.org/wiki/Elsevier#/media/File:Elsevier_logo_2019.svg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/en/6/6a/Elsevier_logo_2019.svg",
+    "original_file": "elsevier-2019.svg",
+    "rendered_file": "elsevier-2019-slide.png",
+    "retrieved": "2026-11-25",
+    "note": "User-selected Elsevier logo identifies Journal Finder on page 20; SVG rasterized proportionally with transparency."
+  },
+  {
+    "tool": "storm-full-v2",
+    "source_page": "https://storm.genie.stanford.edu/",
+    "asset_url": "https://storm.genie.stanford.edu/_next/static/media/logo_full_v2.9bfb3ec4.svg",
+    "original_file": "storm-full-v2.svg",
+    "rendered_file": "storm-full-v2-slide.png",
+    "retrieved": "2026-11-25",
+    "note": "User-selected STORM replacement on page 20; SVG rasterized with original colors, proportions and transparency."
   }
 ]

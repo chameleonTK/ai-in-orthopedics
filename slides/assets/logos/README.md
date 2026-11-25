@@ -13,3 +13,7 @@ Microsoft Word, Excel, and PowerPoint use Microsoft's official Fabric CDN assets
 The reviewer S mark follows the user-supplied reference. `reviewer-brand.html` preserves the official paperreview.ai brand component's colors, gradient, corner radius, font and layout at six times its website size; its browser rendering is `reviewer-slide.png`. Hermes Agent uses the icon from its official Nous Research website. Page 6 now uses the same booktabs table style as the other content pages.
 
 SKELEX and MedSigLIP were added to the overview and DEVELOP gallery on 15 November 2026 as exact text names, with no new or invented logo assets. Their functions and identifiers were checked against https://github.com/skhoha/SKELEX and https://developers.google.com/health-ai-developer-foundations/medsiglip/model-card. The dedicated provenance slide links both official sources.
+
+Page 20 uses the user-selected PubMed PNG and Elsevier 2019 logo recorded in `sources.json` (25 November 2026). The PubMed image is clipped to its visible mark in LaTeX; its original file is unchanged. The Elsevier SVG is rendered with preserved colors, proportions and transparency. Every page-20 icon links to its tool website.
+
+Page 20 also uses the user-selected STORM `logo_full_v2` SVG recorded in `sources.json`, with a proportional transparent raster rendering (25 November 2026).

@@ -10,6 +10,8 @@ Status: **APPROVED — existing user approval of presentation.md and instruction
 
 Revision sources: the user's supplied wording and `01-ask/report/main.pdf` with its corresponding TeX/bibliography. No other teaching content is added or removed. Verified total: **77 + 1 = 78**.
 
+**INTEGRATE redesign approved (15 November 2026): pages 15–18.** Implement `plan-pages-15-18.md`: four feature columns, three artifact failure modes, patient-handout/scientific-figure review panels, and the retracted rat-image example alongside the separate Ajmera et al. (2024) study. Keep 78 frames and the page 13/14/19 boundaries. Revised-page citations point only to published papers, public product documentation, professional guidance, and the publisher statement; no internal report is cited. Earlier descriptions of these four frames are historical.
+
 ## Production decisions
 
 - **50 frames:** one cover, 42 plan content pages, exactly seven checkpoint divider pages. The final plan page becomes the frame titled exactly **Key Takeaways**, preserving its practical decision card substance.
@@ -361,3 +363,36 @@ Removed the four numbered risk factors from page 5. Page 6 now follows pages 8�
 ### DEVELOP model additions — 15 November 2026
 
 Added the user-requested SKELEX and MedSigLIP to page 6 (level overview), page 57 (DEVELOP gallery) and page 65 (exact provenance table), with corresponding presenter notes and official source links. No frames added or removed. SKELEX: MAE-pretrained musculoskeletal X-ray foundation model with reconstruction/anomaly-map and downstream fine-tuning code. MedSigLIP: medical image/text embeddings for classification and retrieval, without text generation. Both remain developer starting points requiring task-specific local evaluation. Exact text names are used for both new gallery entries. Sources checked: https://github.com/skhoha/SKELEX and https://developers.google.com/health-ai-developer-foundations/medsiglip/model-card.
+
+
+## RESEARCH pages 21–36 revision — 25 November 2026
+
+The user-supplied revised plan replaces current PDF pages 21–36 one-for-one. The deck remains 78 pages, with the RESEARCH tools gallery on page 20 and AUTOMATE beginning on page 37. Revised assets are editable page fragments in `assets/figures/research/`, reusing the existing palette, local tool logos and journey footer. A six-stage research tracker appears on these pages; its active stages are QUESTION, SEARCH and STUDY EVIDENCE.
+
+| Current PDF pages | Revised coverage |
+|---|---|
+| 21 | Six stages and research-artifact traceability |
+| 22–23 | Nine-tool comparison: features, use and limitations |
+| 24–27 | Clinical uncertainty, FINER, PICOTS and STORM with evaluation limits |
+| 28–32 | Database and supplementary searching, PubMed draft, Consensus, citation networks and search records |
+| 33–36 | Underlying-study linkage, extraction schema, Gemini Notebook workflow, extraction studies and provisional gaps |
+
+The worked TKA question targets patient-reported function at 12 months. Page 36 deliberately retains a synthetic 3-month study as indirect evidence and the impossible 31/30 numerator as a red extraction warning. Public interface images illustrate tool entry points; no worked query or extraction was executed. Provenance: `assets/figures/research/IMAGE-SOURCES.md`. The approved plan and final checks are in `build/research-pages-21-36/`.
+
+This revision implements only requested pages 21–36 of the supplied 21–45 plan; it does not insert the plan’s subsequent design, manuscript or submission pages. Original main-source comments and all source frames outside 21–36 are preserved.
+
+
+## RESEARCH continuation — nine pages inserted on 25 November 2026
+
+The approved plan’s pages 37–45 are inserted after the revised page 36. All 78 existing frames are retained. The deck now has 87 pages, with the original page 37 AUTOMATE divider moving to page 46. Research pages 21–45 now cover the full six-stage plan.
+
+| Current PDF pages | Added coverage |
+|---|---|
+| 37–39 | Study design, estimand, data dictionary, synthetic code checks, Obsidian and Gemini Notebook |
+| 40–42 | Claim ledger, confidence intervals, citation accuracy, AI manuscript critique and its evidence limits |
+| 43–44 | Journal verification and AI-use documentation |
+| 45 | Verifiable research artifacts, traceability, verification and human accountability |
+
+The new frames reuse the existing research components, fonts, navigation, colors and logos. Editable fragments are `assets/figures/research/page-37.tex` through `page-45.tex`. Public tool entry screenshots are instructional illustrations, with provenance in `assets/figures/research/IMAGE-SOURCES.md`. The source plan is `plan-pages-37-45.md`. No journal match, manuscript upload, AI review or analysis experiment was performed.
+
+Tools-gallery positions are now ASK 8, INTEGRATE 14, RESEARCH 20, AUTOMATE 47, PROTOTYPE 58 and DEVELOP 67. The original page mapping, preservation checks and review notes are in `build/research-pages-37-45/`.

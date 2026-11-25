@@ -1,0 +1,28 @@
+\begin{tikzpicture}[research canvas]
+  \researchnav{1}
+
+  \node[research text,anchor=north west,text width=70mm,font=\fontsize{10}{11.5}\selectfont] at (10,64)
+    {\textbf{\textcolor{slprimary}{STORM}} explores a topic through multiple\\expert perspectives to build a sourced outline.};
+  \node[anchor=north west] at (10,53.5)
+    {\includegraphics[width=70mm]{assets/figures/research/storm-public-interface.png}};
+
+  \node[research heading,anchor=north west] at (89,64) {Refine your research question};
+  \foreach \y/\number/\step in {
+    56.5/1/{Enter a topic},
+    48.8/2/{Inspect the generated outline},
+    41.1/3/{Explore overlooked aspects\\of the clinical problem},
+    33.4/4/{Build a broader understanding},
+    25.7/5/{Refine PICOTS},
+    18/6/{Choose a more focused topic}}{
+    \draw[research card] (89,\y-3.3) rectangle (150,\y+3.3);
+    \node[research text,anchor=west,text=slprimary,font=\fontsize{8.2}{9.5}\selectfont\bfseries] at (91,\y) {(\number)};
+    \ifnum\number=6
+      \node[research text,anchor=west,text width=52mm,text=sltake,font=\fontsize{9}{10.5}\selectfont\bfseries] at (97,\y) {\step};
+    \else
+      \node[research text,anchor=west,text width=52mm,font=\fontsize{9}{10.5}\selectfont] at (97,\y) {\step};
+    \fi
+  }
+
+  \researchsources{\href{https://aclanthology.org/2024.naacl-long.347/}{Shao et al. (2024)}; \href{https://storm.genie.stanford.edu/}{STORM Project}.}
+\end{tikzpicture}
+\note{The interface screenshot was supplied by the presenter. It illustrates a STORM article about rehabilitation after total knee arthroplasty; the displayed clinical claims and citations have not been independently verified for this slide. STORM explores a topic through multiple simulated expert perspectives and uses retrieved sources to develop an outline and article. The workflow on the right is a proposed practical use for refining a research question: enter a topic, inspect the generated outline, explore aspects of the clinical problem that may have been overlooked, build a broader understanding, refine the population, intervention, comparator, outcomes, timing, and setting, then choose a more focused topic. Verify cited sources and discuss the question with clinical and methodological experts before fixing a protocol. STORM's 2024 evaluation addressed Wikipedia-style article writing rather than clinical protocol development.}

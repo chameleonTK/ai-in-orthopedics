@@ -1,0 +1,39 @@
+\begin{tikzpicture}[research canvas]
+  \researchnav{1}
+
+  \node[research heading,anchor=west] at (10,63) {Clinical uncertainty};
+  \draw[research card] (10,48.5) rectangle (80,60);
+  \node[research text,font=\fontsize{8}{9.2}\selectfont,anchor=west,text width=64mm] at (13,54.25)
+    {Which postoperative rehabilitation approach provides better functional recovery after total knee arthroplasty?};
+
+  \foreach \y/\step/\detail in {
+    46.3/{Clinical problem}/{Postoperative recovery},
+    39.3/{Decision to inform}/{Which rehabilitation to offer},
+    32.3/{Outcome}/{Patient-reported function at 12 months},
+    23.8/{Comparison}/{Structured home vs.\\supervised outpatient rehabilitation}}{
+    \fill[slprimary] (12,\y) circle[radius=.75mm];
+    \node[research small,anchor=west,text=slprimary,font=\fontsize{7.5}{9}\selectfont\bfseries] at (15,\y) {\step};
+    \node[research small,anchor=west,text=slink,text width=41mm] at (39,\y) {\detail};
+  }
+  \foreach \y/\nexty in {46.3/39.3,39.3/32.3,32.3/23.8}{
+    \draw[research arrow,-{Stealth[length=.8mm]}] (12,\y-1.2) -- (12,\nexty+1.5);
+  }
+
+  \node[research heading,anchor=west] at (85,63) {FINER framework};
+  \foreach \y/\criterion/\prompt in {
+    56.5/Feasible/{Enough patients and accessible data?},
+    49.5/Interesting/{Meaningful to researchers and clinicians?},
+    42.5/Novel/{An unresolved issue?},
+    35.5/Ethical/{Can the study be ethical?},
+    28.5/Relevant/{Could findings inform practice?}}{
+    \draw[research card] (85,\y-3) rectangle (150,\y+3);
+    \node[research text,anchor=west,text=slprimary,font=\fontsize{8.2}{9.5}\selectfont\bfseries] at (88,\y) {\criterion};
+    \node[research small,anchor=west,text width=42mm] at (105,\y) {\prompt};
+  }
+
+  % \begin{scope}[yshift=-3mm]
+  %   \researchtakeaway{AI can suggest questions. Experts judge feasibility, ethics, and clinical relevance.}
+  % \end{scope}
+  \researchsources{\href{https://pubmed.ncbi.nlm.nih.gov/36097337/}{Stark and Woods (2023)}; \href{https://pubmed.ncbi.nlm.nih.gov/37838572/}{Covvey et al. (2024)}.}
+\end{tikzpicture}
+\note{Begin with an uncertainty from clinical practice. Here the decision is which rehabilitation approach to offer after total knee arthroplasty. Patient-reported function at 12 months gives the comparison a patient-important outcome and a defined time point. Structured home rehabilitation and supervised outpatient rehabilitation are illustrative arms. FINER helps researchers test whether the question is feasible, interesting, novel, ethical, and relevant. Assess recruitment and data access locally, check novelty against the literature, and use expert judgment to assess ethics and clinical relevance. AI can generate candidate questions. The rehabilitation example is synthetic and presents no patient data or study results.}

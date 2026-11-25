@@ -1,0 +1,42 @@
+\begin{tikzpicture}[research canvas]
+\foreach \stage/\heading/\activity/\artifact [evaluate=\stage as \x using {10+23.5*(\stage-1)}] in {
+  1/Question/{Frame a research\\question}/Question,
+  2/Search/{Find and retrieve\\relevant literature}/{Search log},
+  3/{Lit. Review}/{Extract, compare\\and synthesize}/{Evidence matrix},
+  4/{Design \&\\Analysis}/{Develop protocol\\and analysis plan}/{Analysis plan},
+  5/Manuscript/{Draft, critique\\and verify claims}/{Claim ledger},
+  6/Submission/{Shortlist journals\\and check rules}/{Submission checklist}}{
+  \draw[research card] (\x,22) rectangle (\x+22.5,70);
+  \fill[slprimary] (\x+3.5,65) circle[radius=1.75mm];
+  \node[text=white,font=\fontsize{7.5}{8.5}\selectfont\bfseries] at (\x+3.5,65) {0\stage};
+  \node[research heading,anchor=west,font=\fontsize{8}{9}\selectfont\bfseries] at (\x+6.5,65) {\heading};
+  \draw[slprimary!25] (\x+2,59.5) -- (\x+20.5,59.5);
+  \node[research small,anchor=west,text=slink] at (\x+2,54) {\activity};
+  \node[research small,align=center] at (\x+11.25,13.5) {\artifact};
+}
+
+\foreach \x/\y/\logo in {
+  21.25/37/storm-full-v2,
+  39.75/40/pubmed,
+  49.75/40/consensus,
+  39.75/32/researchrabbit,
+  49.75/32/connectedpapers,
+  68.25/41/notebooklm,
+  68.25/32/obsidian,
+  91.75/32/notebooklm,
+  91.75/41/obsidian,
+  115.25/41/reviewer,
+  115.25/32/notebooklm,
+  138.75/37/elsevier-2019}{
+  \node at (\x,\y) {\ifdefstring{\logo}{pubmed}{\includegraphics[width=8mm,height=6mm,keepaspectratio,trim=0bp 190bp 0bp 190bp,clip]{assets/logos/pubmed-user-reference.png}}{\includegraphics[width=8mm,height=6mm,keepaspectratio]{assets/logos/\logo-slide.png}}};
+}
+
+\draw[slprimary!45,line width=.65pt] (21.25,18) -- (138.75,18);
+\foreach \x in {21.25,44.75,68.25,91.75,115.25,138.75}{
+  \fill[slprimary] (\x,18) circle[radius=.62mm];
+}
+\foreach \x in {33,56.5,80,103.5,127}{
+  \draw[research arrow] (\x-2,18) -- (\x+2,18);
+}
+\end{tikzpicture}
+\note{Research involves much more than searching for papers or generating a manuscript. These six stages represent a connected scientific process. Different tools support different activities. Researchers remain responsible for scientific decisions throughout the pathway. At each handoff, the previous artifact supplies the basis for checking the next one. Treat this tool mapping as an illustrative workflow. Check the original studies and analysis outputs when resolving claims, and verify the target journal's current instructions before submission.}

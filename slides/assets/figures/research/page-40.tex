@@ -1,0 +1,47 @@
+\begin{tikzpicture}[research canvas]
+  \researchnav{5}
+
+  \draw[research card,draw=researchred!40,fill=researchred!7] (10,44.2) rectangle (53,65);
+  \node[research heading,text=researchred,anchor=west] at (12,62.5) {AI-drafted claim};
+  \node[research text,anchor=north west,text width=39mm] at (12,59.6)
+    {“Supervised rehabilitation\\significantly improves\\12-month function for\\all patients.”};
+
+  \draw[research card] (55,44.2) rectangle (105,65);
+  \node[research heading,anchor=west] at (57,62.5) {Synthetic analysis};
+  \node[research small,text=slink,anchor=west] at (57,59.3)
+    {Adjusted mean difference (points), 95\% CI};
+  \draw[slmuted!65,densely dashed,line width=.55pt] (67,52.2) -- (67,57.2);
+  \draw[slmuted!65,line width=.4pt] (58,52.2) -- (102,52.2);
+  \draw[slprimary,line width=.85pt] (60,55) -- (102,55)
+    (60,54.1) -- (60,55.9) (102,54.1) -- (102,55.9);
+  \fill[slprimary] (81,55) circle[radius=.82mm];
+  \foreach \x/\value in {60/{−2},67/0,81/{+4},102/{+10}}{
+    \draw[slmuted!65,line width=.4pt] (\x,52.2) -- (\x,51.6);
+    \node[research small,text=slink] at (\x,49.8) {\value};
+  }
+  \node[research small,text=slink,anchor=west] at (57,46.5)
+    {82/100 outcomes observed \enspace 18 missing};
+
+  \draw[research card,draw=sltake!40,fill=sltake!7] (107,44.2) rectangle (150,65);
+  \node[research heading,text=sltake,anchor=west] at (109,62.5) {Revised interpretation};
+  \node[research text,font=\fontsize{8.5}{8.5}\selectfont,anchor=north west,text width=39mm] at (109,59.6)
+    {The adjusted difference was\\4 points (95\% CI −2 to +10)\\with considerable uncertainty.\\Assess missing outcomes\\and clinical importance.};
+
+  \node[research heading,anchor=west] at (10,41.8) {What the claim gets wrong};
+  \foreach \y/\claim/\problem in {
+    38.4/{“Significantly improves”}/{The confidence interval includes zero.},
+    35.5/{“Improves function”}/{The clinical importance of four points is unspecified.},
+    32.6/{“For all patients”}/{The generalization exceeds the available evidence.},
+    29.7/{Missing data omitted}/{18 randomized participants lack 12-month outcomes.}}{
+    \node[research small,text=researchred,anchor=west] at (10,\y) {\textbf{\claim}};
+    \node[research small,text=slink,anchor=west] at (45,\y) {\problem};
+  }
+
+  \node[research text,anchor=west] at (10,25.8)
+    {\textbf{Manuscript audit}\enspace Abstract $\leftrightarrow$ Results $\leftrightarrow$ Tables $\leftrightarrow$ Figures $\leftrightarrow$ Discussion $\leftrightarrow$ Conclusions};
+
+  \researchtakeaway{Reconcile every claim with the original analysis, study design and statistical uncertainty.}
+  \researchsources{\href{https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html}{ICMJE, Preparing a Manuscript for Submission}; \href{https://doi.org/10.1136/bmj-2024-081123}{Hopewell et al. (2025), CONSORT}.}
+\end{tikzpicture}
+
+\note{One risk of AI-assisted academic writing is that an uncertain result becomes a confident statement. This invented 12-month analysis is a distinct example from the earlier evidence matrix. The adjusted mean difference is +4 points, with a 95\% confidence interval from −2 to +10 and 82 observed outcomes among 100 randomized participants. The interval includes zero. We do not know whether four points would be clinically important, and the evidence does not justify a statement about all patients. The 18 missing outcomes require further assessment. In the revised interpretation, retain the estimate and its considerable uncertainty. Cross-check each important claim in the abstract, results, tables, figures, discussion and conclusions against the original analysis and study design. Check that each denominator and numerical estimate agrees across the manuscript. ICMJE manuscript recommendations and CONSORT 2025 support the reporting and reconciliation checks. The numerical example is synthetic.}

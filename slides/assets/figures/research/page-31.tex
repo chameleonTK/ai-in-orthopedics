@@ -1,0 +1,38 @@
+\begin{tikzpicture}[research canvas]
+\researchnav{2}
+
+\path[research card] (10,32) rectangle (78,65);
+\path[research card] (82,32) rectangle (150,65);
+\node at (14.5,62) {\includegraphics[width=4mm]{assets/logos/researchrabbit-slide.png}};
+\node[anchor=west,research heading] at (18,62) {ResearchRabbit};
+\node at (86.5,62) {\includegraphics[width=4mm]{assets/logos/connectedpapers-slide.png}};
+\node[anchor=west,research heading] at (90,62) {Connected Papers};
+
+\node[anchor=north west] at (12,58.6)
+  {\includegraphics[width=31mm]{assets/figures/research/researchrabbit-user-reference.png}};
+\path[draw=slprimary!20,rounded corners=1pt,line width=.4pt] (12,41.1) rectangle (43,58.6);
+
+\begin{scope}
+  \clip[rounded corners=1pt] (84,40.5) rectangle (115,58.6);
+  \node[anchor=north west] at (84,58.6) {\includegraphics[width=31mm]{assets/figures/research/connectedpapers-public-interface.png}};
+\end{scope}
+\path[draw=slprimary!20,rounded corners=1pt,line width=.4pt] (84,40.5) rectangle (115,58.6);
+
+\node[anchor=north west,research small,text=slink,text width=31mm] at (45,58.2) {Start with one verified seed paper.};
+\node[anchor=north west,research small,text=slink,text width=31mm] at (45,50.5) {Explore citation and author relationships};
+\node[anchor=north west,research small,text=slink,text width=31mm] at (117,58.2) {Start with one verified seed paper.};
+\node[anchor=north west,research small,text=slink,text width=31mm] at (117,50.5) {Explore related papers and neighboring themes.};
+
+\node[anchor=west,research text] at (10,28) {\textbf{Backward}\enspace Follow references the seed cites.};
+\node[anchor=west,research text] at (82,28) {\textbf{Forward}\enspace Find later papers that cite the seed.};
+
+\foreach \x/\label in {10/{Verified seed},38/{Explore links},66/{Select candidates},94/{Screen originals},122/{Repeat with new seeds}}{%
+  \path[research card] (\x,17) rectangle (\x+26,23);
+  \node[research small,text=slprimary,font=\fontsize{7.2}{9}\selectfont\bfseries] at (\x+13,20) {\label};
+}
+\foreach \x in {36,64,92,120}{\draw[research arrow] (\x+.1,20)--(\x+1.9,20);}
+
+\researchsources{\href{https://www.researchrabbit.ai/articles/find-a-key-research-paper-with-researchrabbit}{ResearchRabbit (2025)} and \enspace\textbullet\enspace\href{https://www.connectedpapers.com/}{Connected Papers}}
+\end{tikzpicture}
+
+\note{Keyword searching may miss relevant studies that use different terminology. Start from verified seed papers and use ResearchRabbit to follow references, citations, and author links. The left panel shows the presenter's supplied ResearchRabbit landing-page screenshot. Connected Papers provides a related-paper landscape and the image shows its public landing page. Every discovered paper undergoes the same eligibility and methodological assessment. Screen the original publications, record seed identifiers and iterations, and restart from relevant new seeds when useful. Graph connections alone do not establish methodological quality or strength of clinical evidence.}

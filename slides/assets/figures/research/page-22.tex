@@ -1,0 +1,27 @@
+\begin{tikzpicture}[research canvas]
+\researchnav{0}
+
+\fill[slprimary!14,rounded corners=1.2pt] (10,60) rectangle (150,65);
+\foreach \x/\label in {12/Tool,43/Key features,82/Best used for,112/Main limitation}{
+  \node[anchor=west,text=slprimary,font=\fontsize{8}{9}\selectfont\bfseries] at (\x,62.5) {\label};
+}
+
+\foreach \bottom/\shade/\logo/\tool/\features/\use/\limit in {
+  51.2/4/storm-full-v2/{STORM}/{\textbf{Multi-perspective exploration}\\Questions and outlines}/{Explore a topic}/{Does not establish novelty},
+  42.4/1/pubmed/{PubMed}/{Biomedical retrieval:\\\textbf{MeSH and Advanced Search}}/{Reproducible retrieval}/{Requires careful search design},
+  33.6/4/consensus/{Consensus}/{Natural-language search\\\textbf{Citation-linked AI summaries}}/{Preliminary exploration}/{May misinterpret findings},
+  24.8/1/researchrabbit/{ResearchRabbit}/{\textbf{Citation networks}\\Related papers and authors}/{Find additional studies}/{Cannot guarantee coverage},
+  16/4/connectedpapers/{Connected Papers}/{\textbf{Related-paper graphs}\\Visual exploration}/{Understand paper links}/{Graph ≠ systematic search}
+}{
+  \fill[slprimary!\shade] (10,\bottom) rectangle (150,\bottom+8.8);
+  \node[anchor=west] at (12,\bottom+4.4) {\ifdefstring{\logo}{pubmed}{\includegraphics[width=9mm,height=5mm,keepaspectratio,trim=0bp 190bp 0bp 190bp,clip]{assets/logos/pubmed-user-reference.png}}{\includegraphics[width=9mm,height=5mm,keepaspectratio]{assets/logos/\logo-slide.png}}};
+  \node[anchor=west,text width=19mm,text=slaccent,font=\fontsize{7.5}{9}\selectfont\bfseries] at (23,\bottom+4.4) {\tool};
+  \node[anchor=west,text width=37mm,text=slink,font=\fontsize{7.5}{9}\selectfont] at (43,\bottom+4.4) {\features};
+  \node[anchor=west,text width=28mm,text=slink,font=\fontsize{7.5}{9}\selectfont] at (82,\bottom+4.4) {\use};
+  \node[anchor=west,text width=36mm,text=slink,font=\fontsize{7.5}{9}\selectfont] at (112,\bottom+4.4) {\limit};
+}
+
+\researchsources{\href{https://aclanthology.org/2024.naacl-long.347/}{Shao et al. (2024)}; \href{https://pubmed.ncbi.nlm.nih.gov/help/}{NLM (2026)}; \href{https://help.consensus.app/en/articles/9922673-how-consensus-works}{Consensus (2026)}; \href{https://www.researchrabbit.ai/}{ResearchRabbit}; \href{https://www.connectedpapers.com/about}{Connected Papers}.}
+\end{tikzpicture}
+
+\note{PubMed provides a structured search environment. Preserve the exact query, limits, date and export so the search can be reconstructed. STORM helps explore perspectives and generate questions. Its paper evaluated Wikipedia-style writing, so research novelty calls for independent verification. Consensus and graph tools offer additional routes to potentially relevant literature. Open original papers to check Consensus summaries. Treat citation networks and related-paper graphs as supplementary discovery tools and document the starting papers when using them in a review.}

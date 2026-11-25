@@ -1,0 +1,42 @@
+\begin{tikzpicture}[research canvas]
+  \researchnav{2}
+
+  \node[anchor=west] at (10,63.2)
+    {\includegraphics[width=3.5mm,height=3.5mm,keepaspectratio]{assets/logos/consensus-slide.png}};
+  \node[research heading,anchor=west] at (15,63.2) {Consensus};
+  \node[anchor=north west] at (10,60.5)
+    {\includegraphics[width=65mm]{assets/figures/research/consensus-search-interface.png}};
+  \draw[slprimary!25,rounded corners=1.5pt,line width=.5pt] (10,37.1) rectangle (75,60.5);
+  \draw[research card] (10,15.5) rectangle (75,35);
+  \node[research small,anchor=west,text=slprimary,font=\fontsize{7.5}{9}\selectfont\bfseries]
+    at (13,32.8) {Illustrative query};
+  \node[research text,anchor=north west,text width=59mm,font=\fontsize{8.2}{9.5}\selectfont] at (13,30)
+    {After total knee arthroplasty, how does\\structured home rehabilitation compare with\\supervised outpatient rehabilitation for\\function at 12 months?};
+
+  \draw[research card] (80,44.5) rectangle (150,65);
+  \node[research heading,anchor=west,font=\fontsize{9.5}{11}\selectfont\bfseries] at (83,62.2)
+    {Consensus provides:};
+  \foreach \y/\detail in {
+    57.5/{Candidate papers.},
+    52.5/{Citation-linked summaries.},
+    47.5/{A literature overview.}}{
+    \fill[slprimary] (83,\y) circle[radius=.4mm];
+    \node[research text,anchor=west,text width=61mm,font=\fontsize{8.2}{9.5}\selectfont] at (86,\y) {\detail};
+  }
+
+  \draw[research card,draw=sltake!45,fill=sltake!7] (80,16.5) rectangle (150,42);
+  \node[research heading,anchor=west,text=sltake,font=\fontsize{9.5}{11}\selectfont\bfseries] at (83,39.2)
+    {Researchers must:};
+  \foreach \y/\detail in {
+    35/{Match the study to your PICOTS.},
+    29.8/{Check summaries against study design and results.},
+    24.5/{Look for missing evidence.},
+    19.8/{Save eligible studies with DOI or PMID.}}{
+    \fill[sltake] (83,\y) circle[radius=.4mm];
+    \node[research text,anchor=west,text width=61mm,font=\fontsize{8.2}{9.5}\selectfont] at (86,\y) {\detail};
+  }
+
+  % \researchtakeaway{Use Consensus to orient the search. Verify each finding in the original publication.}
+  \researchsources{\href{https://help.consensus.app/en/articles/9922673-how-consensus-works}{Consensus (2026)};}
+\end{tikzpicture}
+\note{Consensus lets researchers explore academic literature using a focused question in ordinary language. The public interface detail shows the query entry area. The TKA question is illustrative and was not run for this slide. Enter the question, inspect the suggested papers and citation-linked synthesis, then refine the wording or apply relevant study filters. Open the cited originals and check population, intervention, comparator, outcome, timing and setting. Confirm the design and results in the methods, text and tables. Compare with the documented database search to look for omitted evidence. Retain eligible studies and record DOI or PMID. Citation-linked summaries provide rapid orientation. Each finding needs verification in its original publication before reuse.}

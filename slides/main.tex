@@ -228,6 +228,8 @@
 \colorlet{rrcodebg}{slcodebg}
 \tikzset{rr/box/.style={draw=rrprimary,fill=rrprimary!6,rounded corners=3pt,align=center,minimum height=1.1cm,minimum width=2.6cm,inner sep=5pt,line width=.7pt},rr/accentbox/.style={rr/box,draw=rraccent,fill=rraccent!8},rr/arrow/.style={-{Stealth[length=7pt]},line width=.8pt,color=rrgray},mini/.style={rr/box,minimum width=0pt,inner sep=3pt,text width=1.65cm,align=center,font=\footnotesize}}
 
+\input{assets/figures/research/components.tex}
+
 \begin{document}
 \section{00 / Journey}
 \begin{frame}[plain]
@@ -306,7 +308,7 @@
 \note{Six proposed uses from Table 2: learning and teaching (concept explanations and resident quizzes); guideline summarization (population, wording, strength and exclusions); treatment comparison (options and supporting evidence); journal clubs and case conferences (discussion and appraisal questions); checklists (review against local policy); patient communication (accessible explanations and FAQs). All drafts require a named human reviewer. Sources: Level 1, Table 2.}
 \end{frame}
 
-\begin{frame}{\fontsize{18}{21}\selectfont AI agreement does not replace verification}
+\begin{frame}{\fontsize{18}{21}\selectfont AI can produce useful drafts, but require verification.}
 \input{assets/figures/ask-findings-revised.tex}
 \note{Dagher et al. tested ChatGPT-4 on 100 de-identified orthopedic vignettes across ten conditions: agreement with selected AAOS guideline references was 90/100, versus 78/100 with treating attending plans. Discrepancies involved severity, progression, patient factors and contraindications. These are distinct concordance endpoints, not clinical accuracy or patient outcomes. McCavitt et al. tested ChatGPT-4o mini against 19 AAOS hip-fracture recommendations with general, patient and physician prompts: 228 advice responses and 228 reference requests. Of 2,556 generated citations, 7.9\% were fabricated and 1.1\% overlapped with guideline references; 88.2\% of advice responses were rated excellent for clarity. Citation percentages have a different denominator from advice-clarity ratings. Different snapshots, settings and endpoints must not be pooled. Independently check every consequential recommendation and citation: confirm identity, then inspect the original passage for exact claim support and applicability. Sources: Level 1 PDF pp. 6–7, 26–27; dagher2024guidelines, mccavitt2026hip, caterson2024application, travis2025patient.}
 \end{frame}
@@ -334,61 +336,30 @@
 
 
 % Approved plan page 8; source report: 02-integrate
-\begin{frame}{Inspect the finished file before release}
-\begin{center}\begin{tikzpicture}[node distance=6mm,flow/.style={-{Stealth[length=2mm]},draw=slmuted,line width=.8pt},stage/.style={draw=slprimary,fill=slprimary!6,rounded corners=3pt,minimum height=17mm,inner sep=2mm,align=center,font=\small,text width=24.25mm}]
-\node[stage] (n0) {Approved source};
-\node[stage,right=of n0] (n1) {AI edit};
-\node[stage,right=of n1] (n2) {Artifact checks};
-\node[stage,right=of n2] (n3) {Release decision};
-\draw[flow] (n0) -- (n1);
-\draw[flow] (n1) -- (n2);
-\draw[flow] (n2) -- (n3);
-\end{tikzpicture}\end{center}\begin{itemize}\setlength\itemsep{2mm}
-\item Google Docs / Word: meaning; Google Sheets / Excel: numbers.
-\item Google Slides / Canva: inspect visuals and the final export.
-\end{itemize}
-\sourcetext{\href{https://support.google.com/docs/answer/13447609?hl=en}{Google (n.d.)} \textbullet\ \href{https://support.google.com/docs/answer/14356410?hl=en}{Google (n.d.)} \textbullet\ \href{https://support.microsoft.com/en-gb/powerpoint/copilot/create-a-new-presentation-with-copilot-in-powerpoint}{Microsoft (n.d.)}}
-\note{“When AI sits inside the file, the output feels finished. We still need to inspect the actual file, its formulas, charts, and final export.” Source lineage, formulas, axes, chart-data links and the actual exported artifact require inspection. Product documentation supports features, not orthopedic patient benefit. Sources: Write and Edit with Gemini in Docs; Collaborate with Gemini in Google Sheets; Create a New Presentation with Copilot in PowerPoint.}
+\begin{frame}{AI works inside the tools you already use}
+\input{assets/figures/integrate-features.tex}
+\note{Level 2 brings assistance into editable files: drafting, summarizing and rewriting text; suggesting spreadsheet formulas and charts; drafting and revising presentations; and arranging supplied content in editable visual layouts. The examples are proposed work products, with synthetic administrative data and approved source text, not measured clinical benefits. Functions and availability vary by product, account and administrator settings. A person checks content and the exported file. Public sources: Google, Write and Edit with Gemini in Docs; Collaborate with Gemini in Google Sheets; Collaborate with Gemini in Google Slides. Microsoft, Draft and Add Content with Copilot in Word; Get Started with Copilot in Excel; Create a New Presentation with Copilot in PowerPoint. Canva, Use Magic Design to Generate Design Templates.}
 \end{frame}
 % Practical completeness revision; follows approved plan page 8
-\begin{frame}{Match the design artifact to its source}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.34\linewidth} p{0.6\linewidth}@{}}\toprule
-\textbf{Artifact / tool} & \textbf{Inspect before sharing}\\\midrule
-Patient infographic / Canva & Approved content, readability, restrictions and export\\
-Rehabilitation timeline & Clinician-approved intervals; no invented schedule\\
-Teaching poster & Labels, source text, anatomy and viewing size\\
-Surgical-approach visual & Qualified review of orientation and anatomical claims\\
-Conference deck / Slides & Original results, denominators, permissions and disclosure\\
-\bottomrule\end{tabular}
-\sourcetext{\href{https://www.canva.com/help/use-magic-design/}{Canva (n.d.)} \textbullet\ \href{https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html}{ICMJE (n.d.)} \textbullet\ \href{https://ori.hhs.gov/education/products/RIandImages/guidelines/list.html}{ORI (2008)}}
-\note{These are proposed artifact uses. Docs/Word draft content; Sheets/Excel retain numbers; Slides/PowerPoint and Canva arrange material. Product features are described in dated source reports. A generated approach image is not evidence of operative anatomy or a technique recommendation. Sources: Use Magic Design to Generate Design Templates; Manuscript Preparation and Submission: Illustrations; Guidelines for Best Practices in Image Processing.}
+\begin{frame}{These AIs could also make mistakes}
+\input{assets/figures/integrate-risks.tex}
+\note{A familiar editor does not make a candidate artifact correct. A formula can refer to unintended cells or the wrong denominator; inspect references and independently recompute a representative result. A generated chart may use a new data tab rather than remain linked to the original range: edit a source value and check actual update behavior. A polished image can depict incorrect anatomy: compare structures and labels with a qualified reference. These are possible failure modes and proposed checks, not an error rate or a claim that all products behave alike. The compact source-to-release flow is a proposed review process. Public sources: Zhao et al. (2024), NL2FORMULA: Generating Spreadsheet Formulas from Natural Language Queries; Google, Collaborate with Gemini in Google Sheets; Ajmera et al. (2024), Validity of ChatGPT-generated musculoskeletal images.}
 \end{frame}
 
 % Practical completeness revision; follows approved plan page 8
-\begin{frame}{Check the spreadsheet, then check the chart}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.34\linewidth} p{0.6\linewidth}@{}}\toprule
-\textbf{Synthetic case} & \textbf{Independent check}\\\midrule
-4 attended / 5 scheduled & \(4/5=0.8=80\%\); verify cell references\\
-Zero or missing denominator & Explicit handling; missing is not automatically zero\\
-Units and meaning & What counts as a visit? Which denominator?\\
-Chart after a source edit & Open current data range and inspect final export\\
-\bottomrule\end{tabular}\takeaway{A valid expression can calculate the wrong construct.}
-\sourcetext{\href{https://support.google.com/docs/answer/14356410?hl=en}{Google (n.d.)} \textbullet\ \href{https://aclanthology.org/2024.findings-eacl.158/}{Wei Zhao et al. (2024)}}
-\note{Synthetic administrative arithmetic only; this is not a PROM, adherence result or clinical outcome. Independent manual arithmetic and edge-case checks should detect wrong cells, denominators and stale chart links. No application is claimed to have passed. Sources: Collaborate with Gemini in Google Sheets; NL2FORMULA: Generating Spreadsheet Formulas from Natural Language Queries.}
+\begin{frame}{Scientific Figure \(\neq\) Decorative Image}
+\input{assets/figures/integrate-figure-review.tex}
+\note{A research figure communicates scientific information, so every structure, label and spatial relationship needs evidence. Patient handouts should use approved instructions without invented rehabilitation dates or milestones; review wording, readability and what the illustration could imply. Scientific figures need domain review of anatomy, labels, orientation, implant configuration and fabricated text or details against original data or a qualified reference. Both small illustrations here are explicitly schematic and convey no treatment schedule or anatomical evidence. Public sources: Office of Research Integrity, Guidelines for Best Practices in Image Processing; Ajmera et al. (2024), Validity of ChatGPT-generated musculoskeletal images; ICMJE, Preparing a Manuscript for Submission to a Medical Journal, Illustrations.}
 \end{frame}
 
 
 % Approved plan page 9; source report: 02-integrate
-\begin{frame}{Check patient visuals and scientific figures}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.27\linewidth} p{0.67\linewidth}@{}}\toprule
-\textbf{Artifact} & \textbf{Inspect against the source}\\\midrule
-Patient handout & Approved instructions; no invented rehabilitation schedule.\\
-Scientific figure & Anatomy, orientation, labels, implants and data.\\
-24-image study & All below average for annotation and research-paper usability under its panel rubric.\\
-\bottomrule\end{tabular}\takeaway{Readability, fidelity and clinical benefit are separate outcomes.}
-\sourcetext{\href{https://pubmed.ncbi.nlm.nih.gov/38438538/}{Ajmera et al. (2024)} \textbullet\ \href{https://ori.hhs.gov/education/products/RIandImages/guidelines/list.html}{ORI (2008)}}
-\note{“A graphic can look convincing while making the wrong claim. For scientific figures, every label and anatomical feature is part of the evidence.”  Sources: Validity of ChatGPT-generated musculoskeletal images; Guidelines for Best Practices in Image Processing.}
+{\setbeamerfont{frametitle}{size=\fontsize{18}{22}\selectfont}
+\begin{frame}{A generated image usually fail scientific standard}
+\input{assets/figures/integrate-published-failures.tex}
+\note{The rat illustration is a published failure example from a retracted article, not an anatomical reference and not part of the joint-image study. Visible problems include nonsensical labels and implausible anatomy. Frontiers' public statement of 16 February 2024 reports retraction after community feedback about AI-generated figures; reviewer concerns had been raised but requested revisions were not addressed. Separately, Ajmera et al. evaluated 24 ChatGPT-4 joint illustrations, six joints with four illustrations per joint, using four panelists. Under their rubric all 24 were below average for annotation and all 24 were below average for usability in research papers. These are two distinct panel-rating endpoints in a historical study, not a current error rate for every image generator. Public sources: Frontiers, Statement concerning the article Cellular functions of spermatogonial stem cells in relation to JAK/STAT signaling pathway (16 February 2024); Ajmera et al., Validity of ChatGPT-generated musculoskeletal images, Skeletal Radiology (2024), DOI 10.1007/s00256-024-04638-y, PubMed PMID 38438538.}
 \end{frame}
+}
 \slsetlevel{3}\section{03 / RESEARCH}
 \begin{frame}[plain]
 \sldivider{3}{RESEARCH}{Build a traceable record of evidence and research.}
@@ -401,216 +372,119 @@ Scientific figure & Anatomy, orientation, labels, implants and data.\\
 
 
 % Approved plan page 10; source report: 03-research
-\begin{frame}{Research quality needs a traceable decision chain}
-\begin{columns}[T,onlytextwidth]
-\column{.31\textwidth}\card{QUESTION / SEARCH}{Save retrieval}{Eligibility, query, date and exports.}
-\column{.31\textwidth}\card{STUDY / ANALYSIS}{Save evidence}{Matrix, locators and methods.}
-\column{.31\textwidth}\card{MANUSCRIPT}{Save decisions}{Claim audit, disclosure and approval.}
-\end{columns}\takeaway{AI proposes; investigators decide and release.}
-\sourcetext{\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8005924/}{Page et al. (2021)} \textbullet\ \href{https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05}{Cochrane (2024)}}
-\note{“The useful unit is not an AI-generated paragraph. It is a chain of decisions that another researcher can trace back to searches, source passages, data, and named reviewers.”  Sources: The PRISMA 2020 statement: an updated guideline for reporting systematic reviews; Cochrane Handbook for Systematic Reviews of Interventions, Chapter 5: Collecting data.}
+\begin{frame}{\fontsize{16}{18}\selectfont Six stages of research: From clinical uncertainty to publication}
+\input{assets/figures/research/page-21.tex}
 \end{frame}
 
 % Approved plan page 11; source report: 03-research
-\begin{frame}{Specify the question before searching}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.26\linewidth} p{0.68\linewidth}@{}}\toprule
-\textbf{PICOTS} & \textbf{Synthetic TKA rehabilitation question}\\\midrule
-Population & Adults after primary total knee arthroplasty\\
-Intervention / comparator & Structured home / supervised outpatient rehabilitation\\
-Outcome / time & Function at 12 months\\
-Setting / decision & Specify the care setting; team confirms importance and feasibility\\
-\bottomrule\end{tabular}\takeaway{STORM: explore viewpoints and omitted terms; clinicians refine and approve the question.}
-\sourcetext{\href{https://pubmed.ncbi.nlm.nih.gov/36097337/}{Stark et al. (2023)} \textbullet\ \href{https://pubmed.ncbi.nlm.nih.gov/37838572/}{Covvey et al. (2024)} \textbullet\ \href{https://aclanthology.org/2024.naacl-long.347/}{Shao et al. (2024)}}
-\note{“AI can widen the list of possibilities. The research team must narrow them to one clinically meaningful question that available evidence or data can actually answer.” The approved running question uses 12 months. The report also contains a separate illustrative 12-week PICOTS table; these teaching examples are not pooled. Clinicians and methodologists decide feasibility and novelty after a documented search. Sources: Developing an Idea into a Research Question; Back to the basics: Guidance for formulating good research questions.}
+\begin{frame}{\fontsize{16}{18}\selectfont Discover a right tool for you (1)}
+\input{assets/figures/research/page-22.tex}
 \end{frame}
 
 % Approved plan page 12; source report: 03-research
-\begin{frame}{Discover candidates; save reproducible retrieval}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.27\linewidth} p{0.34\linewidth} p{0.33\linewidth}@{}}\toprule
-\textbf{Tool route} & \textbf{Artifact to keep} & \textbf{Human check}\\\midrule
-PubMed / Scopus & Exact strategy and export & Eligibility and search translation\\
-Consensus & Candidate studies & Open originals; no completeness claim\\
-ResearchRabbit & Citation trail from verified seeds & Study identity and relevance\\
-Connected Papers & Seed-paper landscape & Graph is supplementary discovery\\
-\bottomrule\end{tabular}
-\sourcetext{\href{https://pubmed.ncbi.nlm.nih.gov/help/}{NLM (2026)} \textbullet\ \href{https://learn.researchrabbit.ai/en/articles/13545485-how-researchrabbit-uses-ai-and-where-we-don-t}{ResearchRabbit (2026)} \textbullet\ \href{https://help.consensus.app/en/articles/9922673-how-consensus-works}{Consensus (2026)}}
-\note{“A discovery graph is useful for finding leads. When completeness matters, the backbone is still a documented database strategy and independent screening of original studies.” STORM evaluation does not establish better orthopedic protocols. Discovery is distinct from a saved database retrieval strategy. Tool descriptions are dated report evidence, not a new live feature check. Sources: PubMed User Guide and Help; How ResearchRabbit uses AI, and where we don't; Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models.}
+\begin{frame}{\fontsize{16}{18}\selectfont Discover a right tool for you (2)}
+\input{assets/figures/research/page-23.tex}
 \end{frame}
 % Practical completeness revision; follows approved plan page 12
-\begin{frame}{Follow papers, authors and the seed landscape}
-\begin{columns}[T,onlytextwidth]
-\column{.48\textwidth}\card{RESEARCHRABBIT}{Follow a community}{Citations and references\par Authors and collaborators}
-\column{.48\textwidth}\card{CONNECTED PAPERS}{Explore a seed}{Related-paper landscape\par Verify candidates in originals}
-\end{columns}
-\vspace{-1.5mm}\takeaway{Save the trail; use database searches for reproducible retrieval.}
-\sourcetext{\href{https://learn.researchrabbit.ai/en/articles/13545485-how-researchrabbit-uses-ai-and-where-we-don-t}{ResearchRabbit (2026)} \textbullet\ \href{https://www.researchrabbit.ai/articles/find-a-key-research-paper-with-researchrabbit}{ResearchRabbit (2025)} \textbullet\ \href{https://www.connectedpapers.com/about}{Connected Papers (2026)}}
-\note{ResearchRabbit source materials describe citation, reference and author links. Collaborator exploration is a source-plan use, not a measured collaboration benefit. No unverified graph algorithm is asserted for Connected Papers. Use a documented PubMed/Scopus search when reproducible retrieval is needed. Sources: How ResearchRabbit uses AI, and where we don't; How to find a key research paper with ResearchRabbit; About Connected Papers.}
+\begin{frame}{\fontsize{16}{18}\selectfont Start with clinical uncertainty}
+\input{assets/figures/research/page-24.tex}
 \end{frame}
 
 
 % Approved plan page 13; source report: 03-research
-\begin{frame}{Save a search record another researcher can rerun}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.3\linewidth} p{0.64\linewidth}@{}}\toprule
-\textbf{Search-log field} & \textbf{Record to retain}\\\midrule
-Platform and date & Database, interface, search date and version\\
-Exact strategy & Full query, field tags, limits and translations\\
-Retrieval & Result count and export filename\\
-Iteration / supplements & Changed terms, reason, verified citation-search seeds\\
-\bottomrule\end{tabular}\takeaway{An empty matrix triggers a retrieval audit before a research-gap claim.}
-\sourcetext{\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7839230/}{Rethlefsen et al. (2021)} \textbullet\ \href{https://pubmed.ncbi.nlm.nih.gov/27005575/}{McGowan et al. (2016)} \textbullet\ \href{https://eprints.whiterose.ac.uk/id/eprint/214348/8/Hirt_etal_BMJ_Guidances_On_Terminology_AAM.pdf}{Hirt et al. (2024)}}
-\note{“Someone should be able to rerun our search. If they cannot see the exact string and date, they cannot tell whether a missing paper reflects a true gap or a search error.”  Sources: PRISMA-S: an extension to the PRISMA Statement for Reporting Literature Searches in Systematic Reviews; PRESS Peer Review of Electronic Search Strategies: 2015 Guideline Statement; Guidance on terminology, application, and reporting of citation searching: the TARCiS statement.}
+\begin{frame}{\fontsize{16}{18}\selectfont Use PICOTS to define an answerable question}
+\input{assets/figures/research/page-25.tex}
 \end{frame}
 
 % Approved plan page 14; source report: 03-research
-\begin{frame}{Audit an illustrative literature matrix}
-\smalllabel{GEMINI NOTEBOOK: DRAFT FROM SELECTED SOURCES; VERIFY EACH CELL}\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.26\linewidth} p{0.35\linewidth} p{0.33\linewidth}@{}}\toprule
-\textbf{Study} & \textbf{Invented result} & \textbf{Interpretation / check}\\\midrule
-S1: randomized; 80 adults & 3-month function: +4 (95\% CI \( - \)2 to +10) & Cannot answer 12-month question\\
-S2: retrospective; 240 adults & 12-month adjusted +7 (95\% CI +1 to +13) & Baseline severity may confound referral\\
-S3: randomized; 60 adults & Return to activity: 31/30 vs 24/30 & Impossible numerator: reject and check original\\
-\bottomrule\end{tabular}
-\sourcetext{\href{https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05}{Cochrane (2024)} \textbullet\ \href{https://pubmed.ncbi.nlm.nih.gov/26994063/}{Hern\'an et al. (2016)}}
-\note{“The matrix is where AI can save reading time, but it is also where a wrong number becomes easy to repeat. Every important cell needs a source location and a human check.” One row per study; link companion papers and registry records. Retain design, population, intervention/comparator, instrument, time, effect, uncertainty, bias and exact page/table locator. Gemini Notebook can draft from investigator-selected sources; verify each important cell. Missing information remains not reported rather than inferred. Sources: Cochrane Handbook for Systematic Reviews of Interventions, Chapter 5: Collecting data; Using Big Data to Emulate a Target Trial When a Randomized Trial Is Not Available.}
-\end{frame}
-% Practical completeness revision; follows approved plan page 14
-\begin{frame}{Use a complete literature-matrix schema}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.47\linewidth} p{0.47\linewidth}@{}}\toprule
-\textbf{Identity and comparison} & \textbf{Results and interpretation}\\\midrule
-Author / year; study ID & Main finding and uncertainty\\
-Design; population & Limitations and risk of bias\\
-Intervention / comparator & Relevance to the clinical question\\
-Outcome and instrument & Page, table or figure locator\\
-Follow-up / analysis time & Reviewer correction or unresolved status\\
-\bottomrule\end{tabular}\takeaway{Link multiple publications to one study; write “not reported” rather than infer.}
-\sourcetext{\href{https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05}{Cochrane (2024)} \textbullet\ \href{https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/jrsm.1732}{Konet et al. (2024)}}
-\note{This visible schema expands the existing synthetic S1–S3 exercise. Record denominator and effect estimate where relevant; distinguish not measured, unreported, unavailable and not applicable. Investigator-selected Gemini Notebook extraction requires original-PDF verification of important cells. One paper file is not necessarily one study. Sources: Cochrane Handbook for Systematic Reviews of Interventions, Chapter 5: Collecting data; Performance of two large language models for data extraction in evidence synthesis.}
+\begin{frame}{\fontsize{16}{18}\selectfont Explore your research questions with STORM}
+\input{assets/figures/research/page-26.tex}
 \end{frame}
 
 
 % Approved plan page 15; source report: 03-research
-\begin{frame}{Treat a research gap as provisional}
-\begin{center}\begin{tikzpicture}[node distance=6mm,flow/.style={-{Stealth[length=2mm]},draw=slmuted,line width=.8pt},stage/.style={draw=slprimary,fill=slprimary!6,rounded corners=3pt,minimum height=17mm,inner sep=2mm,align=center,font=\small,text width=24.25mm}]
-\node[stage] (n0) {Empty or conflicting matrix cell};
-\node[stage,right=of n0] (n1) {Audit retrieval and linked reports};
-\node[stage,right=of n1] (n2) {Appraise bias, precision and relevance};
-\node[stage,right=of n2] (n3) {Clinical / methods review};
-\draw[flow] (n0) -- (n1);
-\draw[flow] (n1) -- (n2);
-\draw[flow] (n2) -- (n3);
-\end{tikzpicture}\end{center}\takeaway{State a bounded, testable gap; refresh the search before claiming novelty.}
-\sourcetext{\href{https://pubmed.ncbi.nlm.nih.gov/21937195/}{Robinson et al. (2011)} \textbullet\ \href{https://www.ncbi.nlm.nih.gov/sites/books/NBK126708/}{AHRQ (2013)} \textbullet\ \href{https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05}{Cochrane (2024)}}
-\note{“An apparent gap may disappear when we find another report of the same study or realize that the search missed a term. We should explain exactly which population or outcome is under-studied.” Reflowed from fig:gapflow. Different follow-up, instruments, populations and rehabilitation components can explain apparent disagreement. An omitted synonym or an unlinked companion report can create a false gap. Sources: Development of a framework to identify research gaps from systematic reviews; Framework for Determining Research Gaps During Systematic Review: Evaluation; Cochrane Handbook for Systematic Reviews of Interventions, Chapter 5: Collecting data.}
+\begin{frame}{\fontsize{16}{18}\selectfont Literature discovery and systematic retrieval}
+\input{assets/figures/research/page-28.tex}
 \end{frame}
 % Practical completeness revision; follows approved plan page 15
-\begin{frame}{Ask what explains agreement or disagreement}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.48\linewidth} p{0.46\linewidth}@{}}\toprule
-\textbf{Synthesis question} & \textbf{Comparison to make}\\\midrule
-Do findings agree or disagree? & Direction, effect, precision and bias\\
-Are populations and methods comparable? & Eligibility, design, intervention and comparator\\
-Are outcomes and follow-up aligned? & Instrument, endpoint and timing\\
-Who or what is underrepresented? & Population groups, settings and missing outcomes\\
-\bottomrule\end{tabular}\takeaway{A gap is a bounded evidence claim after retrieval and appraisal, not an empty cell.}
-\sourcetext{\href{https://pubmed.ncbi.nlm.nih.gov/21937195/}{Robinson et al. (2011)} \textbullet\ \href{https://pubmed.ncbi.nlm.nih.gov/31462531/}{Sterne et al. (2019)} \textbullet\ \href{https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05}{Cochrane (2024)}}
-\note{The synthesis should distinguish different questions from genuine disagreement. Do not pool incompatible methods, outcomes or time points. Refresh retrieval and investigate linked reports before claiming novelty. Sources: Development of a framework to identify research gaps from systematic reviews; RoB 2: a revised tool for assessing risk of bias in randomised trials; Cochrane Handbook for Systematic Reviews of Interventions, Chapter 5: Collecting data.}
+\begin{frame}{\fontsize{16}{18}\selectfont Build a reproducible PubMed search strategy}
+\input{assets/figures/research/page-29.tex}
 \end{frame}
 
 
 % Approved plan page 16; source report: 03-research
-\begin{frame}{Set the design before AI writes analysis code}
-\begin{center}\begin{tikzpicture}[node distance=6mm,flow/.style={-{Stealth[length=2mm]},draw=slmuted,line width=.8pt},stage/.style={draw=slprimary,fill=slprimary!6,rounded corners=3pt,minimum height=17mm,inner sep=2mm,align=center,font=\small,text width=24.25mm}]
-\node[stage] (n0) {Eligibility and time zero};
-\node[stage,right=of n0] (n1) {Estimand and outcomes};
-\node[stage,right=of n1] (n2) {Dictionary and missingness};
-\node[stage,right=of n2] (n3) {Code, table and claim};
-\draw[flow] (n0) -- (n1);
-\draw[flow] (n1) -- (n2);
-\draw[flow] (n2) -- (n3);
-\end{tikzpicture}\end{center}\begin{columns}[T,onlytextwidth]\column{.55\textwidth}\begin{itemize}\setlength\itemsep{2mm}
-\item Prespecify confounders and analysis rules.
-\item Trace raw records to the final table.
-\end{itemize}\column{.40\textwidth}\card{ANALYSIS REVIEW}{Candidate code}{Use independent tests and statistical review before accepting results.}\end{columns}
-\sourcetext{\href{https://pubmed.ncbi.nlm.nih.gov/26994063/}{Hern\'an et al. (2016)} \textbullet\ \href{https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e9r1-statistical-principles-clinical-trials-addendum-estimands-and-sensitivity-analysis-clinical}{FDA (2021)}}
-\note{“The methods decision comes first. AI can help implement or inspect code, but it cannot rescue an undefined outcome or a biased comparison.” Reporting checklists reveal what was done but cannot repair bias. Data dictionary, missing-data rules, analysis provenance and outcome definitions precede implementation. Sources: Using Big Data to Emulate a Target Trial When a Randomized Trial Is Not Available; E9(R1) Statistical Principles for Clinical Trials: Addendum: Estimands and Sensitivity Analysis in Clinical Trials.}
+\begin{frame}{\fontsize{16}{18}\selectfont Explore evidence with natural-language questions}
+\input{assets/figures/research/page-30.tex}
 \end{frame}
 
 % Approved plan page 17; source report: 03-research
-\begin{frame}{Reconcile claims before submission}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.31\linewidth} p{0.63\linewidth}@{}}\toprule
-\textbf{Audit item} & \textbf{Evidence or resolution}\\\midrule
-Abstract / Results / tables & Same numbers, denominators and outcome timing\\
-Causal or strong wording & Design and analysis justify the claim\\
-Cited sentence & Original source supports the exact statement\\
-AI reviewer comment & Author investigates and records a resolution\\
-\bottomrule\end{tabular}\takeaway{Stanford Agentic Reviewer: audit questions; Obsidian: linked source notes.}
-\sourcetext{\href{https://paperreview.ai/tech-overview}{Jiang et al. (2026)} \textbullet\ \href{https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html}{ICMJE (2026)} \textbullet\ \href{https://pubmed.ncbi.nlm.nih.gov/37679503/}{Walters et al. (2023)}}
-\note{“A manuscript reviewer can miss a strong claim that is only weakly supported. AI can help generate an audit list, but the authors have to resolve each item against data and original sources.” Stanford Agentic Reviewer comments are suggestions rather than verdicts. Obsidian backlinks can link notes, source passages and claim resolutions, but a link alone does not establish support. Sources: Stanford Agentic Reviewer: Tech Overview; Use of AI by Authors; Fabrication and errors in the bibliographic citations generated by ChatGPT.}
+\begin{frame}{\fontsize{16}{18}\selectfont Expand the literature landscape with citation networks}
+\input{assets/figures/research/page-31.tex}
 \end{frame}
-% Practical completeness revision; source workflow detail
-\begin{frame}{Keep linked notes separate from patient-data capture}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.37\linewidth} p{0.57\linewidth}@{}}\toprule
-\textbf{Linked research record} & \textbf{Keep and verify}\\\midrule
-Obsidian source note & Study ID, PDF locator and checked extract\\
-Claim note & Proposed sentence linked to source and analysis\\
-Stanford reviewer suggestion & Question \(\rightarrow\) original evidence \(\rightarrow\) manual resolution\\
-Data boundary & Approved systems for patient data; protect confidential drafts\\
-\bottomrule\end{tabular}
-\sourcetext{\href{https://obsidian.md/help/plugins/backlinks}{Obsidian (2026)} \textbullet\ \href{https://paperreview.ai/tech-overview}{Jiang et al. (2026)} \textbullet\ \href{https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html}{ICMJE (2026)}}
-\note{Obsidian is a proposed linked-literature-note surface, not a validated patient-data collection system. A link is not evidence of support. Stanford Agentic Reviewer source evaluation concerned AI conference manuscripts and does not establish orthopedic manuscript efficacy. Retain source access and author responsibility. Sources: Backlinks; Stanford Agentic Reviewer: Tech Overview; Use of AI by Authors.}
+
+\begin{frame}{\fontsize{16}{18}\selectfont ResearchRabbit and Connected Papers: Choose your focus}
+\input{assets/figures/research/researchrabbit-connectedpapers-comparison.tex}
 \end{frame}
 
 % Practical completeness revision; follows approved plan page 17
-\begin{frame}{Keep manuscript drafting under human authorship}
-\begin{center}\begin{tikzpicture}[node distance=6mm,flow/.style={-{Stealth[length=2mm]},draw=slmuted,line width=.8pt},stage/.style={draw=slprimary,fill=slprimary!6,rounded corners=3pt,minimum height=17mm,inner sep=2mm,align=center,font=\small,text width=24.25mm}]
-\node[stage] (n0) {Human draft};
-\node[stage,right=of n0] (n1) {AI draft / audit};
-\node[stage,right=of n1] (n2) {Manual resolution};
-\node[stage,right=of n2] (n3) {Mentor and final review};
-\draw[flow] (n0) -- (n1);
-\draw[flow] (n1) -- (n2);
-\draw[flow] (n2) -- (n3);
-\end{tikzpicture}\end{center}\begin{itemize}\setlength\itemsep{2mm}
-\item Which statements overreach the design or results?
-\item Which numbers disagree with tables or denominators?
-\item Which claims need an original citation or qualification?
-\item Which limitations or alternative explanations are missing?
-\end{itemize}
-\sourcetext{\href{https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html}{ICMJE (2026)} \textbullet\ \href{https://paperreview.ai/tech-overview}{Jiang et al. (2026)} \textbullet\ \href{https://arxiv.org/abs/2310.01783}{Liang et al. (2024)}}
-\note{These four audit prompts condense report manuscript-review tasks. The investigator writes and owns the scientific argument; AI proposals are checked against analyses and original sources. Manual resolution precedes mentor review and final author approval. Stanford Agentic Reviewer comments are questions, not editorial verdicts. Do not upload confidential material without permission. Sources: Use of AI by Authors; Stanford Agentic Reviewer: Tech Overview; Can Large Language Models Provide Useful Feedback on Research Papers? A Large-Scale Empirical Analysis.}
+\begin{frame}{\fontsize{16}{18}\selectfont Compare studies, not individual publications}
+\input{assets/figures/research/page-33.tex}
 \end{frame}
 
 
 % Approved plan page 18; source report: 03-research
-\begin{frame}{Check the journal guide and AI disclosure}
-\begin{columns}[T,onlytextwidth]\column{.55\textwidth}\card{JOURNAL SHORTLIST}{Verify the destination}{Elsevier Journal Finder \(\rightarrow\) scope, article type, indexing, fees, timing and current author guide.}\column{.40\textwidth}\card{DISCLOSURE}{Record actual use}{Tool, version/date, purpose, material supplied and human verification.}\end{columns}\takeaway{Authors retain responsibility; AI cannot qualify as an author.}
-\sourcetext{\href{https://journalfinder.elsevier.com/}{Elsevier (2026)} \textbullet\ \href{https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html}{ICMJE (2026)} \textbullet\ \href{https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals}{Elsevier (2026)}}
-\note{“A journal recommendation is a lead, not an acceptance criterion. Before submission, check the live author instructions and document the role AI actually played.” Read the actual journal author guide and research-ethics requirements. Journal finder output is a shortlist. Do not upload confidential manuscripts to an unapproved service. Policies remain time-sensitive and must be checked at submission. Sources: Journal Finder; Defining the Role of Authors and Contributors; Generative AI Policies for Journals.}
+\begin{frame}{\fontsize{16}{18}\selectfont Build a source-grounded literature matrix}
+\input{assets/figures/research/page-34.tex}
 \end{frame}
-% Practical completeness revision; follows approved plan page 18
-\begin{frame}{JBJS: record the policy date and scope}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.34\linewidth} p{0.6\linewidth}@{}}\toprule
-\textbf{Source} & \textbf{Supported scope}\\\midrule
-2023 orthopedic editorial & Dated position: AI is not an author; describe use\\
-Current JBJS article guide & Full current policy unverified in the report\\
-OrthoBuzz form & Blog channel; do not generalize to research articles\\
-Before submission & Read current guide; save URL, date and AI-use record\\
-\bottomrule\end{tabular}\takeaway{A dated editorial cannot establish the current journal rule.}
-\sourcetext{\href{https://www.jbjs.org/reader.php?name=JBJS.23.00293.pdf&rsuite_id=6d289e5f-0af9-4d69-84f4-f6b6081c9064&type=pdf}{Leopold et al. (2023)} \textbullet\ \href{https://www.jbjs.org/policies.php}{JBJS (2026)} \textbullet\ \href{https://orthobuzz.jbjs.org/submit-to-orthobuzz/}{OrthoBuzz (2026)}}
-\note{The 2023 editorial discusses Methods and acknowledgments and expected policies to evolve. The report could not read the full current JBJS landing-page policy on 8 November 2026. OrthoBuzz requests tool, version, purpose and prompts for its blog channel; this does not settle JBJS research-article requirements. No new current policy verification is claimed. Sources: Artificial Intelligence Applications and Scholarly Publication in Orthopaedic Surgery; General Policy; Submit to OrthoBuzz.}
-\end{frame}
-
 
 % Approved plan page 19; source report: 03-research
-\begin{frame}{Finish with a verifiable research packet}
-\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}p{0.28\linewidth} p{0.66\linewidth}@{}}\toprule
-\textbf{Research packet} & \textbf{Eight artifacts to retain}\\\midrule
-Question + search & Final question; exact strategies and exports\\
-Screening + matrix & Screened-study record; source-linked literature matrix\\
-Gap + analysis & Bounded gap statement; design and analysis plan\\
-Claims + journal & Claim ledger; current journal checklist\\
-\bottomrule\end{tabular}\takeaway{Keep all eight artifacts, the reviewer and unresolved status.}
-\sourcetext{\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8005924/}{Page et al. (2021)} \textbullet\ \href{https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05}{Cochrane (2024)} \textbullet\ \href{https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html}{ICMJE (2026)}}
-\note{“These records make the work transferable and correctable. The aim is a conclusion that can be defended, not a long AI-generated review that nobody can audit.” This is the repeatable synthetic TKA rehabilitation exercise. The complete tool route can include STORM, PubMed/Scopus, Consensus, ResearchRabbit, Connected Papers, Gemini Notebook, Obsidian, Stanford Agentic Reviewer and Elsevier Journal Finder. It is not an evaluated end-to-end clinical workflow. Sources: The PRISMA 2020 statement: an updated guideline for reporting systematic reviews; Cochrane Handbook for Systematic Reviews of Interventions, Chapter 5: Collecting data; Use of AI by Authors.}
+\begin{frame}{\fontsize{16}{18}\selectfont A research gap must be justified}
+\input{assets/figures/research/page-36.tex}
 \end{frame}
+
+% Practical completeness revision; follows approved plan page 18
+\begin{frame}{\fontsize{16}{18}\selectfont Source-grounded AI can still extract the wrong information}
+\input{assets/figures/research/page-35.tex}
+\end{frame}
+
+
+
+% \begin{frame}{\fontsize{16}{18}\selectfont The research question determines design and estimand}
+% \input{assets/figures/research/page-37.tex}
+% \end{frame}
+
+% \begin{frame}{\fontsize{16}{18}\selectfont Define data and analysis rules before collecting data}
+% \input{assets/figures/research/page-38.tex}
+% \end{frame}
+
+\begin{frame}{\fontsize{16}{18}\selectfont Obsidian: Maintain a connected research knowledge base}
+\input{assets/figures/research/page-39.tex}
+\end{frame}
+
+% \begin{frame}{\fontsize{16}{18}\selectfont Trace every scientific claim to supporting evidence}
+% \input{assets/figures/research/page-40.tex}
+% \end{frame}
+
+\begin{frame}{\fontsize{16}{18}\selectfont Can AI help me write the menuscript?}
+\input{assets/figures/research/page-41.tex}
+\end{frame}
+
+\begin{frame}{\fontsize{16}{18}\selectfont Use AI review as a preliminary scientific critique}
+\input{assets/figures/research/page-42.tex}
+\end{frame}
+
+\begin{frame}{\fontsize{16}{18}\selectfont Identify candidate journals}
+\input{assets/figures/research/page-43.tex}
+\end{frame}
+
+\begin{frame}{\fontsize{16}{18}\selectfont Disclose AI assistance for the target journal}
+\input{assets/figures/research/page-44.tex}
+\end{frame}
+
+% \begin{frame}{\fontsize{16}{18}\selectfont AI-assisted research should leave a verifiable record}
+% \input{assets/figures/research/page-45.tex}
+% \end{frame}
+
 \slsetlevel{4}\section{04 / AUTOMATE}
 \begin{frame}[plain]
 \sldivider{4}{AUTOMATE}{Automatically perform multi-step tasks under controls.}
@@ -624,18 +498,22 @@ Claims + journal & Claim ledger; current journal checklist\\
 
 % Approved plan page 20; source report: 04-automate
 \begin{frame}{An agent chooses the next action}
+\begingroup
+\tcbset{height=32mm,valign=top}
 \begin{columns}[T,onlytextwidth]
 \column{.31\textwidth}\card{CHATBOT}{Human directs}{Answer a question\par Human chooses next step}
 \column{.31\textwidth}\card{FIXED WORKFLOW}{Known steps}{Predefined sequence\par Fixed routing}
 \column{.31\textwidth}\card{AGENT}{Conditional tools}{Goal, plan and subtasks\par Tool and observation\par Check, retry or stop}
-\end{columns}\takeaway{Evaluate the workflow and its actual side effects.}
+\end{columns}
+\endgroup
+\vspace{2mm}\takeaway{Evaluate the workflow and its actual side effects.}
 \sourcetext{\href{https://www.anthropic.com/research/building-effective-agents}{Anthropic (2024)} \textbullet\ \href{https://arxiv.org/abs/2210.03629}{Shunyu Yao et al. (2023)}}
 \note{“The key change is control flow. An agent can read, write, and decide what to do next, so we must inspect both the answer and the actions it takes.” Agent completion is configuration-dependent. Tool use benchmarks do not show an agent can autonomously conduct a trustworthy orthopedic review. Sources: Building Effective Agents; ReAct: Synergizing Reasoning and Acting in Language Models.}
 \end{frame}
 
 % Approved plan page 21; source report: 04-automate
 \begin{frame}{Begin with a bounded evidence packet}
-\begin{center}\begin{tikzpicture}[node distance=6mm,flow/.style={-{Stealth[length=2mm]},draw=slmuted,line width=.8pt},stage/.style={draw=slprimary,fill=slprimary!6,rounded corners=3pt,minimum height=17mm,inner sep=2mm,align=center,font=\small,text width=24.25mm}]
+\begin{center}\begin{tikzpicture}[node distance=6mm,flow/.style={-{Stealth[length=2mm]},draw=slmuted,line width=.8pt},stage/.style={draw=slprimary,fill=slprimary!6,rounded corners=3pt,minimum height=19mm,inner sep=2mm,align=center,font=\small,text width=24.25mm}]
 \node[stage] (n0) {Three approved public papers};
 \node[stage,right=of n0] (n1) {Read-only source folder};
 \node[stage,right=of n1] (n2) {Draft matrix and questions};
@@ -643,7 +521,7 @@ Claims + journal & Claim ledger; current journal checklist\\
 \draw[flow] (n0) -- (n1);
 \draw[flow] (n1) -- (n2);
 \draw[flow] (n2) -- (n3);
-\end{tikzpicture}\end{center}\begin{columns}[T,onlytextwidth]\column{.55\textwidth}\begin{itemize}\setlength\itemsep{2mm}
+\end{tikzpicture}\end{center}\begin{columns}[T,onlytextwidth]\column{.55\textwidth}\begin{itemize}\setlength\itemsep{3mm}
 \item Allow writes only to a draft location.
 \item Keep source locations and disputed values.
 \end{itemize}\column{.40\textwidth}\card{PRODUCT EXAMPLE}{Claude Cowork}{Inspect folder access, data mode and every requested write.}\end{columns}

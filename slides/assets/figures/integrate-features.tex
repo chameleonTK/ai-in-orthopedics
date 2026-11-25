@@ -1,0 +1,23 @@
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1mm,y=1mm,
+  every node/.style={inner sep=0,align=left},line cap=round,line join=round]
+
+\foreach \x/\heading in {10/Documents,46/Spreadsheets,82/Presentations,118/Visual designs}{
+  \fill[slprimary!4,rounded corners=3pt] (\x,14) rectangle (\x+32,72);
+  \node[anchor=west,text=slprimary,font=\fontsize{12}{14}\selectfont\bfseries] at (\x+2,68.5) {\heading};
+}
+\foreach \x/\a/\b in {26/docs/word,62/sheets/excel,98/slides/powerpoint}{
+  \node at (\x-7,60) {\includegraphics[width=10mm,height=10mm,keepaspectratio]{assets/logos/\a-slide.png}};
+  \node at (\x+7,60) {\includegraphics[width=10mm,height=10mm,keepaspectratio]{assets/logos/\b-slide.png}};
+}
+\node at (134,60) {\includegraphics[width=22mm,height=10mm,keepaspectratio]{assets/logos/canva-slide.png}};
+\foreach \x/\names/\features/\example in {
+10/{Google Docs /\linebreak MS Word}/{Draft + summarize\linebreak Rewrite + organize}/{Resident checklist\linebreak or patient FAQ},
+46/{Google Sheets /\linebreak MS Excel}/{Suggest formulas\linebreak Summarize tables\linebreak Create charts}/{Synthetic attendance\linebreak summary},
+82/{Google Slides /\linebreak MS PowerPoint}/{Draft presentations\linebreak Organize content\linebreak Revise slide text}/{Teaching or\linebreak conference deck},
+118/{Canva}/{Editable designs\linebreak from supplied text}/{Patient infographic\linebreak or teaching poster}}{
+  \node[anchor=north,align=center,text width=28mm,text=slmuted,font=\fontsize{8}{9}\selectfont\bfseries] at (\x+16,52) {\names};
+  \node[anchor=north west,text width=28mm,text=slink,font=\fontsize{9.5}{11}\selectfont] at (\x+2,41) {\features};
+  \draw[slprimary!25] (\x+2,26)--(\x+30,26);
+  \node[anchor=north west,text width=28mm,text=slmuted,font=\fontsize{8}{9}\selectfont] at (\x+2,23.5) {\example};
+}
+\end{tikzpicture}

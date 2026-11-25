@@ -1,3 +1,47 @@
+# RESEARCH pages 37–45 inserted — 25 November 2026
+
+Added the nine approved continuation pages immediately after existing page 36. The deck now has **87 pages**. All 78 original slides remain, with the original AUTOMATE divider moving from page 37 to page 46. Revised research pages 21–45 now implement the full six-stage plan. The added topics are design and estimand, data definition and synthetic code checks, linked research notes, manuscript claims and citations, preliminary AI critique, journal verification, AI-use disclosure, and the final research record.
+
+Each new page was implemented by a medium-effort agent. A separate high-effort reviewer checked the supplied plan and `03-research/report/main.pdf`, verified original study and policy sources, and individually inspected all nine insertions at 200 dpi. Fixes resolved table leading, graph connectors, paragraph spacing, candidate-journal checklist alignment and declaration fit. Study samples and endpoints remain separate; historical citation-error findings and ICLR review metrics are not presented as current orthopedic performance. The adjusted synthetic +4-point result retains its −2 to +10 confidence interval and 82/100 observed outcomes. AI-use locations remain explicitly possible and subject to current journal policy. Review: `build/research-pages-37-45/check-notes.md`.
+
+Final official `build_check.py`: **exit 0, CLEAN, 87 pages**, with no overflow, missing glyph, undefined citation/reference or structural warning. The extracted Overleaf archive independently compiled with XeLaTeX to 87 pages and its entire PDF text matches the delivered deck. All compiled source and asset bytes match the archive inputs. Numerical anchor checks passed. Evidence: `build/research-pages-37-45/final-build-check.log`, `package-validation.json` and `pdf-links.txt` (29 public links on the new pages).
+
+Source comparisons confirm all **78 original frame bodies, original comments and prior editable figure assets are byte-for-byte preserved**. Extracted-text and all-page 30-dpi comparisons confirm the original pages are unchanged apart from their page-number labels after the insertion. Original pages 1–36 retain their numbering; original pages 37–78 are now 46–87. The pixel audit masks only the page-number corner for shifted pages. Audit and complete page mapping: `build/research-pages-37-45/preservation-audit.json`.
+
+The new pages reuse `assets/figures/research/components.tex`, the existing palette, fonts, logos, research tracker and journey footer. The final pipeline follows page 21's layout. Two public entry-interface screenshots are documented in `assets/figures/research/IMAGE-SOURCES.md`; no manuscript, email address, title or abstract was submitted. No live journal matching, manuscript review or analysis experiment is claimed. No report figure was cropped and no requested page was split. Source plan: `plan-pages-37-45.md`.
+
+Current PDF SHA-256: `6ad1eda246a91a0ba45320a633814fcb2b8f29be43b98365ebf57d88f28a34bf`.
+
+---
+
+# RESEARCH pages 21–36 redesign — 25 November 2026
+
+Implemented the supplied approved plan as 16 one-for-one replacements. The deck remains **78 pages**. The revised opening maps all six research stages, compares the nine principal tools, and teaches QUESTION, SEARCH and STUDY-LEVEL EVIDENCE using the synthetic TKA rehabilitation example. The working target is patient-reported function at 12 months; the synthetic 3-month study and impossible 31/30 cell remain explicitly flagged teaching examples on page 36. Later plan pages 37–45 were outside this request.
+
+Each page was implemented by a medium-effort subagent. A separate high-effort reviewer validated the content against `03-research/report/main.pdf`, the approved plan and original studies, and individually inspected all 16 pages at 200 dpi. Corrections resolved table wrapping, title clearance, the Gemini Notebook prompt and human-check overflow, tool-logo clearance, and study-scope labels. The STORM p-values are explicitly identified as paired tests of scores. The extraction study configurations and endpoints remain separate; neither study is presented as validating Gemini Notebook or orthopedic extraction. Detailed review: `build/research-pages-21-36/check-notes.md`.
+
+Final official `build_check.py`: **exit 0, CLEAN, 78 pages**, with no overflow, missing glyph, undefined reference/citation or structural warning. The full source archive compiled independently with XeLaTeX to 78 pages; its entire extracted PDF text matches the delivered PDF. All compiled source and asset bytes match the archive inputs. Checks: `build/research-pages-21-36/final-build-check.log` and `package-validation.json`.
+
+Source, extracted-text and all-page 30-dpi rendered comparisons confirm that **only pages 21–36 changed**. The other 62 source frames and rendered pages are unchanged; all 80 original main-source comments remain verbatim and in order. No report, guideline or previous figure source was edited. Audit: `build/research-pages-21-36/preservation-audit.json`.
+
+The revised pages reuse the palette, fonts, local tool identities, `03 / RESEARCH` footer and seven-level tracker. Their shared six-stage research tracker and editable diagrams are in `assets/figures/research/`. Public STORM/Co-STORM, Consensus and Connected Papers interfaces and the ResearchRabbit vendor illustration have explicit provenance in `assets/figures/research/IMAGE-SOURCES.md`. Their crops illustrate tool entry points; the TKA queries and matrix are instructional examples, not completed live searches or extractions. No report figures were cropped, added frames or split outline rows were required. The revised section retains 45 clickable public-source links.
+
+Current PDF SHA-256: `c44e53e58f8d0d09289f21042c598470cae6ca8255b2db45ec48ffba29a59589`.
+
+---
+
+# INTEGRATE pages 15–18 redesign — 15 November 2026
+
+Implemented the approved `plan-pages-15-18.md`: four feature columns with existing tool logos; three artifact risks with independent checks; paired patient-handout/scientific-figure panels; and the published, explicitly retracted rat illustration alongside Ajmera et al.'s separate 24-image study. The two 24/24 findings retain their annotation and research-paper-usability endpoint labels and historical study scope. The rat image and caption link to the requested Frontiers statement. Revised-page citations and notes use only public primary sources, including published papers, official public product documentation, professional guidance, and the publisher statement.
+
+Official build checker: **exit 0, CLEAN, 78 pages**. Independent visual review passed all 13 fresh contact sheets and the four revised pages at high resolution. Source, extracted-text and all-page rendered comparisons confirm that **only pages 15–18 changed**. All existing main-source comments and all source bytes outside the four replacement frames are preserved. PDF URL extraction confirms the clickable Frontiers and PubMed links. Checks: `build/integrate-pages-15-18/preservation-audit.json`, `build/integrate-pages-15-18/pdf-links.txt`; visual review: `build/integrate-pages-15-18/check-notes.md`.
+
+The four layouts are native editable TikZ assets. The rat image is reproduced without alteration from the publisher's original Figure 1 and was visually matched to the user's example; provenance: `assets/figures/frontiers-retracted-rat-2024-source.md`. No frame was added, removed or split. The four-column tool identities reuse existing local assets.
+
+Current PDF SHA-256: `93318ed5f5e8e229c129950269019b9c3f44f2f0dd79e6b25ffede262c589d6a`.
+
+---
+
 # Page 12 reference workflow - 15 November 2026
 
 Redrew the six-stage workflow as rounded cards with editable line icons, pale blue inset text panels, blue connectors, two human review gate loops, and a solid blue human-conclusion card. The typography, colors and outlines follow page 11. The three requested synthetic knee-OA teaching-note passages and the visible Source line are removed; the independent-verification reminder remains.

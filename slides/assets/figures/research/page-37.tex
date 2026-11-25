@@ -1,0 +1,61 @@
+\begin{tikzpicture}[research canvas]
+  \researchnav{4}
+
+  \node[research heading,anchor=west] at (10,63.5) {Match the design to the question};
+  \fill[slprimary!10] (10,56.9) rectangle (85,60.4);
+  \fill[slprimary!4] (10,46.9) rectangle (85,50.9);
+  \fill[slprimary!4] (10,38.9) rectangle (85,42.9);
+  \draw[slprimary!25,line width=.45pt] (10,38.9) rectangle (85,60.4)
+    (37.5,38.9)--(37.5,60.4) (65,38.9)--(65,60.4)
+    (10,56.9)--(85,56.9) (10,50.9)--(85,50.9)
+    (10,46.9)--(85,46.9) (10,42.9)--(85,42.9);
+  \foreach \x/\heading in {11.5/{Study design},39/{Research purpose},66/Guideline}{
+    \node[research small,text=slprimary,anchor=west,font=\fontsize{7.5}{9}\selectfont\bfseries]
+      at (\x,58.65) {\heading};
+  }
+  \foreach \y/\design/\purpose/\guide in {
+    53.9/{Randomized\\controlled trial}/{Effect of an assigned\\intervention}/{SPIRIT/CONSORT},
+    48.9/{Observational study}/{Exposure--outcome links}/STROBE,
+    44.9/{Diagnostic accuracy study}/{Assess test accuracy}/STARD,
+    40.9/{Systematic review}/{Synthesize prior studies}/PRISMA}{
+    \node[research small,text=slink,anchor=west,font=\fontsize{7}{8.2}\selectfont] at (11.5,\y) {\design};
+    \node[research small,text=slink,anchor=west,font=\fontsize{7}{8.2}\selectfont] at (39,\y) {\purpose};
+    \node[research small,text=slprimary,anchor=west,font=\fontsize{7}{8.2}\selectfont] at (66,\y) {\textbf{\guide}};
+  }
+
+  \node[research heading,anchor=west] at (89,63.5) {Specify the estimand};
+  \node[research small,anchor=east] at (150,63.5) {Illustrative TKA trial};
+  \draw[slprimary!55,line width=.6pt] (91.5,40.85)--(91.5,58.45);
+  \foreach \y/\part/\example in {
+    58.45/{Target population}/{Adults with primary TKA},
+    54.05/{Treatment conditions}/{Home vs. outpatient},
+    49.65/{Outcome and time}/{Function at 12 months},
+    45.25/{Intercurrent events}/{Keep arm after switching},
+    40.85/{Population-level summary}/{Mean score difference}}{
+    \fill[slprimary] (91.5,\y) circle[radius=.7mm];
+    \path[research card] (94,\y-1.95) rectangle (150,\y+1.95);
+    \node[research small,text=slprimary,anchor=west,font=\fontsize{6.8}{8.2}\selectfont] at (95.2,\y) {\textbf{\part}};
+    \node[research small,text=slink,anchor=west,font=\fontsize{7}{8.2}\selectfont] at (123.5,\y) {\example};
+  }
+
+  \foreach \x/\effect/\origin/\home/\outpatient/\detail in {
+    10/{Effect of assignment}/Randomize/{Assigned home rehab}/{Assigned outpatient rehab}/{Compare by assignment, including participants who switch.},
+    82/{Effect of completion}/{If everyone\\completed}/{Home rehab}/{Outpatient rehab}/{Estimate under full adherence using appropriate methods.}}{
+    \node[research heading,anchor=west] at (\x,36.4) {\effect};
+    \path[research card] (\x,28) rectangle (\x+19,33.8);
+    \node[research small,text=slink,align=center] at (\x+9.5,30.9) {\origin};
+    \draw[slprimary!65,line width=.7pt] (\x+19,30.9)--(\x+23,30.9);
+    \draw[research arrow] (\x+23,30.9) |- (\x+29,32.7);
+    \draw[research arrow] (\x+23,30.9) |- (\x+29,29.1);
+    \path[research card] (\x+29,31.15) rectangle (\x+68,34.25);
+    \path[research card] (\x+29,27.55) rectangle (\x+68,30.65);
+    \node[research small,text=slink,anchor=west] at (\x+30.5,32.7) {\home};
+    \node[research small,text=slink,anchor=west] at (\x+30.5,29.1) {\outpatient};
+    \node[research small,text=slink,anchor=west] at (\x,25.7) {\detail};
+  }
+
+  \researchtakeaway{Reporting checklists improve transparency but cannot fix an unsuitable study design.}
+  \researchsources{\href{https://pubmed.ncbi.nlm.nih.gov/26994063/}{Hernán and Robins (2016)}; \href{https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e9r1-statistical-principles-clinical-trials-addendum-estimands-and-sensitivity-analysis-clinical}{ICH E9(R1), FDA (2021)}; \href{https://www.consort-spirit.org/published-statements}{SPIRIT and CONSORT (2025)}; \href{https://www.equator-network.org/}{EQUATOR Network}.}
+\end{tikzpicture}
+
+\note{Before asking AI to recommend a statistical model or generate analysis code, decide what scientific quantity to estimate. Even technically correct code can answer a different question when the estimand is underspecified. Match the study design to the question. SPIRIT guides trial protocols, CONSORT guides trial reports, and STROBE, STARD and PRISMA address reporting for the other designs shown. Checklists improve transparency without repairing design weaknesses. The five estimand attributes follow ICH E9(R1), a clinical-trial guidance. In the synthetic total knee arthroplasty example, compare structured home rehabilitation with supervised outpatient rehabilitation on patient-reported function at 12 months. One estimand compares assignment to the two strategies and keeps patients in their original assigned arms even if they switch. A different estimand asks what would happen if patients completed each strategy. Comparing observed completers alone can introduce selection bias and does not establish that effect. Prespecify how to address switching, adherence and missing outcomes, and review the analysis with the study team. The diagrams illustrate the comparison questions and contain no study results.}

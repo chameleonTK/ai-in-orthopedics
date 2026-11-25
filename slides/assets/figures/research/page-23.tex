@@ -1,0 +1,25 @@
+\begin{tikzpicture}[research canvas]
+  \researchnav{0}
+
+  \fill[slprimary!14,rounded corners=1.2pt] (10,60) rectangle (150,65);
+  \foreach \top/\shade in {60/4,49/1,38/4,27/1}{
+    \fill[slprimary!\shade] (10,\top-11) rectangle (150,\top);
+  }
+  \foreach \x/\label in {12/Tool,43/Key features,82/Best used for,112/Main limitation}{
+    \node[anchor=west,text=slprimary,font=\fontsize{8}{9}\selectfont\bfseries] at (\x,62.5) {\label};
+  }
+  \foreach \y/\logo/\name/\feature/\use/\limit in {
+    54.5/notebooklm/{Gemini\\Notebook}/{\textbf{Source-grounded chat}\\Citations and comparison}/{Literature matrices\\and evidence synthesis}/{Extraction and interpretation\\errors remain possible},
+    43.5/obsidian/{Obsidian}/{\textbf{Backlinks}\\Markdown research notes}/{Research notes\\and decisions}/{Not a validated clinical\\data or analysis platform},
+    32.5/reviewer/{Stanford Agentic\\Reviewer}/{\textbf{Reviewer-style critique}\\Related-paper retrieval}/{Pre-submission\\manuscript review}/{Lacks validation for\\orthopedic peer review},
+    21.5/elsevier-2019/{Elsevier\\Journal Finder}/{\textbf{Journal matching}\\Manuscript information}/{Identifying\\candidate journals}/{No acceptance or\\compliance guarantee}}{
+    \node[anchor=west] at (12,\y) {\includegraphics[width=5mm,height=5mm,keepaspectratio]{assets/logos/\logo-slide.png}};
+    \node[anchor=west,text width=23mm,text=slaccent,font=\fontsize{7.2}{8}\selectfont\bfseries] at (19,\y) {\name};
+    \node[research small,font=\fontsize{7.2}{8}\selectfont,anchor=west,text width=37mm,text=slink] at (43,\y) {\feature};
+    \node[research small,font=\fontsize{7.2}{8}\selectfont,anchor=west,text width=28mm,text=slink] at (82,\y) {\use};
+    \node[research small,font=\fontsize{7.2}{8}\selectfont,anchor=west,text width=36mm,text=slink] at (112,\y) {\limit};
+  }
+
+  \researchsources{\href{https://support.google.com/gemininotebook/answer/16215270}{Google (2026)}; \href{https://obsidian.md/help/plugins/backlinks}{Obsidian (2026)}; \href{https://paperreview.ai/tech-overview}{Jiang \& Ng (2026)}; \href{https://journalfinder.elsevier.com/}{Elsevier (2026)}.}
+\end{tikzpicture}
+\note{After discovering relevant papers, researchers need to organize evidence, develop their methodology, audit their manuscripts, and identify suitable publication venues. These tools support those activities without replacing scientific judgment. Check every Gemini Notebook extraction against the original passage, and use Obsidian to organize research notes and decisions. Stanford Agentic Reviewer retrieves related work from arXiv. Its ICLR evaluation does not establish any performance for orthopedic peer review. Check scope, article type, and author instructions before acting on a journal suggestion. The four output diagrams are schematic examples.}

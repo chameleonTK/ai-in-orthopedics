@@ -1,0 +1,47 @@
+\begin{tikzpicture}[research canvas,
+  query line/.style={anchor=west,font=\ttfamily\fontsize{7.1}{8.7}\selectfont}]
+\researchnav{2}
+
+\node[anchor=west,research heading] at (10,63) {1\enspace Identify concepts};
+\node[anchor=west,research heading] at (46,63) {2\enspace Combine terms};
+\node[anchor=west,research heading] at (116,63) {3\enspace Validate the search};
+
+\begin{scope}[shift={(0,60)},yscale=1.14,shift={(0,-60)}]
+\path[research card] (10,28.9) rectangle (43,60);
+\node[anchor=north west,research small,text=slprimary,font=\fontsize{8.5}{10}\selectfont\bfseries] at (12,58.5) {Population};
+\node[anchor=north west,research small,text=slink] at (12,55.7) {Total knee arthroplasty,};
+\node[anchor=north west,research small,text=slink] at (12,53.2) {total knee replacement,};
+\node[anchor=north west,research small,text=slink] at (12,50.7) {TKA};
+\node[anchor=north west,research small,text=sltake,font=\fontsize{8.5}{10}\selectfont\bfseries] at (12,47.5) {Intervention};
+\node[anchor=north west,research small,text=slink] at (12,44.7) {Home rehabilitation,};
+\node[anchor=north west,research small,text=slink] at (12,42.2) {home exercise,};
+\node[anchor=north west,research small,text=slink] at (12,39.7) {home-based rehabilitation};
+\node[anchor=north west,research small,text=slmuted,font=\fontsize{8.5}{10}\selectfont\bfseries] at (12,36.5) {Comparator};
+\node[anchor=north west,research small,text=slink] at (12,33.7) {Outpatient physiotherapy,};
+\node[anchor=north west,research small,text=slink] at (12,31.2) {supervised rehabilitation};
+
+\path[research card,fill=slcodebg] (46,28.9) rectangle (113,60);
+\node[anchor=north west,research small,text=slink,text width=63mm] at (48,58.5) {Use \textbf{OR} within concepts and \textbf{AND} between concepts.\ Use both MeSH headings and title/abstract keywords.};
+\node[query line,text=slprimary] at (48,50.4) {("Arthroplasty, Replacement, Knee"[MeSH Terms]};
+\node[query line,text=slprimary] at (49,47.8) {OR "total knee arthroplasty"[Title/Abstract]};
+\node[query line,text=slprimary] at (49,45.2) {OR "total knee replacement"[Title/Abstract])};
+\node[query line,text=slink] at (48,42.6) {\textbf{AND}};
+\node[query line,text=sltake] at (48,40) {("Rehabilitation"[MeSH Terms]};
+\node[query line,text=sltake] at (49,37.4) {OR rehabilitat*[Title/Abstract]};
+\node[query line,text=sltake] at (49,34.8) {OR physiotherap*[Title/Abstract]};
+\node[query line,text=sltake] at (49,32.2) {OR "home exercise"[Title/Abstract])};
+
+\path[research card] (116,28.9) rectangle (150,60);
+\node[anchor=west] at (118,56.9) {\includegraphics[width=11mm,trim=0bp 190bp 0bp 190bp,clip]{assets/logos/pubmed-user-reference.png}};
+\path[draw=slprimary!25,fill=white,rounded corners=1pt,line width=.4pt] (118,46.4) rectangle (148,53.7);
+\node[anchor=north west,research small,text=slprimary,font=\fontsize{8.5}{9.5}\selectfont\bfseries] at (119.5,52.8) {Advanced Search};
+\node[anchor=north west,research small,text=slink] at (119.5,49.8) {History $\rightarrow$ Search Details};
+\node[anchor=north west,research small,text=slink,text width=30mm] at (118,44.8) {Inspect the translation.\\Test for known studies.\\Justify any restrictions.\\Save the final query.};
+
+\end{scope}
+
+\researchtakeaway{Test that PubMed interprets your query as intended and retrieves known relevant studies.}
+\researchsources{\href{https://pubmed.ncbi.nlm.nih.gov/help/}{PubMed User Guide}}
+\end{tikzpicture}
+
+\note{A research question must be translated into a search strategy that retrieves relevant studies without unnecessarily excluding them. AI can propose synonyms, but researchers must inspect how PubMed interprets terms and test whether the strategy retrieves known relevant papers. In PubMed Advanced Search, expand Search Details in History to inspect the translated query. Record and justify restrictions, and save the final strategy. The rehabilitation example is an illustrative draft and has not been executed or validated. Add comparator and outcome terms only when appropriate for the intended search sensitivity. The right column is a schematic of where to inspect the translation.}

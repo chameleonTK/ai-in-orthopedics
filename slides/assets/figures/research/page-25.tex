@@ -1,0 +1,30 @@
+\begin{tikzpicture}[research canvas]
+  \researchnav{1}
+
+  \foreach \x/\y/\initial/\element/\example in {
+    10/59.4/P/Population/{Adults undergoing primary total knee arthroplasty},
+    57.1/59.4/I/Intervention/{Structured home rehabilitation},
+    104.2/59.4/C/Comparator/{Supervised outpatient rehabilitation},
+    10/46/O/Outcome/{Patient-reported functional recovery},
+    57.1/46/T/Timing/{12 months after surgery},
+    104.2/46/S/Setting/{A single orthopedic center}}{
+    \draw[research card] (\x,\y-5.6) rectangle (\x+45.8,\y+5.6);
+    \node[text=slprimary,font=\fontsize{16}{18}\selectfont\bfseries] at (\x+5.2,\y) {\initial};
+    \node[research text,font=\fontsize{8}{9}\selectfont,anchor=west,text width=35mm] at (\x+9,\y)
+      {\textbf{\textcolor{slprimary}{\element}}\\\example};
+  }
+  \foreach \x in {32.9,80,127.1}{
+    \draw[slprimary!65,line width=.7pt] (\x,53.8) -- (\x,51.6);
+    \draw[research arrow] (\x,40.4) -- (\x,38.5);
+  }
+
+  \draw[research card,fill=slprimary!10] (10,27) rectangle (150,38.5);
+  \node[research small,anchor=north west,text=slprimary] at (13,37.2)
+    {\textbf{Synthetic research question}};
+  \node[research text,font=\fontsize{8}{9.2}\selectfont,anchor=north west,text width=134mm] at (13,34.3)
+    {Among adults undergoing primary total knee arthroplasty, how does structured home rehabilitation compare with supervised outpatient rehabilitation in terms of patient-reported function at 12 months?};
+
+  \researchtakeaway{Use PICOTS to guide literature searching, eligibility, data collection, and analysis.}
+  \researchsources{\href{https://pubmed.ncbi.nlm.nih.gov/36097337/}{Stark and Woods (2023)}.}
+\end{tikzpicture}
+\note{PICOTS makes the research question sufficiently explicit to guide literature searching, study eligibility, data collection, and analysis. Ambiguity in those six components carries through subsequent research decisions. This synthetic single-center example uses patient-reported function 12 months after primary total knee arthroplasty. Before fixing the protocol, define eligibility, specify the components and intensity of both rehabilitation approaches, select an outcome instrument and a clinically meaningful difference, and set the assessment window around 12 months.}

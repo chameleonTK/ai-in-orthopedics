@@ -1,0 +1,46 @@
+\begin{tikzpicture}[research canvas]
+\researchnav{2}
+
+\node[anchor=west,research heading] at (10,63) {Minimum search record};
+\node[anchor=west,research heading] at (100,63) {Study selection};
+\node[anchor=east,research small] at (150,63) {PRISMA schematic};
+
+\fill[slprimary!10,rounded corners=1.5pt] (10,55.5) rectangle (96,60);
+\node[anchor=west,research small,text=slprimary,font=\fontsize{7.5}{9}\selectfont\bfseries] at (12,57.75) {Information};
+\node[anchor=west,research small,text=slprimary,font=\fontsize{7.5}{9}\selectfont\bfseries] at (46,57.75) {Example entry};
+\foreach \field/\entry [count=\row from 0] in {
+  {Database and platform}/{PubMed},
+  {Search strategy}/{Exact Boolean query, MeSH terms, field tags},
+  {Search date}/{Date the search was run},
+  {Restrictions}/{Language, publication year, rationale},
+  {Search results}/{Number of records retrieved},
+  {Export}/{Saved bibliographic file},
+  {Supplementary discovery}/{Seed papers, tools, direction, iterations},
+  {Review}/{Reviewer, corrections, approval}}{%
+  \pgfmathsetmacro{\rowtop}{55.5-3.75*\row}
+  \draw[slprimary!17,line width=.4pt] (10,\rowtop-3.75) -- (96,\rowtop-3.75);
+  \node[anchor=west,research small,text=slink,font=\fontsize{7.5}{9}\selectfont\bfseries] at (12,\rowtop-1.875) {\field};
+  \node[anchor=west,research small,text=slink] at (46,\rowtop-1.875) {\entry};
+}
+
+\foreach \y/\step in {
+  57.9/{Identified records},
+  52.25/{Deduplication},
+  46.6/{Title and abstract screening},
+  40.95/{Full-text assessment},
+  35.3/{Included studies}}{%
+  \path[research card] (100,\y-2.1) rectangle (150,\y+2.1);
+  \node[research small,text=slprimary,font=\fontsize{7.5}{9}\selectfont\bfseries] at (125,\y) {\step};
+}
+\foreach \y in {57.9,52.25,46.6,40.95}{%
+  \draw[research arrow,-{Stealth[length=1mm]}] (125,\y-2.15) -- (125,\y-3.5);
+}
+\path[fill=slprimary!7,rounded corners=1.5pt] (100,25.5) rectangle (150,31.9);
+\node[anchor=west,align=left,research small,text=slink] at (102,28.7)
+  {Screening decisions and exclusion reasons\\Automation and unresolved disagreements};
+
+\researchtakeaway{PRISMA supports transparent reporting. Search coverage needs its own assessment.}
+\researchsources{\href{https://doi.org/10.1136/bmj.n71}{Page et al. (2021), PRISMA 2020}; \href{https://doi.org/10.1186/s13643-020-01542-z}{Rethlefsen et al. (2021), PRISMA-S}; \href{https://doi.org/10.1136/bmj-2023-078384}{Hirt et al. (2024), TARCiS}.}
+\end{tikzpicture}
+
+\note{Another researcher should be able to see exactly where we searched, which query we ran, and how we selected studies. Record the strategy as executed in each platform, the date, restrictions and their rationale, the yield, the export, and any search review. Document additional discovery by recording the seed papers, tools or citation index, direction, and iterations. Keep the screening decisions, reasons for exclusion, any automation used, and unresolved disagreements. The diagram describes a selection process without reporting results from a search. If the search and selection record is incomplete, an apparent research gap may reflect how the search was designed or conducted. PRISMA 2020 and PRISMA-S support transparent reporting. TARCiS addresses supplementary citation searching.}

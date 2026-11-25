@@ -1,0 +1,40 @@
+\begin{tikzpicture}[research canvas]
+  \researchnav{3}
+
+  \foreach \x/\study/\sample/\measure in {
+    10/{Konet et al. (2024)}/{157 prespecified fields from 10 articles}/{Correct Extraction},
+    82/{Mahmoudi et al. (2025)}/{60 human-coded items, 10 COVID-19 modeling papers}/{Model: GPT-4}}{
+    \path[research card] (\x,17.5) rectangle (\x+68,65);
+    \node[research heading,anchor=west] at (\x+3,61.7) {\study};
+    \node[research small,anchor=north west,text width=62mm] at (\x+3,59) {\sample};
+    \node[research small,text=slprimary,font=\fontsize{7.5}{9}\selectfont\bfseries,anchor=west]
+      at (\x+3,53.5) {\measure};
+    \draw[slprimary!40,line width=.35pt] (\x+3,32.5)--(\x+65,32.5);
+    \draw[slprimary!40,line width=.35pt] (\x+3,32.1)--(\x+3,32.9)
+      (\x+65,32.1)--(\x+65,32.9);
+    \node[research small,anchor=north west] at (\x+3,31.8) {0\%};
+    \node[research small,anchor=north east] at (\x+65,31.8) {100\%};
+    \draw[slprimary!22,line width=.4pt] (\x+3,28.5)--(\x+65,28.5);
+  }
+
+  \foreach \x/\y/\rowlabel/\correct/\barcolor in {
+    10/49.5/{Claude 2}/96.3/slprimary,
+    10/40/{GPT-4}/68.8/slprimary!58,
+    82/49.5/{Explicit study-setting elements}/93.3/slprimary,
+    82/40/{More subjective behavioral elements}/50/slprimary!58}{
+    \node[research text,anchor=west,text width=48mm,font=\fontsize{8.5}{9.5}\selectfont] at (\x+3,\y) {\rowlabel};
+    \node[research text,text=slprimary,font=\fontsize{9}{10.5}\selectfont\bfseries,anchor=east]
+      at (\x+65,\y) {\correct\%};
+    \fill[slprimary!12] (\x+3,\y-4.5) rectangle (\x+65,\y-2.3);
+    \fill[\barcolor] (\x+3,\y-4.5) rectangle (\x+3+62*\correct/100,\y-2.3);
+  }
+
+  \node[research small,text=slink,anchor=north west,text width=62mm] at (13,27.2)
+    {Supplying selected source text directly improved \\reported correctness to 98.7\% and 100\%, respectively};
+  \node[research small,text=slink,anchor=north west,text width=62mm] at (85,27.2)
+    {Interpretive fields were harder to extract.};
+
+  \researchsources{\href{https://doi.org/10.1002/jrsm.1732}{Konet et al. (2024)} \enspace\textbullet\enspace \href{https://doi.org/10.2196/68097}{Mahmoudi et al. (2025)}.}
+\end{tikzpicture}
+
+\note{Providing research documents to a language model still leaves room for extraction errors. Konet and colleagues extracted 157 prespecified fields across 10 articles. Claude 2 with direct PDF upload extracted 151 correctly, while GPT-4 with a third-party PDF plugin extracted 108. The authors attributed most GPT-4 errors to PDF parsing. In a secondary analysis using selected PDF text directly, Claude 2 reached 98.7\% and GPT-4 reached 100\%. Mahmoudi and colleagues compared GPT-4 with human coding of 60 elements from 10 COVID-19 modeling studies. At the final prompt iteration, 28 of 30 explicit study-setting elements and 15 of 30 more subjective behavioral elements were correct. These studies used different tasks and reference standards. Neither evaluated Gemini Notebook or orthopedic evidence extraction. A link to the source does not validate the extracted value or interpretation. Verify each consequential field in the original paper.}
