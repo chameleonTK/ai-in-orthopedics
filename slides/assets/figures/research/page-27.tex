@@ -1,45 +1,49 @@
 \begin{tikzpicture}[research canvas]
-\researchnav{1}
+  \researchnav{2}
 
-\node[anchor=west,research heading] at (10,63) {Wikipedia-style article generation};
-\node[anchor=west,research small] at (10,58.7) {10 experienced Wikipedia editors rated 20 article pairs.};
-\node[anchor=east,research small] at (99,58.7) {Paired $t$-tests of scores};
-\fill[slprimary] (10,53.9) rectangle (14,55.9);
-\node[anchor=west,research small,text=slink] at (15.5,54.9) {STORM};
-\fill[slmuted!45] (31,53.9) rectangle (35,55.9);
-\node[anchor=west,research small,text=slink] at (36.5,54.9) {Outline-driven RAG};
-\node[anchor=east,research small] at (99,54.9) {Ratings of at least 4/7};
+  \foreach \x/\shade/\heading/\purpose in {
+    10/10/{Database search}/{Retrieve studies with an\\explicit search strategy},
+    57.1/5/{Semantic and AI-assisted search}/{Explore natural-language questions\\and find candidate evidence},
+    104.2/5/{Citation-network search}/{Find related studies through\\references and citations}}{
+    \draw[research card,fill=slprimary!\shade] (\x,43) rectangle (\x+45.8,65);
+    \node[research heading,font=\fontsize{9}{10}\selectfont\bfseries,align=center] at (\x+22.9,61.8) {\heading};
+    \node[research text,font=\fontsize{8}{9}\selectfont,align=center] at (\x+22.9,55.5) {\purpose};
+  }
+  \node[research small,align=center,text=slink,font=\fontsize{7.1}{9}\selectfont] at (32.9,47.5)
+    {\raisebox{-1mm}{\includegraphics[width=6.4mm,height=4.6mm,keepaspectratio,trim=0bp 190bp 0bp 190bp,clip]{assets/logos/pubmed-user-reference.png}}\hspace{1.1mm}PubMed};
+  \foreach \x/\y/\logo/\label in {
+    72/47.5/consensus/Consensus}{
+    \node[anchor=west] at (\x,\y)
+      {\ifdefstring{\logo}{pubmed}{\includegraphics[width=6.4mm,height=4.6mm,keepaspectratio,trim=0bp 190bp 0bp 190bp,clip]{assets/logos/pubmed-user-reference.png}}{\includegraphics[width=6.4mm,height=4.6mm,keepaspectratio]{assets/logos/\logo-slide.png}}};
+    \node[research small,anchor=west,text=slink,font=\fontsize{7.1}{9}\selectfont] at (\x+7.5,\y) {\label};
+  }
 
-\fill[slprimary!7,rounded corners=1.2pt] (10,44.8) rectangle (100,52);
-\foreach \tick in {0,25,50,75,100}{
-  \draw[slmuted!30,line width=.3pt] (33+.56*\tick,27.8) -- (33+.56*\tick,51.6);
-  \node[anchor=north,text=slmuted,font=\fontsize{6.5}{7.5}\selectfont] at (33+.56*\tick,27.3) {\tick\%};
-}
-\draw[slmuted!55,line width=.4pt] (33,27.8) -- (89,27.8);
+  \foreach \y/\logo/\label in {50/researchrabbit/ResearchRabbit,45.5/connectedpapers/{Connected Papers}}{
+    \node[research small,align=center,text=slink,font=\fontsize{7.1}{9}\selectfont] at (127.1,\y)
+      {\raisebox{-1mm}{\includegraphics[width=6.4mm,height=4.6mm,keepaspectratio]{assets/logos/\logo-slide.png}}\hspace{1.1mm}\label};
+  }
 
-\foreach \row/\dimension/\storm/\orag/\prob/\emphasis in {
-  48.4/Organization/70.0/45.0/0.005/\bfseries,
-  40.5/Coverage/67.5/57.5/0.084/\normalfont,
-  32.6/Verifiability/67.5/67.5/0.843/\normalfont
-}{
-  \node[anchor=west,text=slink,font=\fontsize{8}{9}\selectfont\emphasis] at (11,\row) {\dimension};
-  \fill[slprimary] (33,\row+.35) rectangle (33+.56*\storm,\row+2.65);
-  \fill[slmuted!45] (33,\row-2.65) rectangle (33+.56*\orag,\row-.35);
-  \node[anchor=west,text=slink,font=\fontsize{7.5}{9}\selectfont\emphasis] at (34+.56*\storm,\row+1.5) {\storm\%};
-  \node[anchor=west,text=slink,font=\fontsize{7.5}{9}\selectfont\emphasis] at (34+.56*\orag,\row-1.5) {\orag\%};
-  \node[anchor=east,text=slink,font=\fontsize{7.5}{9}\selectfont\emphasis] at (99,\row) {$p = \prob$};
-}
+  \draw[draw=slprimary!65,line width=.7pt] (32.9,43) -- (32.9,40.5) -- (127.1,40.5) -- (127.1,43);
+  \draw[research arrow] (80,40.5) -- (80,37.5);
+  \fill[slprimary,rounded corners=1.5pt] (58,31.5) rectangle (102,37.5);
+  \node[research text,text=white,font=\fontsize{9}{10.5}\selectfont\bfseries] at (80,34.5) {Candidate studies};
 
-\path[research card] (105,48) rectangle (150,65);
-\node[anchor=west,research heading] at (108,61.5) {Demonstrated capability};
-\node[anchor=north west,research text,font=\fontsize{8.3}{9.3}\selectfont,text width=39mm] at (108,57.8) {Better article organization in the evaluated task.};
+  \draw[research arrow] (80,31.5) -- (80,28);
+  \draw[draw=sltake!45,fill=sltake!7,rounded corners=1.5pt,line width=.5pt]
+    (29,21) rectangle (131,28);
+  \node[research text] at (80,24.5)
+    {\textcolor{sltake}{\textbf{Human review}}\quad Eligibility screening and original-source verification};
 
-\path[research card,draw=slmuted!30,fill=slmuted!5] (105,25) rectangle (150,45);
-\node[anchor=west,research heading,text=slaccent] at (108,41.5) {Not established};
-\node[anchor=north west,research text,font=\fontsize{8.3}{9.3}\selectfont,text width=39mm] at (108,38.6) {Better clinical research questions, methodological quality, research novelty, or patient outcomes.};
+  % \foreach \x/\framework/\role in {
+  %   10/{PRISMA-S}/{Report literature searches transparently},
+  %   57.1/{PRESS}/{Peer-review electronic search strategies},
+  %   104.2/{TARCiS}/{Conduct and report citation searches}}{
+  %   \draw[slprimary!25,line width=.5pt] (\x,30.6) -- (\x+45.8,30.6);
+  %   \node[research small,anchor=west,text=slink,text width=45.8mm] at (\x,27.8)
+  %     {\textcolor{slprimary}{\textbf{\framework}}\\\role};
+  % }
 
-\researchtakeaway{Judge clinical research questions on their scientific merit and feasibility.}
-\researchsources{\href{https://aclanthology.org/2024.naacl-long.347/}{Shao et al. (2024), NAACL, Table 6}.}
+  % \researchtakeaway{Build on a documented database search with supplementary discovery tools.}
+  % \researchsources{\href{https://doi.org/10.1186/s13643-020-01542-z}{Rethlefsen et al. (2021)}; \href{https://pubmed.ncbi.nlm.nih.gov/27005575/}{McGowan et al. (2016)}; \href{https://doi.org/10.1136/bmj-2023-078384}{Hirt et al. (2024)}.}
 \end{tikzpicture}
-
-\note{The original STORM study evaluated Wikipedia-style writing. Ten experienced Wikipedia editors rated 20 pairs of generated articles, with two editors assigned to each pair. The bars show the share of ratings of 4 or higher on a seven-point scale. The p-values are from paired t-tests of the scores. The study supports improved article organization. The reported differences for coverage and verifiability did not reach the conventional 0.05 significance threshold. Generating a well-organized overview is a different task from formulating a scientifically valid research question or protocol. Clinical question quality, methodological quality, novelty, and patient outcomes all require their own evidence.}
+\note{Database searching provides the documented foundation for systematic retrieval. Translate the strategy for PubMed and Scopus, and retain the exact queries, search dates, limits, and exports. Consensus helps explore questions and find candidate papers. ResearchRabbit and Connected Papers help surface related studies. These routes complement a database search, with different degrees of reproducibility. PRISMA-S guides transparent search reporting, PRESS supports peer review of electronic search strategies, and TARCiS guides the conduct and reporting of citation searching. Researchers screen candidates against eligibility criteria and verify the evidence in original papers.}

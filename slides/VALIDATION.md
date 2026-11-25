@@ -1,3 +1,33 @@
+# Filename correction and unused-code cleanup — 25 November 2026
+
+Current deck: **82 pages**, preserved against the user-supplied `main.backup.pdf`. The records below this section describe historical revisions and retain their original page numbers and evidence paths.
+
+- Renamed 13 active research fragments to match their current PDF page and updated only their active inputs. The full mapping is in `README.md`.
+- Preserved all original comments in the 44 retained TeX files. All 43 retained TeX assets are byte-for-byte identical to their corresponding pre-cleanup files, accounting for renames. Other assets, fonts, licenses, and provenance files are unchanged.
+- Preserved the commented-out slides and their original `page-37.tex`, `page-38.tex`, `page-40.tex`, and `page-45.tex` dependencies. All active and commented literal include paths resolve.
+- Removed 1,807 historical build files (204.1 MiB), three obsolete generation/revision scripts, two unreferenced research fragments, disposable root LaTeX outputs, three unused macro definitions, and five unused color aliases. Shared template code and helpers referenced by retained comments remain available.
+- Added local ignore rules for generated files. Fresh validation outputs were kept outside the source folder; older build evidence paths in the historical records below no longer exist.
+
+Validation results:
+
+| Check | Result |
+|---|---|
+| Official `build_check.py`, fresh XeLaTeX build | Exit 0, CLEAN, 82 pages |
+| Full-deck rendered comparison at 144 DPI | All 82 pages pixel-identical to backup |
+| Extracted text and page dimensions | Identical to backup |
+| Annotations, including rectangles and targets | All 221 identical to backup |
+| Named destinations | All 173 identical to backup |
+| Extracted Overleaf archive, independent XeLaTeX build | Exit 0, 82 pages; same full PDF comparison passed |
+| Retained comments, asset bytes, and protected files | Unchanged |
+
+Visually inspected the rendered research pages and section transitions on contact sheets covering pages 19–42. No presentation wording, notes, layout, or page order changed. PDF metadata and internal identifiers may differ. `git diff --check` reports one inherited whitespace-only line in `page-31.tex`; that fragment is byte-identical to its previous descriptive filename and its formatting was deliberately preserved.
+
+Backup SHA-256, unchanged: `2e5ef3b98709a3d5956436899f1fa4e7a1763a4197c15786374b8fc60ec857df`.
+
+Compiled `main.pdf` SHA-256: `accea94008b8a25e37775357f3f0fb392c87aa655c3cf3665d9677a87c8e372c`.
+
+---
+
 # RESEARCH pages 37–45 inserted — 25 November 2026
 
 Added the nine approved continuation pages immediately after existing page 36. The deck now has **87 pages**. All 78 original slides remain, with the original AUTOMATE divider moving from page 37 to page 46. Revised research pages 21–45 now implement the full six-stage plan. The added topics are design and estimand, data definition and synthetic code checks, linked research notes, manuscript claims and citations, preliminary AI critique, journal verification, AI-use disclosure, and the final research record.

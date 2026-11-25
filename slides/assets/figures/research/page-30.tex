@@ -1,42 +1,38 @@
 \begin{tikzpicture}[research canvas]
-  \researchnav{2}
+\researchnav{2}
 
-  \node[anchor=west] at (10,63.2)
-    {\includegraphics[width=3.5mm,height=3.5mm,keepaspectratio]{assets/logos/consensus-slide.png}};
-  \node[research heading,anchor=west] at (15,63.2) {Consensus};
-  \node[anchor=north west] at (10,60.5)
-    {\includegraphics[width=65mm]{assets/figures/research/consensus-search-interface.png}};
-  \draw[slprimary!25,rounded corners=1.5pt,line width=.5pt] (10,37.1) rectangle (75,60.5);
-  \draw[research card] (10,15.5) rectangle (75,35);
-  \node[research small,anchor=west,text=slprimary,font=\fontsize{7.5}{9}\selectfont\bfseries]
-    at (13,32.8) {Illustrative query};
-  \node[research text,anchor=north west,text width=59mm,font=\fontsize{8.2}{9.5}\selectfont] at (13,30)
-    {After total knee arthroplasty, how does\\structured home rehabilitation compare with\\supervised outpatient rehabilitation for\\function at 12 months?};
+\path[research card] (10,32) rectangle (78,65);
+\path[research card] (82,32) rectangle (150,65);
+\node at (14.5,62) {\includegraphics[width=4mm]{assets/logos/researchrabbit-slide.png}};
+\node[anchor=west,research heading] at (18,62) {ResearchRabbit};
+\node at (86.5,62) {\includegraphics[width=4mm]{assets/logos/connectedpapers-slide.png}};
+\node[anchor=west,research heading] at (90,62) {Connected Papers};
 
-  \draw[research card] (80,44.5) rectangle (150,65);
-  \node[research heading,anchor=west,font=\fontsize{9.5}{11}\selectfont\bfseries] at (83,62.2)
-    {Consensus provides:};
-  \foreach \y/\detail in {
-    57.5/{Candidate papers.},
-    52.5/{Citation-linked summaries.},
-    47.5/{A literature overview.}}{
-    \fill[slprimary] (83,\y) circle[radius=.4mm];
-    \node[research text,anchor=west,text width=61mm,font=\fontsize{8.2}{9.5}\selectfont] at (86,\y) {\detail};
-  }
+\node[anchor=north west] at (12,58.6)
+  {\includegraphics[width=31mm]{assets/figures/research/researchrabbit-user-reference.png}};
+\path[draw=slprimary!20,rounded corners=1pt,line width=.4pt] (12,41.1) rectangle (43,58.6);
 
-  \draw[research card,draw=sltake!45,fill=sltake!7] (80,16.5) rectangle (150,42);
-  \node[research heading,anchor=west,text=sltake,font=\fontsize{9.5}{11}\selectfont\bfseries] at (83,39.2)
-    {Researchers must:};
-  \foreach \y/\detail in {
-    35/{Match the study to your PICOTS.},
-    29.8/{Check summaries against study design and results.},
-    24.5/{Look for missing evidence.},
-    19.8/{Save eligible studies with DOI or PMID.}}{
-    \fill[sltake] (83,\y) circle[radius=.4mm];
-    \node[research text,anchor=west,text width=61mm,font=\fontsize{8.2}{9.5}\selectfont] at (86,\y) {\detail};
-  }
+\begin{scope}
+  \clip[rounded corners=1pt] (84,40.5) rectangle (115,58.6);
+  \node[anchor=north west] at (84,58.6) {\includegraphics[width=31mm]{assets/figures/research/connectedpapers-public-interface.png}};
+\end{scope}
+\path[draw=slprimary!20,rounded corners=1pt,line width=.4pt] (84,40.5) rectangle (115,58.6);
 
-  % \researchtakeaway{Use Consensus to orient the search. Verify each finding in the original publication.}
-  \researchsources{\href{https://help.consensus.app/en/articles/9922673-how-consensus-works}{Consensus (2026)};}
+\node[anchor=north west,research small,text=slink,text width=31mm] at (45,58.2) {Start with one verified seed paper.};
+\node[anchor=north west,research small,text=slink,text width=31mm] at (45,50.5) {Explore citation and author relationships};
+\node[anchor=north west,research small,text=slink,text width=31mm] at (117,58.2) {Start with one verified seed paper.};
+\node[anchor=north west,research small,text=slink,text width=31mm] at (117,50.5) {Explore related papers and neighboring themes.};
+
+\node[anchor=west,research text] at (10,28) {\textbf{Backward}\enspace Follow references the seed cites.};
+\node[anchor=west,research text] at (82,28) {\textbf{Forward}\enspace Find later papers that cite the seed.};
+
+\foreach \x/\label in {10/{Verified seed},38/{Explore links},66/{Select candidates},94/{Screen originals},122/{Repeat with new seeds}}{%
+  \path[research card] (\x,17) rectangle (\x+26,23);
+  \node[research small,text=slprimary,font=\fontsize{7.2}{9}\selectfont\bfseries] at (\x+13,20) {\label};
+}
+\foreach \x in {36,64,92,120}{\draw[research arrow] (\x+.1,20)--(\x+1.9,20);}
+
+\researchsources{\href{https://www.researchrabbit.ai/articles/find-a-key-research-paper-with-researchrabbit}{ResearchRabbit (2025)} and \enspace\textbullet\enspace\href{https://www.connectedpapers.com/}{Connected Papers}}
 \end{tikzpicture}
-\note{Consensus lets researchers explore academic literature using a focused question in ordinary language. The public interface detail shows the query entry area. The TKA question is illustrative and was not run for this slide. Enter the question, inspect the suggested papers and citation-linked synthesis, then refine the wording or apply relevant study filters. Open the cited originals and check population, intervention, comparator, outcome, timing and setting. Confirm the design and results in the methods, text and tables. Compare with the documented database search to look for omitted evidence. Retain eligible studies and record DOI or PMID. Citation-linked summaries provide rapid orientation. Each finding needs verification in its original publication before reuse.}
+
+\note{Keyword searching may miss relevant studies that use different terminology. Start from verified seed papers and use ResearchRabbit to follow references, citations, and author links. The left panel shows the presenter's supplied ResearchRabbit landing-page screenshot. Connected Papers provides a related-paper landscape and the image shows its public landing page. Every discovered paper undergoes the same eligibility and methodological assessment. Screen the original publications, record seed identifiers and iterations, and restart from relevant new seeds when useful. Graph connections alone do not establish methodological quality or strength of clinical evidence.}

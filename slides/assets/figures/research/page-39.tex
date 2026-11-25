@@ -1,40 +1,55 @@
-\begin{tikzpicture}[research canvas,
-  concept/.style={research text,fill=white,draw=slprimary!20,rounded corners=1.5pt,
-    minimum width=23mm,minimum height=6.5mm,align=center,
-    font=\fontsize{8}{8.5}\selectfont}]
-  \researchnav{4}
+\begin{tikzpicture}[research canvas]
+  \researchnav{6}
 
-  \node[anchor=west] at (10,62.5)
-    {\includegraphics[width=5mm,height=5mm,keepaspectratio]{assets/logos/obsidian-slide.png}};
-  \node[research heading,anchor=west,font=\fontsize{12}{14}\selectfont\bfseries] at (17,62.5) {Obsidian};
+  \path[research card] (10,42) rectangle (56,65);
+  \node[research text,text=slprimary,anchor=west] at (12,62.5)
+    {\textbf{Manuscript title and abstract}};
+  \node[research small,text=slink,anchor=north west,font=\fontsize{7.15}{9}\selectfont] at (12,59.8)
+    {\textit{Home-Based versus Supervised}\\
+     \textit{Outpatient Rehabilitation Following}\\
+     \textit{Total Knee Arthroplasty: A Comparative}\\
+     \textit{Study of Functional Outcomes}};
 
-  \path[research card] (10,24.5) rectangle (79,60);
-  \node[concept] (question) at (23.5,54) {\textbf{Research question}\\PICOTS revisions};
-  \node[concept] (literature) at (23.5,43) {\textbf{Literature}\\Notes and links};
-  \node[concept] (methods) at (23.5,32) {\textbf{Methodology}\\Design and protocol};
-  \node[concept] (dictionary) at (65.5,54) {\textbf{Data dictionary}\\Variable definitions};
-  \node[concept] (analysis) at (65.5,43) {\textbf{Analysis plan}\\Statistical methods};
-  \node[concept] (decisions) at (65.5,32) {\textbf{Research decisions}\\Issues and rationale};
-  \node[research text,text=white,fill=slprimary,rounded corners=2pt,align=center,
-    minimum width=16mm,minimum height=12mm,font=\fontsize{7.4}{8.4}\selectfont\bfseries]
-    (tka) at (44.5,43) {TKA\\Rehabilitation\\Research};
-  \draw[slprimary!55,line width=.6pt]
-    (question.east)--(tka.north west) (literature.east)--(tka.west)
-    (methods.east)--(tka.south west) (dictionary.west)--(tka.north east)
-    (analysis.west)--(tka.east) (decisions.west)--(tka.south east);
+  \path[research card] (60,42) rectangle (109,65);
+  \node[anchor=west] at (62,62.5) {\includegraphics[width=4mm]{assets/logos/elsevier-2019-slide.png}};
+  \node[research text,text=slprimary,anchor=west] at (67.5,62.5)
+    {\textbf{Elsevier Journal Finder}};
+  \node[anchor=north west] at (62,59.9)
+    {\includegraphics[width=45mm,trim=218bp 500bp 316bp 245bp,clip]{assets/figures/research/journalfinder-public-interface.png}};
 
-  \node[anchor=north west] at (82,65)
-    {\includegraphics[width=68mm]{assets/figures/research/obsidian-user-reference-v2.png}};
+  \path[research card] (113,42) rectangle (150,65);
+  \node[research text,text=slprimary,anchor=west] at (115,62.5) {\textbf{Candidate journals}};
+  \foreach \x/\candidate in {115/A,126.3/B,137.6/C}{%
+    \path[draw=slprimary!25,fill=white,rounded corners=1pt,line width=.4pt]
+      (\x,50) rectangle (\x+10.4,59.5);
+    \node[research text,text=slprimary] at (\x+5.2,54.75) {\textbf{\candidate}};
+  }
+  \draw[research arrow] (56.6,53.7)--(59.3,53.7);
+  \draw[research arrow] (109.6,53.7)--(112.3,53.7);
 
-  % \node[research small] at (44.5,35.2)
-  %   {Question $\leftrightarrow$ Evidence $\leftrightarrow$ Gap $\leftrightarrow$ Protocol $\leftrightarrow$ Analysis};
-  % \node[research text,anchor=west,text=slnote,font=\fontsize{9}{10}\selectfont] at (12,30)
-  %   {\textbf{Human review gate} \enspace Verify citations and resolve decisions with the study team.};
-  % \node[research small,anchor=west,text=slink] at (12,26.9)
-  %   {Use approved systems for clinical data, statistical software for analysis, and expert review for methods.};
-  % \researchtakeaway{Link decisions to evidence and verify changes before updating the protocol.}
+  \node[research text,text=slprimary,anchor=west] at (10,38.7)
+    {\textbf{Independently verify each candidate}};
+  \node[research text,text=slprimary,anchor=east] at (150,38.7)
+    {\textbf{Then select a journal}};
+  \draw[slprimary!30,line width=.45pt] (10,36.5)--(150,36.5);
+  \draw[slprimary!20,line width=.4pt] (74,35.5)--(74,16.5);
+  \foreach \y/\criterion/\source in {
+    32.5/{Aims and scope}/{Official journal website},
+    27.8/{Article type}/{Guide for Authors},
+    23.1/{Research audience}/{Recent journal articles},
+    18.4/{Indexing}/{Authoritative indexing database}}{%
+    \node[research small,text=slink,anchor=west] at (10,\y) {\textbf{\criterion}};
+    \node[research small,text=slink,anchor=west,text width=37mm] at (35,\y) {\source};
+  }
+  \foreach \y/\criterion/\source in {
+    32.5/{Publication charges}/{Official journal fee information},
+    27.8/{Reporting requirements}/{Guide for Authors},
+    23.1/{AI-use policy}/{Current journal and publisher rules}}{%
+    \node[research small,text=slink,anchor=west] at (76,\y) {\textbf{\criterion}};
+    \node[research small,text=slink,anchor=west,text width=42mm] at (106,\y) {\source};
+  }
 
-  \researchsources{\href{https://obsidian.md}{Obsidian (2026)}}
+  \researchsources{\href{https://journalfinder.elsevier.com/}{Elsevier Journal Finder};}
 \end{tikzpicture}
 
-\note{Obsidian helps organize a connected research knowledge base. Keep PICOTS revisions, literature notes and links to evidence together with the protocol, variable definitions and analysis plan. Record open decisions, revisions and their rationales, and link them to supporting notes. The presenter-supplied screenshot shows linked notes, a graph view and backlinks on desktop and mobile using writing and travel-planning examples; it contains no TKA research findings. Backlinks help trace connections and revisions. Obsidian does not replace an institution-approved clinical data-management system, statistical software or expert methodological review.}
+\note{Use the synthetic TKA manuscript to demonstrate the sequence from manuscript title and abstract to Journal Finder, candidate journals, independent verification and final selection. Elsevier's journal selection guidance describes matching a title and abstract to Elsevier journals. The public interface shown here has Match my abstract selected. No title or abstract was submitted, and candidates A, B and C illustrate placeholders for a future shortlist. For each real candidate, use the official journal website for its aims and scope, the Guide for Authors for article types and reporting requirements, recent papers for audience, official journal fee information for publication charges, and the current journal and publisher instructions for AI-use rules. Verify indexing in the relevant authoritative database. PubMed is a citation search resource, PubMed Central is a full-text archive, and MEDLINE is a bibliographic database of indexed citations. Search the NLM Catalog by title or ISSN and read Current Indexing Status to verify whether the journal is currently indexed in MEDLINE. A match identifies a candidate for assessment and provides no prediction of editorial acceptance.}

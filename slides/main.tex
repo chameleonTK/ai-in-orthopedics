@@ -86,7 +86,6 @@
 \newcommand{\takeaway}[1]{\vspace{3mm}\begin{tcolorbox}[enhanced,colback=sltake!6,colframe=sltake,
   boxrule=0.6pt,leftrule=3pt,arc=1.5pt,left=3mm,right=3mm,top=1.2mm,bottom=1.2mm,fontupper=\small]
   {\bfseries\color{sltake}Key Takeaway}\enspace #1\end{tcolorbox}}
-\newcommand{\swatch}[4]{\colorbox{#1}{\parbox[c][11mm][c]{.86\linewidth}{\centering\color{#2}\bfseries #3}}\vspace{3mm}\par\texttt{\##4}}
 \newcommand{\source}[2]{\vfill{\fontsize{7}{9}\selectfont\color{slmuted}Source: \href{#1}{#2}\par}}
 \newcommand{\sourcetext}[1]{\vfill{\fontsize{7}{9}\selectfont\color{slmuted}Source: #1\par}}
 \newcommand{\card}[3]{\begin{tcolorbox}[enhanced,colback=slprimary!5,colframe=slprimary,
@@ -155,7 +154,6 @@
     \end{scope}
     \slcorner
   \end{tikzpicture}}
-\newcommand{\sampleurl}{https://example.org/reference}
 % Seven checkpoint journey. Set the active checkpoint at each numbered section.
 \newcommand{\slcurrentlevel}{1}
 \newcommand{\slsetlevel}[1]{\gdef\slcurrentlevel{#1}}
@@ -217,15 +215,9 @@
   \end{tikzpicture}}
 
 % report-to-slides additions
-\newcommand{\skipcross}{\tikz[remember picture,overlay]{\draw[slwarn,line width=2pt] (current page.north west)--(current page.south east);\draw[slwarn,line width=2pt] (current page.south west)--(current page.north east);}}
 \colorlet{rrprimary}{slprimary}
 \colorlet{rraccent}{slaccent}
 \colorlet{rrgray}{slmuted}
-\colorlet{rrkt}{sltake}
-\colorlet{rrnote}{slnote}
-\colorlet{rrwarn}{slwarn}
-\colorlet{rrdef}{slnote}
-\colorlet{rrcodebg}{slcodebg}
 \tikzset{rr/box/.style={draw=rrprimary,fill=rrprimary!6,rounded corners=3pt,align=center,minimum height=1.1cm,minimum width=2.6cm,inner sep=5pt,line width=.7pt},rr/accentbox/.style={rr/box,draw=rraccent,fill=rraccent!8},rr/arrow/.style={-{Stealth[length=7pt]},line width=.8pt,color=rrgray},mini/.style={rr/box,minimum width=0pt,inner sep=3pt,text width=1.65cm,align=center,font=\footnotesize}}
 
 \input{assets/figures/research/components.tex}
@@ -404,42 +396,42 @@
 
 % Approved plan page 15; source report: 03-research
 \begin{frame}{\fontsize{16}{18}\selectfont Literature discovery and systematic retrieval}
-\input{assets/figures/research/page-28.tex}
+\input{assets/figures/research/page-27.tex}
 \end{frame}
 % Practical completeness revision; follows approved plan page 15
 \begin{frame}{\fontsize{16}{18}\selectfont Build a reproducible PubMed search strategy}
-\input{assets/figures/research/page-29.tex}
+\input{assets/figures/research/page-28.tex}
 \end{frame}
 
 
 % Approved plan page 16; source report: 03-research
 \begin{frame}{\fontsize{16}{18}\selectfont Explore evidence with natural-language questions}
-\input{assets/figures/research/page-30.tex}
+\input{assets/figures/research/page-29.tex}
 \end{frame}
 
 % Approved plan page 17; source report: 03-research
 \begin{frame}{\fontsize{16}{18}\selectfont Expand the literature landscape with citation networks}
-\input{assets/figures/research/page-31.tex}
+\input{assets/figures/research/page-30.tex}
 \end{frame}
 
 \begin{frame}{\fontsize{16}{18}\selectfont ResearchRabbit and Connected Papers: Choose your focus}
-\input{assets/figures/research/researchrabbit-connectedpapers-comparison.tex}
+\input{assets/figures/research/page-31.tex}
 \end{frame}
 
 % Practical completeness revision; follows approved plan page 17
 \begin{frame}{\fontsize{16}{18}\selectfont Compare studies, not individual publications}
-\input{assets/figures/research/page-33.tex}
+\input{assets/figures/research/page-32.tex}
 \end{frame}
 
 
 % Approved plan page 18; source report: 03-research
 \begin{frame}{\fontsize{16}{18}\selectfont Build a source-grounded literature matrix}
-\input{assets/figures/research/page-34.tex}
+\input{assets/figures/research/page-33.tex}
 \end{frame}
 
 % Approved plan page 19; source report: 03-research
 \begin{frame}{\fontsize{16}{18}\selectfont A research gap must be justified}
-\input{assets/figures/research/page-36.tex}
+\input{assets/figures/research/page-34.tex}
 \end{frame}
 
 % Practical completeness revision; follows approved plan page 18
@@ -458,7 +450,7 @@
 % \end{frame}
 
 \begin{frame}{\fontsize{16}{18}\selectfont Obsidian: Maintain a connected research knowledge base}
-\input{assets/figures/research/page-39.tex}
+\input{assets/figures/research/page-36.tex}
 \end{frame}
 
 % \begin{frame}{\fontsize{16}{18}\selectfont Trace every scientific claim to supporting evidence}
@@ -466,19 +458,19 @@
 % \end{frame}
 
 \begin{frame}{\fontsize{16}{18}\selectfont Can AI help me write the menuscript?}
-\input{assets/figures/research/page-41.tex}
+\input{assets/figures/research/page-37-manuscript.tex}
 \end{frame}
 
 \begin{frame}{\fontsize{16}{18}\selectfont Use AI review as a preliminary scientific critique}
-\input{assets/figures/research/page-42.tex}
+\input{assets/figures/research/page-38-ai-review.tex}
 \end{frame}
 
 \begin{frame}{\fontsize{16}{18}\selectfont Identify candidate journals}
-\input{assets/figures/research/page-43.tex}
+\input{assets/figures/research/page-39.tex}
 \end{frame}
 
 \begin{frame}{\fontsize{16}{18}\selectfont Disclose AI assistance for the target journal}
-\input{assets/figures/research/page-44.tex}
+\input{assets/figures/research/page-40-disclosure.tex}
 \end{frame}
 
 % \begin{frame}{\fontsize{16}{18}\selectfont AI-assisted research should leave a verifiable record}

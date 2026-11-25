@@ -1,47 +1,42 @@
-\begin{tikzpicture}[research canvas,
-  query line/.style={anchor=west,font=\ttfamily\fontsize{7.1}{8.7}\selectfont}]
-\researchnav{2}
+\begin{tikzpicture}[research canvas]
+  \researchnav{2}
 
-\node[anchor=west,research heading] at (10,63) {1\enspace Identify concepts};
-\node[anchor=west,research heading] at (46,63) {2\enspace Combine terms};
-\node[anchor=west,research heading] at (116,63) {3\enspace Validate the search};
+  \node[anchor=west] at (10,63.2)
+    {\includegraphics[width=3.5mm,height=3.5mm,keepaspectratio]{assets/logos/consensus-slide.png}};
+  \node[research heading,anchor=west] at (15,63.2) {Consensus};
+  \node[anchor=north west] at (10,60.5)
+    {\includegraphics[width=65mm]{assets/figures/research/consensus-search-interface.png}};
+  \draw[slprimary!25,rounded corners=1.5pt,line width=.5pt] (10,37.1) rectangle (75,60.5);
+  \draw[research card] (10,15.5) rectangle (75,35);
+  \node[research small,anchor=west,text=slprimary,font=\fontsize{7.5}{9}\selectfont\bfseries]
+    at (13,32.8) {Illustrative query};
+  \node[research text,anchor=north west,text width=59mm,font=\fontsize{8.2}{9.5}\selectfont] at (13,30)
+    {After total knee arthroplasty, how does\\structured home rehabilitation compare with\\supervised outpatient rehabilitation for\\function at 12 months?};
 
-\begin{scope}[shift={(0,60)},yscale=1.14,shift={(0,-60)}]
-\path[research card] (10,28.9) rectangle (43,60);
-\node[anchor=north west,research small,text=slprimary,font=\fontsize{8.5}{10}\selectfont\bfseries] at (12,58.5) {Population};
-\node[anchor=north west,research small,text=slink] at (12,55.7) {Total knee arthroplasty,};
-\node[anchor=north west,research small,text=slink] at (12,53.2) {total knee replacement,};
-\node[anchor=north west,research small,text=slink] at (12,50.7) {TKA};
-\node[anchor=north west,research small,text=sltake,font=\fontsize{8.5}{10}\selectfont\bfseries] at (12,47.5) {Intervention};
-\node[anchor=north west,research small,text=slink] at (12,44.7) {Home rehabilitation,};
-\node[anchor=north west,research small,text=slink] at (12,42.2) {home exercise,};
-\node[anchor=north west,research small,text=slink] at (12,39.7) {home-based rehabilitation};
-\node[anchor=north west,research small,text=slmuted,font=\fontsize{8.5}{10}\selectfont\bfseries] at (12,36.5) {Comparator};
-\node[anchor=north west,research small,text=slink] at (12,33.7) {Outpatient physiotherapy,};
-\node[anchor=north west,research small,text=slink] at (12,31.2) {supervised rehabilitation};
+  \draw[research card] (80,44.5) rectangle (150,65);
+  \node[research heading,anchor=west,font=\fontsize{9.5}{11}\selectfont\bfseries] at (83,62.2)
+    {Consensus provides:};
+  \foreach \y/\detail in {
+    57.5/{Candidate papers.},
+    52.5/{Citation-linked summaries.},
+    47.5/{A literature overview.}}{
+    \fill[slprimary] (83,\y) circle[radius=.4mm];
+    \node[research text,anchor=west,text width=61mm,font=\fontsize{8.2}{9.5}\selectfont] at (86,\y) {\detail};
+  }
 
-\path[research card,fill=slcodebg] (46,28.9) rectangle (113,60);
-\node[anchor=north west,research small,text=slink,text width=63mm] at (48,58.5) {Use \textbf{OR} within concepts and \textbf{AND} between concepts.\ Use both MeSH headings and title/abstract keywords.};
-\node[query line,text=slprimary] at (48,50.4) {("Arthroplasty, Replacement, Knee"[MeSH Terms]};
-\node[query line,text=slprimary] at (49,47.8) {OR "total knee arthroplasty"[Title/Abstract]};
-\node[query line,text=slprimary] at (49,45.2) {OR "total knee replacement"[Title/Abstract])};
-\node[query line,text=slink] at (48,42.6) {\textbf{AND}};
-\node[query line,text=sltake] at (48,40) {("Rehabilitation"[MeSH Terms]};
-\node[query line,text=sltake] at (49,37.4) {OR rehabilitat*[Title/Abstract]};
-\node[query line,text=sltake] at (49,34.8) {OR physiotherap*[Title/Abstract]};
-\node[query line,text=sltake] at (49,32.2) {OR "home exercise"[Title/Abstract])};
+  \draw[research card,draw=sltake!45,fill=sltake!7] (80,16.5) rectangle (150,42);
+  \node[research heading,anchor=west,text=sltake,font=\fontsize{9.5}{11}\selectfont\bfseries] at (83,39.2)
+    {Researchers must:};
+  \foreach \y/\detail in {
+    35/{Match the study to your PICOTS.},
+    29.8/{Check summaries against study design and results.},
+    24.5/{Look for missing evidence.},
+    19.8/{Save eligible studies with DOI or PMID.}}{
+    \fill[sltake] (83,\y) circle[radius=.4mm];
+    \node[research text,anchor=west,text width=61mm,font=\fontsize{8.2}{9.5}\selectfont] at (86,\y) {\detail};
+  }
 
-\path[research card] (116,28.9) rectangle (150,60);
-\node[anchor=west] at (118,56.9) {\includegraphics[width=11mm,trim=0bp 190bp 0bp 190bp,clip]{assets/logos/pubmed-user-reference.png}};
-\path[draw=slprimary!25,fill=white,rounded corners=1pt,line width=.4pt] (118,46.4) rectangle (148,53.7);
-\node[anchor=north west,research small,text=slprimary,font=\fontsize{8.5}{9.5}\selectfont\bfseries] at (119.5,52.8) {Advanced Search};
-\node[anchor=north west,research small,text=slink] at (119.5,49.8) {History $\rightarrow$ Search Details};
-\node[anchor=north west,research small,text=slink,text width=30mm] at (118,44.8) {Inspect the translation.\\Test for known studies.\\Justify any restrictions.\\Save the final query.};
-
-\end{scope}
-
-\researchtakeaway{Test that PubMed interprets your query as intended and retrieves known relevant studies.}
-\researchsources{\href{https://pubmed.ncbi.nlm.nih.gov/help/}{PubMed User Guide}}
+  % \researchtakeaway{Use Consensus to orient the search. Verify each finding in the original publication.}
+  \researchsources{\href{https://help.consensus.app/en/articles/9922673-how-consensus-works}{Consensus (2026)};}
 \end{tikzpicture}
-
-\note{A research question must be translated into a search strategy that retrieves relevant studies without unnecessarily excluding them. AI can propose synonyms, but researchers must inspect how PubMed interprets terms and test whether the strategy retrieves known relevant papers. In PubMed Advanced Search, expand Search Details in History to inspect the translated query. Record and justify restrictions, and save the final strategy. The rehabilitation example is an illustrative draft and has not been executed or validated. Add comparator and outcome terms only when appropriate for the intended search sensitivity. The right column is a schematic of where to inspect the translation.}
+\note{Consensus lets researchers explore academic literature using a focused question in ordinary language. The public interface detail shows the query entry area. The TKA question is illustrative and was not run for this slide. Enter the question, inspect the suggested papers and citation-linked synthesis, then refine the wording or apply relevant study filters. Open the cited originals and check population, intervention, comparator, outcome, timing and setting. Confirm the design and results in the methods, text and tables. Compare with the documented database search to look for omitted evidence. Retain eligible studies and record DOI or PMID. Citation-linked summaries provide rapid orientation. Each finding needs verification in its original publication before reuse.}

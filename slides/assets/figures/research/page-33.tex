@@ -1,48 +1,56 @@
 \begin{tikzpicture}[research canvas]
   \researchnav{3}
 
-  \node[research heading,anchor=west] at (10,63.3) {Essential evidence-matrix fields};
-  \begin{scope}[shift={(0,25.5)},yscale=1.25,shift={(0,-25.5)}]
-  \fill[slprimary!10] (10,49.3) rectangle (110,52.7);
-  \fill[sltake!12] (10,25.5) rectangle (110,28.9);
-  \draw[slprimary!25,line width=.5pt] (10,25.5) rectangle (110,52.7);
-  \draw[slprimary!25,line width=.5pt] (47.5,25.5) -- (47.5,52.7);
-  \node[research text,anchor=west,text=slprimary,font=\fontsize{9}{10.5}\selectfont\bfseries]
-    at (12,51) {Evidence matrix};
-  \node[research text,anchor=west,text=slprimary,font=\fontsize{9}{10.5}\selectfont\bfseries]
-    at (50,51) {Information to extract};
-  \foreach \y/\category/\details in {
-    47.6/{Study characteristics}/{Study ID, design, setting, sample size},
-    44.2/Population/{Eligibility and baseline characteristics},
-    40.8/{Intervention / comparator}/{Components, intensity, adherence},
-    37.4/Outcomes/{Instrument, time point, analyzed population},
-    34.0/Results/{Effect estimate, denominator, confidence interval},
-    30.6/{Study limitations}/{Missing data, risk of bias, funding}}{
-    \draw[slprimary!20,line width=.4pt] (10,\y+1.7) -- (110,\y+1.7);
-    \node[research text,anchor=west,font=\fontsize{8}{9.5}\selectfont\bfseries] at (12,\y) {\category};
-    \node[research text,anchor=west,font=\fontsize{8}{9.5}\selectfont] at (50,\y) {\details};
-  }
-  \draw[sltake!55,line width=.5pt] (10,28.9) -- (110,28.9);
-  \node[research text,anchor=west,text=sltake,font=\fontsize{8}{9.5}\selectfont\bfseries]
-    at (12,27.2) {Traceability};
-  \node[research text,anchor=west,text=sltake,font=\fontsize{8}{9.5}\selectfont]
-    at (50,27.2) {DOI, page, table, figure or source passage};
+  \node[anchor=west] at (10,63.2)
+    {\includegraphics[width=3.5mm,height=3.5mm,keepaspectratio]{assets/logos/notebooklm-slide.png}};
+  \node[research heading,anchor=west] at (15,63.2) {Gemini Notebook};
 
-  \draw[research card] (113.5,25.5) rectangle (150,52.7);
-  \node[research heading,anchor=west] at (115.5,50.5) {Missing information};
-  \foreach \y/\status/\details in {
-    46.4/{Not measured}/{No measurement taken},
-    40.9/{Measured but not reported}/{Omitted from reports},
-    35.4/Unavailable/{Source or data inaccessible},
-    29.9/{Not applicable}/{Field does not apply}}{
-    \draw[slprimary!25,line width=.4pt] (115.5,\y+2.1) -- (148,\y+2.1);
-    \node[research text,anchor=west,font=\fontsize{8}{9.5}\selectfont\bfseries] at (115.5,\y) {\status};
-    \node[research small,anchor=west] at (115.5,\y-2.2) {\details};
+  \path[research card] (10,21) rectangle (43,60);
+  \path[research card] (46,21) rectangle (108,60);
+  \path[research card] (111,21) rectangle (150,60);
+  \draw[research arrow] (43.3,56.7)--(45.7,56.7);
+  \draw[research arrow] (108.3,56.7)--(110.7,56.7);
+
+  \node[research heading,anchor=west] at (12,56.7) {Select study PDFs};
+  \node[research text,anchor=north west,text width=29mm,font=\fontsize{7.5}{8.2}\selectfont] at (12,53.5)
+    {Create a TKA notebook.\\Add screened papers};
+  \foreach \y/\study in {42/S1,32/S2}{
+    \path[draw=slprimary!25,fill=white,rounded corners=1pt,line width=.4pt]
+      (12,\y-3.5) rectangle (41,\y+3.5);
+    \draw[slprimary,line width=.5pt] (15,\y-2) -- (15,\y+2) -- (17.5,\y+2)
+      -- (18.5,\y+1) -- (18.5,\y-2) -- cycle;
+    \draw[slprimary,line width=.4pt] (17.5,\y+2) -- (17.5,\y+1) -- (18.5,\y+1)
+      (15.8,\y-.1) -- (17.7,\y-.1) (15.8,\y-1) -- (17.7,\y-1);
+    \node[research text,anchor=west,text=slprimary,font=\fontsize{9}{10.5}\selectfont\bfseries] at (21,\y) {[\study]};
   }
 
-  \end{scope}
+  \node[research heading,anchor=west] at (48,56.7) {Extraction Prompt};
+  \node[research text,anchor=north west,text width=58mm,font=\fontsize{8}{10}\selectfont] at (48,53.5)
+    {Use only selected papers. Make one row per TKA study on 12-month function.\\
+    \textbf{Extract} Design, population, sample size, intervention, comparator, function instrument, follow-up, effect estimate, CI and missing data.\\
+    \textbf{Trace} Cite each numeric result by page or table if available. Mark absent data ``not reported.'' Never infer numbers. Flag overlapping reports.};
 
-  \researchtakeaway{Use one matrix row per study and link every report to that row.}
-  \researchsources{\href{https://doi.org/10.1136/bmj.n71}{Page et al. (2021)}.}
+  \node[research heading,anchor=west] at (113,56.7) {Literature matrix};
+  \path[fill=white,draw=slprimary!25,rounded corners=1pt,line width=.4pt]
+    (113,34.8) rectangle (148,51.1);
+  \fill[slprimary!11] (113.2,47.5) rectangle (147.8,50.9);
+  \draw[slprimary!25,line width=.4pt] (113,47.5)--(148,47.5)
+    (113,43.7)--(148,43.7) (119.5,34.8)--(119.5,51.1);
+  \node[research small,text=slprimary,anchor=west] at (114.1,49.2) {\textbf{ID}};
+  \node[research small,text=slprimary,anchor=west] at (120.8,49.2) {\textbf{Extracted fields}};
+  \node[research small,text=slink,anchor=west] at (114.1,45.6) {S1};
+  \node[research small,text=slink,anchor=west] at (120.8,45.6) {Not reported at 12 mo};
+  \node[research small,text=slink,anchor=west] at (114.1,41.9) {S2};
+  \node[research small,text=slink,anchor=west] at (120.8,41.9) {Retrospective};
+  \path[fill=sltake!12,rounded corners=.7pt] (120.4,35.6) rectangle (147.2,40.1);
+  \node[research small,text=sltake,anchor=west] at (121,37.85)
+    {\textbf{$n=240$} \enspace p. 4, Table 2};
+
+  % \node[research text,anchor=west,text width=140mm,font=\fontsize{8}{9}\selectfont] at (10,26.7)
+  %   {\textbf{Human check} \enspace Verify each field in the PDF. Log versions, correct and export. Rerun after source changes.};
+
+  % \researchtakeaway{Use the source-linked matrix as a draft. Check each consequential field in the original PDF.}
+  % \researchsources{}
 \end{tikzpicture}
-\note{“A literature review compares underlying studies. The same trial may generate a registration record, a protocol, a conference abstract and a final article. Link these reports under a shared study ID to avoid double counting and to extract the most complete information.” Keep report identifiers and exact source locations attached to the extracted fields. If reports differ, document which source you used for each result and why. Record the applicable missing-information state. This evidence matrix organizes extraction. PRISMA 2020 guides reporting of review methods and results.}
+
+\note{Instead of requesting separate summaries, create a notebook for 12-month function after total knee arthroplasty and select full texts from screened, eligible studies that you are authorized to upload. Define a common extraction schema and ask for a preliminary, source-linked matrix. The schematic, study IDs, PDF passage and values are synthetic. No live extraction was performed. S1 is shown with no 12-month result in this example. S2 illustrates how a sample size in the draft links to a passage in an original result table. Open each original PDF and check every consequential field, including the population and denominator, instrument and time point, intervention and comparator, and effect and confidence interval. Link potentially overlapping reports to their underlying study. Record the active source set, source version, locator, correction and reviewer. Correct and export the verified matrix. Regenerate affected outputs when sources change and verify the revised fields.}
