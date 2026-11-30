@@ -1,0 +1,642 @@
+Please re-implement slides page 77-83; Replace the old pages with a new design in this prompt. Ignore page number in the new design spect;
+
+!!! Make sure the new page align with the existing theme/page structure. Please reuse existing components as much as possible.
+
+You could search internet and open browser to get interface screenshot or any other important illustration. Dont need to create every illustration from scratch with latex.
+
+You should fork subagents with medium effort to implement each page; and for high effort subagent to validate the content (with [main.pdf](07-responsible-ai/report/main.pdf) ) and the style.
+
+This change must be done in a new `main-ch7.tex`; keep the original presentation intact!!! so I will compare it later.
+
+
+Here is the design spect:
+=================================
+# **LEVEL 7 — RESPONSIBLE AI**
+
+## **Page 76**
+
+- **Page title:** RESPONSIBLE AI
+- **Objective of this page:** Introduce responsible AI as an overarching principle applicable to every level.
+- **Content Outline:**
+  - CHECKPOINT 7 OF 7
+  - RESPONSIBLE AI
+  - Use AI safely, ethically, transparently, and accountably.
+  - Greater capability requires stronger governance.
+- **Visual / Layout Suggestion:** Retain the existing checkpoint divider design. Display a large number 7 alongside RESPONSIBLE AI. Highlight the final stage in the navigation footer.
+- **Short script for presenter:** “Responsible AI is not simply the final or most advanced level. It is a foundation that must accompany every level of AI use, from asking a simple question to developing a clinical AI system.”
+
+## **Page 77**
+
+- **Page title:** Responsible AI is a safety framework across all six levels
+- **Objective of this page:** Introduce the five-check safety framework used throughout the presentation.
+- **Content Outline:**
+
+| Principle           | Essential question                                |
+| ------------------- | ------------------------------------------------- |
+| **Privacy**         | Am I permitted to provide this information to AI? |
+| **Evidence**        | What evidence supports the AI output?             |
+| **Verification**    | How can I independently check its correctness?    |
+| **Human oversight** | Who can approve, reject, or stop the AI?          |
+| **Accountability**  | Who is responsible for the final decision?        |
+
+&#x20; These principles apply regardless of the AI tool, model, or level of technical complexity.
+
+**Key Takeaway:** Responsible AI is a continuous requirement, not a separate technical capability.
+
+- **Visual / Layout Suggestion:** Reintroduce the six-level staircase from page 4 of the existing presentation. Add five continuous safety rails alongside the staircase, representing the five principles.
+- **Short script for presenter:** “As we progress from asking AI to developing clinical models, the same five questions remain relevant. What changes is the level of evidence, verification, and human oversight required.”
+- **Source:** [WHO, Ethics and Governance of Artificial Intelligence for Health (2021)](https://www.who.int/publications/i/item/9789240029200?utm_source=chatgpt.com); [NIST AI Risk Management Framework (2023)](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/?utm_source=chatgpt.com).
+
+## **Page 78**
+
+- **Page title:** Privacy must be considered before entering information into AI
+- **Objective of this page:** Help clinicians recognize sensitive and potentially identifiable information.
+- **Content Outline:**
+
+**PRIVACY — CHECK 1**
+
+| Information type                  | Examples                                             |
+| --------------------------------- | ---------------------------------------------------- |
+| Direct identifiers                | Name, HN, AN, national identification number         |
+| Indirect identifiers              | Age, dates, rare diagnosis, unusual surgical history |
+| Medical imaging                   | X-rays, CT, MRI and recognizable anatomical features |
+| Hidden information                | DICOM metadata, embedded text, image overlays        |
+| Confidential research information | Unpublished results, manuscripts, participant data   |
+
+Safer alternatives:
+
+- Use genuinely fictional clinical cases for demonstrations.
+- Use public medical literature.
+- Use appropriately reviewed anonymous or aggregate information.
+- Use institutionally authorized environments for real clinical data.
+
+**Key Takeaway:** Removing the patient's name does not necessarily make clinical information anonymous.
+
+- **Visual / Layout Suggestion:** Show a fictional patient record and radiograph with callouts pointing to visible and hidden identifiers. Contrast these with a synthetic teaching case.
+- **Short script for presenter:** “Patient information can remain identifiable through a combination of clinical details, even after names have been removed. Medical images may also contain information that is not immediately visible.”
+- **Source:** [Thailand Personal Data Protection Act B.E. 2562](https://ratchakitcha.soc.go.th/documents/17082307.pdf?utm_source=chatgpt.com); [DICOM PS3.15, Attribute Confidentiality Profiles](https://dicom.nema.org/Medical/Dicom/current/output/chtml/part15/chapter_E.html?utm_source=chatgpt.com); [NIST SP 800-188 (2023)](https://csrc.nist.gov/pubs/sp/800/188/final?utm_source=chatgpt.com).
+
+## **Page 79**
+
+- **Page title:** Removing patient identifiers does not necessarily eliminate privacy risks
+- **Objective of this page:** Explain the difference between redaction, pseudonymization, anonymization, and synthetic data.
+- **Content Outline:**
+
+| Data treatment   | Description                                    | Remaining concern                          |
+| ---------------- | ---------------------------------------------- | ------------------------------------------ |
+| Redaction        | Remove selected information                    | Other identifiers may remain               |
+| Pseudonymization | Replace identifiers with codes                 | Records may still be linked to individuals |
+| Anonymization    | Reduce identifiability sufficiently in context | Requires re-identification risk assessment |
+| Synthetic case   | Independently create a fictional example       | Clinical facts still require verification  |
+
+Medical imaging requires additional checks:
+
+- DICOM metadata and private attributes.
+- Burned-in text and overlays.
+- Recognizable visual characteristics.
+- Linkage with external information.
+
+**Key Takeaway:** De-identification is a process requiring verification, not a single removal step.
+
+- **Visual / Layout Suggestion:** Four horizontal examples of data treatment applied to a fictional patient record. Use a DICOM image illustration as a secondary visual demonstrating hidden metadata.
+- **Short script for presenter:** “Replacing a patient's name with Patient A is generally not sufficient to demonstrate anonymity. Privacy protection requires consideration of the entire record and the context in which information will be shared.”
+- **Source:** [DICOM PS3.15](https://dicom.nema.org/Medical/Dicom/current/output/chtml/part15/chapter_E.html?utm_source=chatgpt.com); [NIST SP 800-188](https://csrc.nist.gov/pubs/sp/800/188/final?utm_source=chatgpt.com); [Patel et al. (2023), Anonymization of Three-Dimensional CT Renderings](https://doi.org/10.1117/1.JMI.10.6.066501?utm_source=chatgpt.com).
+
+## **Page 80**
+
+- **Page title:** Patient data protection requires more than choosing a secure AI tool
+- **Objective of this page:** Introduce the Thai PDPA and institutional requirements for processing clinical information.
+- **Content Outline:**
+
+**Personal Data Protection Act B.E. 2562 (2019)**
+
+| Relevant provision | Practical consideration                               |
+| ------------------ | ----------------------------------------------------- |
+| Section 6          | Direct and indirect identifiability                   |
+| Sections 21–23     | Purpose, data minimization, and notification          |
+| Section 24         | Lawful grounds for personal data processing           |
+| Section 26         | Sensitive personal data, including health information |
+| Sections 28–29     | International data transfers                          |
+| Section 37         | Security and data controller responsibilities         |
+
+Before transferring clinical information to an AI service, establish:
+
+- Purpose and applicable lawful basis.
+- Controller, processor, and permitted recipients.
+- Storage, retention, and access conditions.
+- Institutional approval and security requirements.
+
+**Key Takeaway:** Patient consent, legal grounds, institutional permission, and clinical safety must be evaluated in their respective contexts.
+
+\- **Visual / Layout Suggestion:** Show a data-flow diagram:
+
+&#x20; Hospital / PACS → Governance and Authorization Gate → Approved AI Environment
+
+Surround the authorization gate with PDPA, Ethics, Hospital Policy, and Vendor Terms.
+
+- **Short script for presenter:** “An AI service's security features cannot independently establish PDPA compliance. The hospital must understand the purpose, legal basis, recipients, and conditions under which the information is processed.”
+- **Source:** [Thailand Personal Data Protection Act B.E. 2562](https://ratchakitcha.soc.go.th/documents/17082307.pdf?utm_source=chatgpt.com); [Ministry of Digital Economy and Society — PDPA Laws and Regulations](https://mdes.go.th/law/128?utm_source=chatgpt.com); [PDPC Research and Statistical Data Processing Safeguards B.E. 2566](https://ratchakitcha.soc.go.th/documents/16521.pdf?utm_source=chatgpt.com).
+
+## **Page 81**
+
+- **Page title:** A citation can be real while the AI-generated claim is wrong
+- **Objective of this page:** Explain the difference between bibliographic correctness and substantive evidence.
+- **Content Outline:**
+
+**EVIDENCE — CHECK 2**
+
+&#x20; Three potential problems with AI-generated references:
+
+| Problem             | Description                                                       |
+| ------------------- | ----------------------------------------------------------------- |
+| Fabricated citation | The referenced publication does not exist                         |
+| Incorrect citation  | Publication details are inaccurate                                |
+| Unsupported claim   | The publication exists but does not support the stated conclusion |
+
+Evidence verification requires checking:
+
+- Whether the referenced publication exists.
+- Whether it studies the relevant patient population.
+- Whether the reported results support the claim.
+- Whether the conclusion exceeds the strength of the evidence.
+
+**Key Takeaway:** The existence of a reference does not establish the correctness of an AI-generated statement.
+
+\- **Visual / Layout Suggestion:** Three cards displaying illustrative AI responses:
+
+- Nonexistent reference.
+- Real publication with incorrect information.
+- Real publication with an unsupported conclusion.
+
+Use red warning markers to distinguish the three failure types.
+
+- **Short script for presenter:** “Many users verify whether a citation exists and stop there. A more important question is whether that publication actually supports the precise clinical or scientific claim being made.”
+- **Source:** [McCavitt et al. (2026), ChatGPT-4o Mini Fabricates and Miscites Evidence for AAOS Hip Fracture Clinical Practice Guidelines](https://doi.org/10.2106/JBJS.OA.25.00225?utm_source=chatgpt.com); [Bhattacharyya et al. (2023)](https://doi.org/10.7759/cureus.39238?utm_source=chatgpt.com); [Gravel et al. (2023)](https://doi.org/10.1016/j.mcpdig.2023.05.004?utm_source=chatgpt.com).
+
+## **Page 82**
+
+- **Page title:** AI-generated outputs require independent verification
+- **Objective of this page:** Translate verification into practical procedures across different AI applications.
+- **Content Outline:**
+
+**VERIFICATION — CHECK 3**
+
+| AI output               | Independent verification method                  |
+| ----------------------- | ------------------------------------------------ |
+| Clinical recommendation | Compare with original clinical guidelines        |
+| Research summary        | Verify against original publications             |
+| Statistical analysis    | Recalculate using independent code or methods    |
+| Spreadsheet             | Review formulas, cell references, and edge cases |
+| Scientific illustration | Verify anatomy, labels, and source data          |
+| Software prototype      | Execute independently specified test cases       |
+| Clinical prediction     | Evaluate against independent clinical data       |
+
+&#x20; Verification workflow:
+
+&#x20; Identify Claim → Retrieve Original Evidence → Compare → Correct or Reject → Record
+
+**Key Takeaway:** Asking an AI model to review its own output is not equivalent to independent verification.
+
+- **Visual / Layout Suggestion:** Five-step verification workflow along the upper half. Below, present examples of text, numerical calculations, medical images, and model outputs.
+- **Short script for presenter:** “Verification should be appropriate to the output. A clinical claim requires source evidence, a calculation requires independent arithmetic, and a clinical prediction requires an appropriate validation dataset.”
+- **Source:** [ICMJE Recommendations — Use of Artificial Intelligence by Authors](https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html?utm_source=chatgpt.com); [NIST AI Risk Management Framework (2023)](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/?utm_source=chatgpt.com); [Tejani et al. (2024)](https://doi.org/10.1148/ryai.240300?utm_source=chatgpt.com).
+
+## **Page 83**
+
+- **Page title:** AI can influence clinicians towards incorrect decisions
+- **Objective of this page:** Introduce automation bias using empirical clinical evidence.
+- **Content Outline:**
+
+**Automation bias:** The tendency to over-rely on automated recommendations, including recommendations that are incorrect.
+
+&#x20; Example: Jabbour et al. (2023).
+
+&#x20; A randomized clinical vignette study involving 457 clinicians evaluating patients with acute respiratory failure.
+
+| Condition                            | Change in diagnostic accuracy relative to baseline |
+| ------------------------------------ | -------------------------------------------------- |
+| Standard AI with explanations        | +4.4 percentage points                             |
+| Systematically biased AI predictions | −11.3 percentage points                            |
+
+- Image-based explanations did not significantly eliminate the harm caused by biased predictions.
+- The presence of a clinician does not automatically prevent AI-related errors.
+- This was a non-orthopedic vignette study, not a patient-outcome trial.
+
+**Key Takeaway:** AI assistance can improve or impair clinical decisions depending on the correctness of its recommendations.
+
+- **Visual / Layout Suggestion:** Large diverging bar chart showing +4.4 and −11.3 percentage points. Use teal for improvement and red for deterioration. Include a short definition of automation bias.
+- **Short script for presenter:** “AI does not need to make the final decision to cause harm. Incorrect recommendations can influence the clinician's judgment, even when a human remains responsible for the final diagnosis.”
+- **Source:** [Jabbour et al. (2023), Measuring the Impact of AI in the Diagnosis of Hospitalized Patients](https://doi.org/10.1001/jama.2023.22295?utm_source=chatgpt.com); [Gaube et al. (2021), Do as AI Say: Susceptibility in Deployment of Clinical Decision-Aids](https://doi.org/10.1038/s41746-021-00385-9?utm_source=chatgpt.com).
+
+## **Page 84**
+
+- **Page title:** Human oversight requires the authority to disagree with AI
+- **Objective of this page:** Define meaningful human oversight in clinical and research workflows.
+- **Content Outline:**
+
+**HUMAN OVERSIGHT — CHECK 4**
+
+&#x20; Proposed clinical decision workflow:
+
+1. **THINK:** Establish an independent clinical assessment.
+2. **COMPARE:** Review the AI recommendation.
+3. **VERIFY:** Examine supporting evidence and discrepancies.
+4. **DECIDE:** Accept, modify, reject, or escalate the recommendation.
+
+Meaningful oversight requires:
+
+- Appropriate clinical expertise.
+- Sufficient time and access to original evidence.
+- Authority to override or stop the AI.
+- Documentation of consequential decisions.
+
+**Key Takeaway:** Human-in-the-loop must involve meaningful judgment, not merely pressing an approval button.
+
+- **Visual / Layout Suggestion:** Circular decision workflow with AI entering after the initial independent clinical assessment. Include a clear red branch labeled Reject / Stop / Escalate.
+- **Short script for presenter:** “Human oversight becomes meaningful only when the reviewer has the knowledge, time, evidence, and authority required to challenge the AI. Otherwise, approval can become a procedural formality.”
+- **Source:** [WMA Statement on Artificial and Augmented Intelligence in Medical Care (2025)](https://www.wma.net/policies-post/wma-statement-on-artificial-and-augmented-intelligence-in-medical-care/?utm_source=chatgpt.com); [Gaube et al. (2021)](https://doi.org/10.1038/s41746-021-00385-9?utm_source=chatgpt.com); [NIST AI RMF (2023)](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/?utm_source=chatgpt.com).
+
+&#x20; The four-step workflow is a proposed educational safeguard, rather than a clinically validated intervention.
+
+## **Page 85**
+
+- **Page title:** Clinical and research responsibilities cannot be delegated to AI
+- **Objective of this page:** Establish accountability for AI-assisted clinical and academic activities.
+- **Content Outline:**
+
+**ACCOUNTABILITY — CHECK 5**
+
+| Activity                            | Accountable party                                                           |
+| ----------------------------------- | --------------------------------------------------------------------------- |
+| Clinical decision                   | Responsible healthcare professional                                         |
+| Research design and interpretation  | Investigator                                                                |
+| Research ethics review              | Research ethics committee                                                   |
+| Manuscript accuracy                 | Human authors                                                               |
+| Data processing and authorization   | Institution and applicable data controller                                  |
+| AI system development and operation | Developers, providers, and deploying organization, according to their roles |
+
+Important distinctions:
+
+- AI cannot assume authorship responsibility.
+- Ethics approval does not establish technical performance.
+- Technical validation does not authorize data processing.
+- Vendor availability does not establish institutional permission for clinical use.
+
+**Key Takeaway:** Every consequential AI-supported decision requires an identifiable human or institutional decision-maker.
+
+- **Visual / Layout Suggestion:** Responsibility matrix featuring six stakeholder icons. Place the AI system below the stakeholders as a supporting tool rather than an accountable party.
+- **Short script for presenter:** “AI can support decisions, generate analyses, and produce drafts. Nevertheless, clinical, research, and institutional responsibilities remain with the relevant people and organizations.”
+- **Source:** [WMA International Code of Medical Ethics (2022)](https://www.wma.net/policies-post/wma-international-code-of-medical-ethics/?utm_source=chatgpt.com); [WMA Declaration of Helsinki (2024)](https://www.wma.net/policies-post/wma-declaration-of-helsinki/?utm_source=chatgpt.com); [ICMJE Authorship Recommendations](https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html?utm_source=chatgpt.com).
+
+## **Page 86**
+
+- **Page title:** Responsible AI in research requires transparency and academic integrity
+- **Objective of this page:** Introduce responsible generative AI practices in academic research.
+- **Content Outline:**
+
+| Research activity      | Responsible practice                                         |
+| ---------------------- | ------------------------------------------------------------ |
+| Literature review      | Verify all publications and scientific claims                |
+| Research design        | Independently assess methodological suitability              |
+| Data analysis          | Validate code, calculations, and statistical assumptions     |
+| Scientific figures     | Ensure accurate representation of original data              |
+| Manuscript preparation | Review all content and disclose AI use as required           |
+| Peer review            | Protect confidential manuscripts and follow journal policies |
+
+Practices that must be avoided:
+
+- Fabricating data, results, or references.
+- Presenting unverified AI-generated findings as established evidence.
+- Uploading confidential research material to unauthorized AI services.
+- Listing AI as an author.
+- Concealing AI use where disclosure is required.
+
+**Key Takeaway:** AI may assist the research process, but researchers remain responsible for scientific integrity.
+
+- **Visual / Layout Suggestion:** Reuse the six research stages introduced on page 21 of the existing presentation. Add one responsible AI requirement beneath each stage.
+- **Short script for presenter:** “AI can assist throughout the research lifecycle. However, its use must preserve the reliability, reproducibility, transparency, and integrity of the resulting scientific work.”
+- **Source:** [ICMJE Recommendations — Use of AI by Authors](https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html?utm_source=chatgpt.com); [WMA Declaration of Helsinki (2024)](https://www.wma.net/policies-post/wma-declaration-of-helsinki/?utm_source=chatgpt.com); [NRCT, Ethical Application of Generative AI for Researchers (2026)](https://www.nrct.go.th/file/ebook/Generative-AI-ebook.pdf?utm_source=chatgpt.com).
+
+## **Page 87**
+
+- **Page title:** Thai researchers have national guidance for ethical generative AI use
+- **Objective of this page:** Introduce the national research ethics guidelines published by the National Research Council of Thailand.
+- **Content Outline:**
+
+**แนวทางการประยุกต์ใช้ Generative AI อย่างมีจริยธรรม สำหรับนักวิจัย**
+
+สำนักงานการวิจัยแห่งชาติ (วช.)\
+กระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม\
+กันยายน 2569
+
+&#x20; Five fundamental principles:
+
+| Principle            | Thai                                   |
+| -------------------- | -------------------------------------- |
+| Accuracy             | ความถูกต้อง                            |
+| Transparency         | ความโปร่งใส                            |
+| Security and Privacy | ความปลอดภัยและความเป็นส่วนตัวของข้อมูล |
+| Fairness             | ความเป็นธรรม                           |
+| Accountability       | ความรับผิดชอบ                          |
+
+The guidance covers:
+
+- Appropriate use of AI throughout the research lifecycle.
+- Research integrity, intellectual property, and data security.
+- Institutional governance and responsibilities.
+- AI Use Declaration and AI Disclosure Statement templates.
+
+\- **Visual / Layout Suggestion:** Two-column layout.
+
+&#x20; Left: Display the official guideline's book cover at a prominent size.
+
+&#x20; Right: Present the five principles with simple icons and a QR code linking to the official document.
+
+Bottom caption: **Recommended reading for all researchers using Generative AI.**
+
+- **Short script for presenter:** “For researchers in Thailand, the National Research Council of Thailand has published national guidance covering ethical generative AI use throughout the research process. I recommend consulting this document for more detailed practices, disclosure requirements, and institutional responsibilities.”
+- **Source:** [สำนักงานการวิจัยแห่งชาติ (2569), แนวทางการประยุกต์ใช้ Generative AI อย่างมีจริยธรรม สำหรับนักวิจัย — Official E-book](https://www.nrct.go.th/file/ebook/Generative-AI-ebook.pdf?utm_source=chatgpt.com).&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://www.nrct.go.th\&sz=32)
+
+  NRCT+1
+
+
+
+## **Page 88**
+
+- **Page title:** The EU AI Act regulates AI according to its risk
+- **Objective of this page:** Introduce the EU AI Act and its risk-based regulatory approach.
+- **Content Outline:**
+
+**European Union Artificial Intelligence Act**
+
+&#x20; Regulation (EU) 2024/1689, as amended.
+
+| Risk category      | Regulatory approach                                        | Example                                   |
+| ------------------ | ---------------------------------------------------------- | ----------------------------------------- |
+| Unacceptable risk  | Prohibited practices                                       | Harmful AI-enabled manipulation           |
+| High risk          | Extensive safety and compliance obligations                | Qualifying AI-enabled medical devices     |
+| Transparency risk  | Specific disclosure obligations                            | AI chatbots and certain generated content |
+| Minimal or no risk | Generally no specific risk-based obligations under the Act | Spam filtering                            |
+
+&#x20; Additional obligations apply to providers of general-purpose AI models (GPAI).
+
+**Key Takeaway:** AI regulation depends on the intended use, regulatory scope, and potential consequences of the system.
+
+\- **Visual / Layout Suggestion:** Use a large four-tier risk pyramid.
+
+
+
+Highlight the high-risk category as particularly relevant to clinical AI development. Display GPAI obligations in a separate box beside the pyramid, since they are not another risk tier.
+
+- **Short script for presenter:** “The EU AI Act adopts a risk-based approach. AI systems that create greater risks to health, safety, or fundamental rights face stronger requirements. This is particularly relevant to qualifying medical AI systems.”
+- **Source:** [European Commission — AI Act Regulatory Framework](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai?utm_source=chatgpt.com); [Regulation (EU) 2024/1689, Consolidated Text](https://eur-lex.europa.eu/eli/reg/2024/1689?utm_source=chatgpt.com).&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://eur-lex.europa.eu\&sz=32)
+
+  EUR-Lex+1
+
+
+
+## **Page 89**
+
+- **Page title:** The regulatory classification of medical AI depends on its intended purpose
+- **Objective of this page:** Explain how the EU AI Act relates specifically to orthopedic AI.
+- **Content Outline:**
+
+&#x20; Under Article 6(1) of the EU AI Act, an AI system may be classified as high-risk when:
+
+- It is itself a product, or a safety component of a product, covered by relevant legislation listed in Annex I.
+- That product requires third-party conformity assessment under the applicable legislation.
+
+&#x20; Relevant legislation includes the EU Medical Device Regulation (MDR) and In Vitro Diagnostic Medical Device Regulation (IVDR).
+
+&#x20; Illustrative orthopedic examples:
+
+| AI application                         | Regulatory consideration                                               |
+| -------------------------------------- | ---------------------------------------------------------------------- |
+| AI-assisted language editing           | Generally outside the medical-device high-risk route                   |
+| Synthetic teaching chatbot             | Assess intended use and transparency obligations                       |
+| Research-only fracture detection model | Assess the conditions of the scientific research exemption             |
+| Clinical fracture detection software   | Potentially high-risk if applicable medical-device conditions are met  |
+| AI-assisted surgical planning          | Assess intended medical purpose and conformity assessment requirements |
+
+**Key Takeaway:** Not every AI application used in healthcare is automatically classified as high-risk under the EU AI Act.
+
+\- **Visual / Layout Suggestion:** Horizontal spectrum from Administrative AI → Research AI → Clinical Decision Support → Medical Device AI.
+
+&#x20; Add a decision gate indicating Intended Purpose + Applicable Product Legislation + Third-party Conformity Assessment.
+
+- **Short script for presenter:** “The regulatory question is not simply whether AI is used in a hospital. Its intended purpose and relationship to applicable medical-device legislation determine whether particular high-risk requirements apply.”
+- **Source:** [EU AI Act, Articles 2 and 6 and Annex I](https://eur-lex.europa.eu/eli/reg/2024/1689?utm_source=chatgpt.com); [Regulation (EU) 2017/745 on Medical Devices](https://eur-lex.europa.eu/eli/reg/2017/745/oj?utm_source=chatgpt.com).&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://ai-act-service-desk.ec.europa.eu\&sz=32)
+
+  AI Act Service Desk+1
+
+
+
+## **Page 90**
+
+- **Page title:** High-risk AI requires evidence, documentation, and continuous oversight
+- **Objective of this page:** Summarize the major EU AI Act requirements relevant to qualifying high-risk clinical AI systems.
+- **Content Outline:**
+
+| Requirement                          | Practical interpretation                                        |
+| ------------------------------------ | --------------------------------------------------------------- |
+| Risk management — Article 9          | Identify, evaluate, and mitigate risks throughout the lifecycle |
+| Data governance — Article 10         | Ensure appropriate and sufficiently representative datasets     |
+| Technical documentation — Article 11 | Document development, performance, and limitations              |
+| Record-keeping — Article 12          | Maintain traceable system activity                              |
+| Transparency — Article 13            | Communicate instructions, capabilities, and limitations         |
+| Human oversight — Article 14         | Enable effective intervention and override                      |
+| Accuracy and robustness — Article 15 | Establish appropriate performance and cybersecurity controls    |
+
+&#x20; Relevant implementation milestones:
+
+| Date            | Main milestone                                                 |
+| --------------- | -------------------------------------------------------------- |
+| 2 February 2025 | Initial prohibited practices and AI literacy provisions        |
+| 2 August 2025   | General-purpose AI model obligations                           |
+| 2 August 2026   | General application date, subject to exceptions                |
+| 2 December 2027 | High-risk systems under Annex III                              |
+| 2 August 2028   | High-risk systems under the Article 6(1) product-related route |
+
+**Key Takeaway:** Regulatory compliance concerns the entire AI lifecycle, not simply model accuracy.
+
+- **Visual / Layout Suggestion:** Two-column layout. Left: seven requirement cards. Right: vertical implementation timeline with the medical-device-related milestone highlighted.
+- **Short script for presenter:** “The EU AI Act illustrates why clinical AI governance extends beyond technical accuracy. Relevant systems require documented risk management, data governance, transparency, oversight, robustness, and ongoing monitoring.”
+- **Source:** [EU AI Act, Articles 9–15](https://eur-lex.europa.eu/eli/reg/2024/1689?utm_source=chatgpt.com); [European Commission — AI Act Implementation Timeline](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai?utm_source=chatgpt.com).&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://ai-act-service-desk.ec.europa.eu\&sz=32)
+
+  AI Act Service Desk+1
+
+
+
+*Regulatory note: The dates reflect the updated implementation timeline following the 2026 Digital Omnibus amendments, rather than the original 2024 timetable.*
+
+## **Page 91**
+
+- **Page title:** Responsible AI operates across multiple governance frameworks
+- **Objective of this page:** Distinguish Thai legislation, international regulation, professional ethics, and institutional governance.
+- **Content Outline:**
+
+| Framework                | Primary focus                                            |
+| ------------------------ | -------------------------------------------------------- |
+| Thai PDPA                | Personal and sensitive data protection                   |
+| EU AI Act                | Risk-based AI regulation within its applicable scope     |
+| WHO and WMA guidance     | Ethical and responsible healthcare AI                    |
+| NRCT research guidelines | Ethical generative AI use in research                    |
+| ICMJE recommendations    | Publication ethics and authorship                        |
+| Hospital governance      | Local authorization, deployment, and operational control |
+
+Three different questions:
+
+- **Legal:** Is the activity permitted under applicable law?
+- **Ethical:** Is the activity consistent with professional and research responsibilities?
+- **Operational:** Can the organization safely implement and maintain the system?
+
+**Key Takeaway:** Compliance with one framework does not automatically establish compliance with all others.
+
+\- **Visual / Layout Suggestion:** Use three concentric governance layers surrounding a clinical AI system:
+
+- Applicable laws and regulations.
+- Ethical and professional principles.
+- Institutional and operational controls.
+
+Display the names of the relevant frameworks alongside each layer.
+
+- **Short script for presenter:** “Responsible AI is not governed by a single document. Different frameworks address different responsibilities. For Thai healthcare institutions, international frameworks such as the EU AI Act can provide useful reference points, while applicable Thai law and local institutional requirements must still be satisfied.”
+- **Source:** [Thailand PDPA](https://ratchakitcha.soc.go.th/documents/17082307.pdf?utm_source=chatgpt.com); [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689?utm_source=chatgpt.com); [WHO Ethics and Governance of AI for Health](https://www.who.int/publications/i/item/9789240029200?utm_source=chatgpt.com); [NRCT (2026)](https://www.nrct.go.th/file/ebook/Generative-AI-ebook.pdf?utm_source=chatgpt.com); [ICMJE Recommendations](https://www.icmje.org/recommendations/?utm_source=chatgpt.com).
+
+## **Page 92**
+
+- **Page title:** Responsible AI controls must become stronger as autonomy and consequences increase
+- **Objective of this page:** Apply the five-check safety framework to all six operational levels of AI.
+- **Content Outline:**
+
+| Level         | Orthopedic example                           | Required review                                         |
+| ------------- | -------------------------------------------- | ------------------------------------------------------- |
+| 1 — ASK       | Summarize a clinical guideline               | Verify original evidence                                |
+| 2 — INTEGRATE | Generate a patient handout                   | Check accuracy and approve circulation                  |
+| 3 — RESEARCH  | Conduct a literature review                  | Verify sources and preserve research integrity          |
+| 4 — AUTOMATE  | Generate daily research briefings            | Restrict permissions and inspect agent actions          |
+| 5 — PROTOTYPE | Create a postoperative follow-up application | Validate functionality, security, and usability         |
+| 6 — DEVELOP   | Develop a fracture detection model           | Establish clinical evidence, governance, and monitoring |
+
+&#x20; Across all six levels:
+
+&#x20; Privacy · Evidence · Verification · Human Oversight · Accountability
+
+**Key Takeaway:** The principles remain consistent, but their implementation must be proportional to the consequences of error.
+
+\- **Visual / Layout Suggestion:** Reuse the six-level staircase. Display increasing numbers of review gates as the staircase progresses.
+
+&#x20; The safety framework should extend horizontally across every level rather than appear as an isolated seventh step.
+
+- **Short script for presenter:** “A journal club summary and a fracture detection model require different levels of scrutiny. Nevertheless, both require appropriate information handling, supporting evidence, independent verification, human oversight, and clear accountability.”
+- **Source:** [NIST AI Risk Management Framework (2023)](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/?utm_source=chatgpt.com); [WHO Regulatory Considerations on Artificial Intelligence for Health (2023)](https://www.who.int/publications/i/item/9789240078871?utm_source=chatgpt.com).
+
+## **Page 93**
+
+- **Page title:** Every AI-supported activity requires a clear decision before release
+- **Objective of this page:** Provide a practical responsible AI checklist that participants can apply immediately.
+- **Content Outline:**
+
+**Before using or releasing an AI-generated output:**
+
+| Check           | Question                                                   |
+| --------------- | ---------------------------------------------------------- |
+| Privacy         | Have I used appropriate and authorized data?               |
+| Evidence        | Can I identify the original supporting evidence?           |
+| Verification    | Have I independently checked the important outputs?        |
+| Human oversight | Has an appropriate person reviewed the result?             |
+| Accountability  | Is responsibility for the final decision clearly assigned? |
+
+&#x20; Possible decisions:
+
+- **APPROVE:** Evidence and authorization are sufficient.
+- **REVISE:** Further verification or correction is required.
+- **ESCALATE:** Specialist or institutional review is required.
+- **STOP:** Evidence, permission, or safety requirements are insufficient.
+
+**Key Takeaway:** When the required evidence or authorization is missing, the output must remain a draft or its use must be deferred.
+
+- **Visual / Layout Suggestion:** Present five large checklist items on the left and a four-branch decision diagram on the right. Design this slide as a standalone practical reference that participants can photograph.
+- **Short script for presenter:** “Before an AI-generated output is used for clinical care, research, or another consequential activity, it should pass an appropriate review process. Responsible AI also means recognizing when an output should not be used.”
+- **Source:** [NIST AI Risk Management Framework (2023)](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/?utm_source=chatgpt.com); [WHO Ethics and Governance of AI for Health (2021)](https://www.who.int/publications/i/item/9789240029200?utm_source=chatgpt.com).
+
+## **Page 94**
+
+- **Page title:** Becoming an AI-powered orthopedic surgeon is about solving the right problems responsibly
+- **Objective of this page:** Conclude the entire presentation by reconnecting the seven levels to practical orthopedic work.
+- **Content Outline:**
+
+
+
+### **01**
+
+**ASK**
+
+Obtain a reviewable answer or draft.
+
+### **02**
+
+**INTEGRATE**
+
+Use AI within everyday professional tools.
+
+### **03**
+
+**RESEARCH**
+
+Build a traceable record of scientific evidence.
+
+### **04**
+
+**AUTOMATE**
+
+Delegate multi-step tasks under defined controls.
+
+### **05**
+
+**PROTOTYPE**
+
+Transform clinical ideas into testable software.
+
+### **06**
+
+**DEVELOP**
+
+Develop and validate specialized clinical AI.
+
+**07 RESPONSIBLE AI**
+
+Ensure privacy, evidence, verification, human oversight, and accountability at every level.
+
+&#x20; Three closing messages:
+
+- Start with the clinical problem, not the technology.
+- Choose the AI capability that matches the task.
+- Retain human judgment and responsibility.
+
+* **Visual / Layout Suggestion:** Reprise the original presentation's staircase from page 4, now completed with the responsible AI safety rail. Keep the slide visually prominent and avoid excessive explanatory text.
+* **Short script for presenter:** “Becoming an AI-powered orthopedic surgeon does not mean using the most advanced AI technology for every task. It means understanding which capabilities are appropriate, recognizing their limitations, and applying them in ways that improve clinical and academic work responsibly.”
+* **Source:** [WHO Ethics and Governance of Artificial Intelligence for Health (2021)](https://www.who.int/publications/i/item/9789240029200?utm_source=chatgpt.com); [NIST AI Risk Management Framework (2023)](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/?utm_source=chatgpt.com).
+
+## **Page 95**
+
+- **Page title:** What clinical problem will you solve with AI?
+- **Objective of this page:** End with an actionable question that encourages participants to apply the presentation.
+- **Content Outline:**
+
+&#x20; Four questions:
+
+- What problem do I want to solve?
+- Which AI level is appropriate?
+- What evidence do I need?
+- How will I ensure responsible use?
+
+=====================================

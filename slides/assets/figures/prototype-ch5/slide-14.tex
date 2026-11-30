@@ -1,0 +1,23 @@
+\begin{frame}{\fontsize{16}{18}\selectfont Software verification and clinical validation differ}
+\begin{tikzpicture}[research canvas]
+\foreach \leftedge in {10,57.5,105}{
+  \draw[research card] (\leftedge,31.5) rectangle (\leftedge+45,68);
+}
+\node[anchor=north west,research heading,text width=41mm] at (12,66) {Does it work\linebreak technically?};
+\node[anchor=north west,research heading,text width=41mm] at (59.5,66) {Can users operate it\linebreak correctly and securely?};
+\node[anchor=north west,research heading,text width=41mm] at (107,66) {Does it meet its\linebreak clinical purpose?};
+
+\node[anchor=north west,research text,text width=41mm] at (12,56) {\textbf{Functional verification}\linebreak Meets defined specifications?};
+\node[anchor=north west,research text,text width=41mm] at (12,42.5) {\textbf{Analytical validation}\linebreak Correct, reliable output?};
+\node[anchor=north west,research text,text width=41mm] at (59.5,56) {\textbf{Usability}\linebreak Correct use + interpretation?};
+\node[anchor=north west,research text,text width=41mm] at (59.5,42.5) {\textbf{Security}\linebreak Protected data + access?};
+\node[anchor=north west,research text,text width=41mm] at (107,56) {\textbf{Valid clinical association}\linebreak Relevant clinical link?};
+\node[anchor=north west,research text,text width=41mm] at (107,42.5) {\textbf{Clinical validation}\linebreak Meets the clinical need\linebreak in the target setting?};
+
+\node[anchor=west,research text,text width=140mm] at (10,29) {\textbf{Scheduler:} Correct date calculation $\ne$ a clinically appropriate follow-up schedule.};
+\node[anchor=west,research small,text width=140mm] at (10,25) {Teaching framework; not one exact IMDRF taxonomy or a Thai approval determination.};
+\researchtakeaway{A technically functional application is not necessarily clinically valid.}
+\researchsources{\href{https://www.imdrf.org/sites/default/files/docs/imdrf/final/technical/imdrf-tech-170921-samd-n41-clinical-evaluation_1.pdf}{IMDRF, SaMD: Clinical Evaluation (2017)}; \href{https://www.fda.gov/regulatory-information/search-fda-guidance-documents/content-premarket-submissions-device-software-functions}{FDA, Device Software Functions (2023)}.}
+\end{tikzpicture}
+\note{When AI generates an application, we may initially focus on whether it works. Clinical applications require additional questions: whether intended users can operate and interpret them correctly, whether information and access are protected, and whether the resulting tool fulfils its intended clinical purpose. Functional verification asks whether the implementation follows its specifications. Analytical validation asks whether it correctly and reliably generates the intended measurement or computational output. Valid clinical association asks whether that output is meaningfully associated with the intended clinical condition or purpose. Clinical validation asks whether the software achieves that purpose in its intended population and context. These are distinct questions: correct date arithmetic does not establish that a proposed follow-up schedule is clinically appropriate. This scheduler is a proposed teaching example, not a claim of a built, tested, or deployed clinical application. The three layers and six dimensions are a teaching framework drawing on general evaluation principles. IMDRF's clinical evaluation framework includes valid clinical association, analytical validation, and clinical validation; it does not prescribe this exact six-item taxonomy. FDA's 2023 guidance addresses recommended documentation for premarket submissions for device software functions. Neither source here determines Thai regulatory classification or approval requirements.}
+\end{frame}

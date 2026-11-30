@@ -1,0 +1,41 @@
+\begin{frame}{\fontsize{16}{18}\selectfont Clinical software needs a multidisciplinary team}
+\begin{tikzpicture}[research canvas]
+\draw[research arrow] (54,57)--(54,51);
+\draw[research arrow] (42,49)--(45,47);
+\draw[research arrow] (66,49)--(63,47);
+\draw[research arrow] (37,38)--(46,43);
+\draw[research arrow] (71,38)--(62,43);
+\node[research card,fill=slprimary!12,minimum width=18mm,minimum height=10mm,research heading,align=center] at (54,46) {Prototype};
+
+\node[research card,minimum width=43mm,minimum height=12mm] at (54,63) {};
+\node[research heading,align=center] at (54,66) {Clinician};
+\node[research text,text width=39mm,align=center] at (54,61) {Intended use, requirements;\\unacceptable clinical errors};
+
+\node[research card,minimum width=32mm,minimum height=17mm] at (26,49) {};
+\node[research heading,text width=29mm,align=center] at (26,54) {Software engineer};
+\node[research text,text width=29mm,align=center] at (26,46) {Architecture\\Code + tests\\Reliable upkeep};
+
+\node[research card,minimum width=32mm,minimum height=17mm] at (82,49) {};
+\node[research heading,text width=29mm,align=center] at (82,54) {IT / cybersecurity};
+\node[research text,text width=29mm,align=center] at (82,46) {Infrastructure\\Integration + access\\Data protection};
+
+\node[research card,minimum width=40mm,minimum height=14mm] at (30,31) {};
+\node[research heading,text width=37mm,align=center] at (30,35.2) {Research / validation};
+\node[research text,text width=37mm,align=center] at (30,28.5) {Evaluation design;\\supporting evidence};
+
+\node[research card,minimum width=40mm,minimum height=14mm] at (78,31) {};
+\node[research heading,text width=37mm,align=center] at (78,35.2) {Institutional governance};
+\node[research text,text width=37mm,align=center] at (78,28.5) {Approval + accountability\\Deployment conditions};
+
+\draw[draw=slprimary!20,line width=.5pt] (102,25)--(102,69);
+\node[research heading,anchor=north west] at (106,68) {Prototype handoff pack};
+\node[research text,text width=44mm,anchor=north west] at (106,62) {1. Intended use + requirements};
+\node[research text,text width=44mm,anchor=north west] at (106,55) {2. Source code + data flow};
+\node[research text,text width=44mm,anchor=north west] at (106,48) {3. Clinical references + versions};
+\node[research text,text width=44mm,anchor=north west] at (106,41) {4. Test results + limitations};
+\node[research text,text width=44mm,anchor=north west] at (106,34) {5. Open security + validation needs};
+\researchtakeaway{Clinicians define clinical needs; the wider team determines readiness for use.}
+\researchsources{\href{https://www.imdrf.org/sites/default/files/docs/imdrf/final/technical/imdrf-tech-151002-samd-qms.pdf}{IMDRF, SaMD QMS (2015)}; \href{https://www.who.int/publications/i/item/9789240029200}{WHO, Ethics and governance of AI for health (2021)}.}
+\end{tikzpicture}
+\note{AI enables clinicians to participate more directly in software development. However, bringing an application into a hospital requires expertise in engineering, security, clinical validation, and institutional governance. The diagram presents a practical division of contributions, rather than a required organizational structure or a claim that every prototype is a medical device. The clinician defines intended use, clinical requirements, and unacceptable clinical errors. Software engineers review architecture, source code, tests, reliability, and maintainability. IT and cybersecurity teams assess infrastructure, integration, access controls, and data protection. Research and validation teams design evaluations and assess supporting evidence. Institutional governance determines authorization, accountability, and deployment conditions. These responsibilities require coordination and do not remove the clinician's responsibility for clinical requirements. The proposed handoff pack contains five parts: intended use and software requirements; source code and a data-flow description; clinical references and the precise source versions; test results with known limitations; and outstanding security and validation requirements. Record incomplete work explicitly: a handoff pack does not imply that tests passed or that clinical validation has been completed. Functional verification, analytical validation, usability and security assessment, clinical association, and clinical validation address different questions. IMDRF's 2 October 2015 QMS document describes lifecycle quality processes, organizational accountability, requirements, development, verification and validation, deployment, and maintenance. WHO's 28 June 2021 guidance emphasizes ethics, human rights, accountability, and governance. These sources provide general principles; this slide is neither clinical release authorization nor a determination of Thai regulatory requirements.}
+\end{frame}

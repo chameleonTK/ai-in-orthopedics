@@ -1,0 +1,3 @@
+PDF: /Users/imtk/Desktop/AI in Orthopedics/slides/build-ch4/validation/main-ch4.pdf  (85 pages)
+Contact sheets for visual review (6 pages each): /Users/imtk/Desktop/AI in Orthopedics/slides/build-ch4/validation/build/pages/sheet-*.png
+CLEAN: no overflow, missing glyph, undefined citation/reference, text-heavy frame, or structure problem.

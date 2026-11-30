@@ -1,15 +1,15 @@
 \begin{tikzpicture}[research canvas]
   \researchnav{5}
 
-  \path[research card] (10,23) rectangle (61,65);
-  \path[research card] (65,23) rectangle (150,65);
+  \path[research card] (10,16) rectangle (61,65);
+  \path[research card] (65,16) rectangle (150,65);
 
   \node[anchor=west] at (12,62.5)
     {\includegraphics[width=3.4mm,height=3.4mm,keepaspectratio]{assets/logos/reviewer-slide.png}};
   \node[research heading,anchor=west,font=\fontsize{8.6}{10}\selectfont\bfseries]
     at (17,62.5) {Stanford Agentic Reviewer};
-  \draw[slprimary!25,line width=.45pt] (12,29.9) rectangle (59,59.4);
-  \node[anchor=north west] at (12,59.4)
+  \draw[slprimary!25,line width=.45pt] (12,24.5) rectangle (59,54);
+  \node[anchor=north west] at (12,54)
     {\includegraphics[width=47mm]{assets/figures/research/reviewer-public-interface.png}};
 
   \node[research heading,anchor=west] at (68,62.4) {Liang et al. (2024) survey};
@@ -17,34 +17,39 @@
     at (68,58.8) {\textbf{57.4\%} of 308 researchers in AI and
       computational biology rated GPT-4
       feedback helpful or very helpful.};
-  \draw[slprimary!25,line width=.4pt] (68,47.5) -- (148,47.5);
 
-  \node[research heading,anchor=west] at (68,45) {ICLR 2025};
-  \node[research small,anchor=east] at (148,45) {147 test submissions};
-  \fill[slprimary!12] (68,38.5) rectangle (148,42);
-  \draw[slprimary!25,line width=.4pt] (68,29.5) rectangle (148,42)
-    (68,38.5)--(148,38.5) (68,34)--(148,34)
-    (124,29.5)--(124,42) (136,29.5)--(136,42);
-  \node[research small,text=slprimary,font=\fontsize{8}{9.5}\selectfont\bfseries,anchor=west]
-    at (69,40.25) {Measure};
-  \foreach \x/\heading in {130/{AI},142/{Human}}{
-    \node[research small,text=slprimary,font=\fontsize{8}{9.5}\selectfont\bfseries]
-      at (\x,40.25) {\heading};
+  \node[research heading,anchor=west] at (68,48) {Human vs AI Review};
+  \node[research small,anchor=east] at (148,48) {ICLR 2025;147 test submissions};
+  \fill[slprimary!12] (68,37) rectangle (148,44);
+  \draw[slprimary!25,line width=.4pt] (68,21) rectangle (148,44)
+    (68,37)--(148,37) (68,29)--(148,29)
+    (103,21)--(103,44) (127,21)--(127,44);
+  \foreach \x/\width/\heading in {
+    69/33/{Evaluation metric},104/22/{Human reviewer},128/19/{Agentic AI reviewer}}{
+    \node[research small,text=slprimary,text width=\width mm,align=flush left,
+      font=\fontsize{8}{9}\selectfont\bfseries,anchor=west]
+      at (\x,40.5) {\heading};
   }
-  \foreach \y/\measure/\ai/\human in {
-    36.25/{Score vs. human (Spearman)}/0.42/0.41,
-    31.75/{Acceptance (AUC)}/0.75/0.84}{
-    \node[research small,text=slink,anchor=west,font=\fontsize{8}{9.5}\selectfont]
-      at (69,\y) {\measure};
-    \node[research small,text=slink] at (130,\y) {\ai};
-    \node[research small,text=slink] at (142,\y) {\human};
-  }
+  \node[research small,text=slink,text width=30mm,anchor=west,font=\fontsize{8}{9}\selectfont]
+    at (69,33) {\textbf{Rating agreement}\\(Spearman's $\rho$)};
+  \node[research small,text=slink,text width=22mm,align=flush left,anchor=west,font=\fontsize{8}{9}\selectfont]
+    at (104,33) {0.41\\(Human--Human)};
+  \node[research small,text=slink,text width=22mm,align=flush left,anchor=west,font=\fontsize{8}{9}\selectfont]
+    at (128,33) {\textbf{0.42}\\(AI--Human)};
+  \node[research small,text=slink,text width=30mm,anchor=west,font=\fontsize{8}{9}\selectfont]
+    at (69,25) {\textbf{Acceptance prediction}\\(AUC)};
+  \node[research small,text=slink,anchor=west,font=\fontsize{8}{9}\selectfont]
+    at (104,25) {\textbf{0.84}};
+  \node[research small,text=slink,anchor=west,font=\fontsize{8}{9}\selectfont]
+    at (128,25) {0.75};
+  \node[research small,anchor=north west,text=slink,text width=80mm,align=flush left]
+    at (68,19.3) {Finding: AI achieves comparable agreement with human reviewers.};
 
-  \node[research small,anchor=north west,text=slink,text width=140mm] at (10,19)
-    {\textbf{Review topics} \enspace Contribution, methodological completeness, unsupported interpretations and literature gaps.};
+  % \node[research small,anchor=north west,text=slink,text width=47mm,align=flush left] at (12,28)
+  %   {\textbf{Review topics}\\Contribution, methodological completeness, unsupported interpretations and literature gaps.};
 
   % \researchtakeaway{Verify every review comment against the data or literature and record the decision.}
-  \researchsources{\href{https://paperreview.ai/}{Stanford Agentic Reviewer}
+  \researchsources{\href{https://paperreview.ai/tech-overview}{Jiang and Ng (2025)}
     \enspace\textbullet\enspace \href{https://doi.org/10.1056/AIoa2400196}{Liang et al. (2024)}}
 \end{tikzpicture}
 

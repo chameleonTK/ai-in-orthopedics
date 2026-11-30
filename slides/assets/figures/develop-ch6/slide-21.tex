@@ -1,0 +1,27 @@
+\begin{frame}{\fontsize{16}{18}\selectfont Orthopedic surgeons are essential throughout clinical AI development}
+\begin{tikzpicture}[research canvas]
+\draw[draw=slprimary!25,line width=.7pt] (44,44) ellipse (24mm and 16mm);
+\draw[research arrow] (44,56)--(44,47);
+\draw[research arrow] (28,49)--(35,45);
+\draw[research arrow] (60,49)--(53,45);
+\draw[research arrow] (29,35)--(37,40);
+\draw[research arrow] (59,35)--(51,40);
+\node[research card,fill=slprimary!13,minimum width=26mm,minimum height=10mm,research heading,align=center] at (44,42) {Orthopedic\\surgeon};
+\node[research card,minimum width=49mm,minimum height=7mm,research text,align=center] at (44,64) {AI engineers + data scientists};
+\node[research card,minimum width=29mm,minimum height=10mm,research text,text width=27mm,align=center,font=\fontsize{8.5}{9.5}\selectfont] at (25,54) {Statisticians +\\clinical researchers};
+\node[research card,minimum width=29mm,minimum height=10mm,research text,text width=27mm,align=center,font=\fontsize{8.5}{9.5}\selectfont] at (64,54) {Radiologists +\\health professionals};
+\node[research card,minimum width=31mm,minimum height=11mm,research text,text width=29mm,align=center] at (26,30.5) {Hospital IT +\\data governance};
+\node[research card,minimum width=31mm,minimum height=11mm,research text,text width=29mm,align=center] at (63,30.5) {Patients +\\institutional\\stakeholders};
+\draw[draw=slprimary!20,line width=.5pt] (81,25)--(81,65);
+\node[research text,anchor=west,text width=65mm,font=\fontsize{8.5}{10}\selectfont] at (85,64) {\textbf{Problem:} define a meaningful clinical need};
+\node[research text,anchor=west,text width=65mm,font=\fontsize{8.5}{10}\selectfont] at (85,58) {\textbf{Dataset:} define populations and cases};
+\node[research text,anchor=west,text width=65mm,font=\fontsize{8.5}{10}\selectfont] at (85,52) {\textbf{Annotation:} set labels + reference standards};
+\node[research text,anchor=west,text width=65mm,font=\fontsize{8.5}{10}\selectfont] at (85,46) {\textbf{Evaluation:} identify consequential errors};
+\node[research text,anchor=west,text width=65mm,font=\fontsize{8.5}{10}\selectfont] at (85,40) {\textbf{Workflow:} define clinician--AI interaction};
+\node[research text,anchor=west,text width=65mm,font=\fontsize{8.5}{10}\selectfont] at (85,34) {\textbf{Validation:} select meaningful endpoints};
+\node[research text,anchor=west,text width=65mm,font=\fontsize{8.5}{10}\selectfont] at (85,28) {\textbf{Deployment:} judge safety and suitability};
+\researchtakeaway{Surgeons must shape clinical evidence and requirements; coding expertise is optional.}
+\researchsources{\href{https://www.imdrf.org/sites/default/files/2025-02/IMDRF_AIML\%20WG_GMLP_N88\%20Final.pdf}{IMDRF, GMLP (2025)}; \href{https://doi.org/10.1148/ryai.240300}{Tejani et al. (2024)}; \href{https://doi.org/10.1136/bmj-2022-070904}{Vasey et al., DECIDE-AI (2022)}.}
+\end{tikzpicture}
+\note{The surgeon's most valuable contribution is not necessarily writing the model code. It is defining what constitutes a meaningful clinical problem, a valid reference standard, an unacceptable error, and a worthwhile clinical outcome. This proposed collaboration map puts the orthopedic surgeon at the center of clinical requirements, with five groups of collaborators: AI engineers and data scientists; statisticians and clinical researchers; radiologists and other healthcare professionals; hospital IT and data governance teams; and patients and relevant institutional stakeholders. Central placement describes clinical collaboration, not sole authority over the project. At problem definition, identify a clinically meaningful decision and the action that an output could change. At dataset design, define the relevant populations, cases, views, exclusions, and difficult subgroups. At annotation, help establish clinical labels, reference standards, and adjudication of ambiguous cases. At evaluation, identify clinically consequential errors, including harms of missed findings and unnecessary follow-up after false alerts. At workflow integration, specify how and when a clinician should interact with AI and what happens when the model cannot provide an output. At clinical validation, select outcomes that matter to patients and clinicians; model accuracy, reading time, changed decisions, and patient benefit remain different endpoints. At deployment, participate in multidisciplinary judgments about safety and suitability, including whether to defer use. Technical, statistical, patient, and institutional expertise remain necessary. These assignments synthesize the report's clinical work at each gate; they do not imply that one specialty has unilateral approval authority. IMDRF's 2025 good machine learning practice principles support multidisciplinary expertise throughout the lifecycle. Tejani and colleagues provide clinical AI development and reporting context, while DECIDE-AI addresses evaluation of early clinical AI use. Surgeons do not necessarily need to become AI engineers, but they must actively shape the clinical evidence and requirements.}
+\end{frame}

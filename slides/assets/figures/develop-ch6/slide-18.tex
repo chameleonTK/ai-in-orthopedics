@@ -1,0 +1,50 @@
+\begin{frame}{\fontsize{16}{18}\selectfont Medical foundation models provide new starting points\\for clinical AI development}
+\begin{tikzpicture}[research canvas]
+\foreach \x in {10,58,106}{
+  \path[research card] (\x,46) rectangle (\x+44,65);
+  \path[research card] (\x,26.5) rectangle (\x+44,44.5);
+}
+\node[research heading,anchor=north west] at (12,63.5) {MedGemma 1.5 4B};
+\node[research small,anchor=north west,text width=40mm] at (12,59) {Medical image + text $\rightarrow$ text};
+\node[research text,anchor=north west,text width=40mm] at (12,54.6) {Potential: interpret images;\\extract structured findings};
+
+\node[research heading,anchor=north west,font=\fontsize{9}{10}\selectfont\bfseries] at (60,63.5) {Two distinct SAM 2 projects};
+\node[research small,anchor=north west,text width=40mm] at (60,59.3) {\textbf{MedSAM2:} 3D/video $\rightarrow$ masks\\\textbf{Medical SAM 2:} 2D/3D $\rightarrow$ masks};
+\node[research text,anchor=north west,text width=40mm] at (60,51.6) {Potential: annotation aid};
+
+\node[research heading,anchor=north west] at (108,63.5) {MedSAM3};
+\node[research small,anchor=north west,text width=40mm] at (108,59) {Image + concept text $\rightarrow$ masks};
+\node[research text,anchor=north west,text width=40mm] at (108,54.6) {Potential: anatomy-specific\\segmentation research};
+
+\node[research heading,anchor=north west] at (12,43) {SKELEX};
+\node[research small,anchor=north west,text width=40mm] at (12,38.5) {MSK X-ray $\rightarrow$ representations};
+\node[research text,anchor=north west,text width=40mm] at (12,34.2) {Potential: fracture, OA and\\bone-abnormality research};
+
+\node[research heading,anchor=north west] at (60,43) {MedSigLIP};
+\node[research small,anchor=north west,text width=40mm] at (60,38.5) {Image + text $\rightarrow$ embeddings};
+\node[research text,anchor=north west,text width=40mm] at (60,34.2) {Potential: image retrieval;\\classification development};
+
+\node[research heading,anchor=north west,font=\fontsize{9}{10}\selectfont\bfseries] at (108,43) {ThaiLLM medical initiatives};
+\node[research small,anchor=north west,text width=40mm] at (108,38.5) {Thai text $\rightarrow$ language outputs};
+\node[research text,anchor=north west,text width=40mm] at (108,34.2) {Potential: Thai orthopedic\\clinical-text research};
+
+\node[research small,anchor=center,align=center] at (80,24.5) {Verify exact checkpoint/version, license, supported modalities and limitations.};
+\researchtakeaway{A pretrained medical model is a development starting point, not clinical authorization.}
+\researchsources{\href{https://developers.google.com/health-ai-developer-foundations/medgemma/model-card}{MedGemma}; \href{https://arxiv.org/abs/2504.03600}{MedSAM2}; \href{https://arxiv.org/abs/2408.00874}{Medical SAM 2}; \href{https://arxiv.org/abs/2511.19046}{MedSAM3}; \href{https://www.nature.com/articles/s41746-026-02826-9}{SKELEX}; \href{https://developers.google.com/health-ai-developer-foundations/medsiglip/model-card}{MedSigLIP}; \href{https://bdi.or.th/thaillm/}{BDI ThaiLLM}.}
+\end{tikzpicture}
+\note{We no longer need to develop every AI model from scratch. Medical foundation models provide reusable capabilities that can be adapted to particular clinical problems, provided that their outputs are independently evaluated. These six cards group different computational tasks; the SAM 2 card explicitly contains two distinct research projects. Arrows show conceptual input and output types, not a validated hospital workflow. Every orthopedic application on this slide is a potential development direction, rather than a claim of clinical authorization or local effectiveness.
+
+Google's model card identifies MedGemma 1.5 as a 4B multimodal instruction-tuned model with image and text inputs and text output. Do not transfer properties of the MedGemma 1 27B variants to this checkpoint. Image interpretation and structured extraction are capabilities to adapt and independently validate; model outputs are preliminary and should not directly determine diagnosis or treatment.
+
+Ma and colleagues' MedSAM2, arXiv:2504.03600 (2025), is a promptable 3D-image and video segmentation project. Zhu and colleagues' Medical SAM 2, also styled MedSAM-2, arXiv:2408.00874 (2024), is a separate project that treats 2D and 3D segmentation as tracking. Their checkpoints, training data and results must not be merged. Annotation assistance does not establish acceptable fracture-line, implant or alignment measurement performance.
+
+Liu and colleagues' MedSAM3, arXiv:2511.19046, describes text-promptable concept segmentation of medical images and video. Its abstract describes experiments across X-ray, MRI, ultrasound and CT, but that does not guarantee support or performance for every checkpoint and local acquisition protocol. The abstract states a future code and model release; this slide does not claim that a released checkpoint has been verified.
+
+SKELEX, published in npj Digital Medicine in June 2026, learns representations from musculoskeletal radiographs and was evaluated on downstream fracture, osteoarthritis and bone-tumor tasks. Its external-validity finding is specifically established for bone-tumor applications; do not generalize that finding to every downstream task or hospital. No performance numbers are claimed here.
+
+Google's MedSigLIP encodes medical images and text into a shared embedding space for retrieval and classification development; it does not generate a clinical report. The model card identifies google/medsiglip-448, with 448-by-448 image inputs and a text-token limit, and lists supported training modalities. Orthopedic retrieval and classification still require task-specific evaluation.
+
+BDI describes a ThaiLLM initiative with medical specialization. The phrase Medical ThaiLLM does not uniquely identify a checkpoint. The report also records an owner-hosted ThaiLLM-30B-IQ medical card with an internally inconsistent 8B performance row; no numerical claim is used here, and Eir-8B is not treated as an alias. Thai orthopedic text research is a proposed application.
+
+Before adapting any model, record the exact repository, checkpoint and revision, model and code license terms, permitted use, supported input modalities, data provenance and limitations. MedGemma and MedSigLIP use the Health AI Developer Foundations terms; do not infer the same license for other projects or infer a model license from a paper's publication license. Adaptation, independent local testing and institutional authorization remain separate requirements. Sources are clickable on the slide; official model cards and primary paper/project pages were checked for this comparison.}
+\end{frame}

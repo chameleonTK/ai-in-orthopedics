@@ -3,6 +3,6 @@
 \beamer@sectionintoc {3}{02 / INTEGRATE}{13}{0}{3}
 \beamer@sectionintoc {4}{03 / RESEARCH}{19}{0}{4}
 \beamer@sectionintoc {5}{04 / AUTOMATE}{41}{0}{5}
-\beamer@sectionintoc {6}{05 / PROTOTYPE}{52}{0}{6}
-\beamer@sectionintoc {7}{06 / DEVELOP}{61}{0}{7}
-\beamer@sectionintoc {8}{07 / RESPONSIBLE AI}{74}{0}{8}
+\beamer@sectionintoc {6}{05 / PROTOTYPE}{51}{0}{6}
+\beamer@sectionintoc {7}{06 / DEVELOP}{60}{0}{7}
+\beamer@sectionintoc {8}{07 / RESPONSIBLE AI}{73}{0}{8}

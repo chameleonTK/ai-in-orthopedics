@@ -1,10 +1,10 @@
 # Fdb version 4
-["xdvipdfmx"] 1795624690.55448 "main.xdv" "main.pdf" "main" 1795624703.28803 0
-  "main.xdv" 1795624690.46567 2241316 b2fd889e73ef92933e23040f8da864fc "xelatex"
+["xdvipdfmx"] 1796024105.4052 "main.xdv" "main.pdf" "main" 1796024128.16111 0
+  "main.xdv" 1796024105.24924 2319064 8fcfdb59d7e88835c445104d2cc8ab39 "xelatex"
   (generated)
   "main.pdf"
   (rewritten before read)
-["xelatex"] 1795624682.94092 "main.tex" "main.xdv" "main" 1795624703.2858 0
+["xelatex"] 1796024091.19708 "main.tex" "main.xdv" "main" 1796024128.15699 0
   "/usr/local/texlive/2024/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/local/texlive/2024/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -290,7 +290,7 @@
   "assets/figures/research/page-35.tex" 1795620476.65045 3123 8bfe41c13c019fd79c54f22b22a91d41 ""
   "assets/figures/research/page-36.tex" 1795624234.1789 3043 8f40c3faef357a01a4485776f6deddb9 ""
   "assets/figures/research/page-37-manuscript.tex" 1795624234.17897 4542 247a8697c4befadfe2971015f1fb2eff ""
-  "assets/figures/research/page-38-ai-review.tex" 1795624234.17903 3942 cfc440cfcd42dc53553e6bea9be83ff7 ""
+  "assets/figures/research/page-38-ai-review.tex" 1796009525.87302 4547 fbfb809d2e202463960dbcdb12abb0ca ""
   "assets/figures/research/page-39.tex" 1795624234.1791 3918 1cde42058d4897d6e3b78919a2e1b293 ""
   "assets/figures/research/page-40-disclosure.tex" 1795624234.17918 4619 6f7a6d2821473ec648743ea345bb9b89 ""
   "assets/figures/research/researchrabbit-user-reference.png" 1795615933.65248 1062277 17edfda70bb0e022523baacc2e760722 ""
@@ -314,7 +314,7 @@
   "assets/logos/elsevier-2019-slide.png" 1795577704.99938 186676 8cba49e526b11645dab26d1f1d4d1177 ""
   "assets/logos/excel-slide.png" 1794635367.86419 19177 7a500ab24c0822faafbc4081f7833f6f ""
   "assets/logos/gemini-slide.png" 1794635209.22678 21775 198e6c05d6ac8720a84c1c08bfcf514f ""
-  "assets/logos/hermes-slide.png" 1794636528.75876 4614 501dcda6ceef293973d9fbcb144f9751 ""
+  "assets/logos/hermes-slide.png" 1796009746.24152 91804 01ab9cd659b9ae2d25944190b5a5966c ""
   "assets/logos/journalfinder-slide.png" 1794635210.05581 596 ff2c918c88222ff95692121fb1298324 ""
   "assets/logos/lovable-slide.png" 1794635367.94629 215448 b0eb381f54f8ac793763c3ead565f4e0 ""
   "assets/logos/medgemma-slide.png" 1794635367.95726 19978 996925ff52dcd3a1a93306edeb8c2f3b ""
@@ -330,10 +330,10 @@
   "assets/logos/storm-slide.png" 1794635368.04857 36011 c7f0e802141735dbd11dffa9e34c08ac ""
   "assets/logos/thaillm-slide.png" 1794636528.77587 6411 eb92a369d62350bc136c654dfb5c926c ""
   "assets/logos/word-slide.png" 1794635368.06832 20391 4e00255f3f1d3b891f9caf5d8ba57d30 ""
-  "main.aux" 1795624690.46384 20907 7afd6e41ccf0843f31292b97f8aa31eb "xelatex"
-  "main.nav" 1795624690.46557 9047 b567837ce7c5068d9b93d06c2540008c "xelatex"
-  "main.out" 1795624690.46536 920 025838d5dd18b7f1f0e1ab8f268affd5 "xelatex"
-  "main.tex" 1795624234.18101 94460 0b45ac2cc3e9f8f7e111ba2c78458e66 ""
+  "main.aux" 1796024105.2463 21056 0a3747c02d6ec6ec4b7d31a5e95ffc34 "xelatex"
+  "main.nav" 1796024105.24905 8954 1bcee57adddc29c1c4b5ef56852a578c "xelatex"
+  "main.out" 1796024105.24874 920 025838d5dd18b7f1f0e1ab8f268affd5 "xelatex"
+  "main.tex" 1796024080.13188 112088 2b717ec4e9b8bc8ad5ce3c9645cb8274 ""
   (generated)
   "main.aux"
   "main.log"

@@ -1,0 +1,48 @@
+\begin{frame}{\fontsize{16}{18}\selectfont AI extends orthopedic assessment beyond medical imaging}
+\begin{tikzpicture}[research canvas]
+\foreach \panelx in {10,46,82}{
+  \draw[research card] (\panelx,26) rectangle (\panelx+33,65);
+}
+\node[anchor=north west,research heading] at (12,63) {Camera / motion};
+\node[anchor=north west,research heading] at (48,63) {Smartphone};
+\node[anchor=north west,research heading] at (84,63) {Wearable};
+
+\draw[draw=slprimary,line width=.7pt,rounded corners=1pt] (13,53) rectangle (20,58);
+\draw[draw=slprimary,line width=.7pt] (20,54)--(23,53)--(23,58)--(20,57);
+\draw[draw=slprimary,line width=.9pt] (32,56)--(32,52)--(28,49) (32,52)--(37,50) (32,55)--(28,54) (32,55)--(36,57);
+\draw[draw=slprimary,line width=.7pt] (32,58) circle[radius=1.3mm];
+\foreach \jointx/\jointy in {32/56,32/52,28/49,37/50,28/54,36/57}{
+  \fill[sltake] (\jointx,\jointy) circle[radius=.65mm];
+}
+\draw[draw=slprimary,line width=.8pt,rounded corners=1.3pt] (57,50) rectangle (66,59);
+\draw[draw=slprimary!30] (58,52) rectangle (65,57);
+\draw[draw=sltake,line width=.7pt] (58.5,54)--(60,55)--(61,53)--(62.5,56)--(64.5,54.5);
+\fill[slprimary] (61.5,51) circle[radius=.45mm];
+\draw[draw=slprimary,line width=1pt] (93,58)--(96,55)--(96,51)--(92,48) (96,55)--(101,53) (96,51)--(101,48);
+\draw[draw=slprimary,line width=.7pt] (92,59) circle[radius=1.2mm];
+\draw[draw=sltake,fill=sltake!20,rounded corners=.5pt] (94.5,51.5) rectangle (97.5,54);
+\draw[draw=slprimary!50] (100,57) arc[start angle=20,end angle=-35,radius=4mm];
+
+\node[anchor=north west,research small,text width=29mm] at (12,46) {\textbf{Pose estimation}\\Joint position / angle\\$\rightarrow$ Knee / shoulder ROM};
+\node[anchor=north west,research small,text width=29mm] at (12,35.5) {\textbf{Markerless capture}\\Gait / posture parameters\\$\rightarrow$ Functional assessment};
+\node[anchor=north west,research small,text width=29mm] at (48,46) {\textbf{Phone sensors}\\Movement / walking patterns\\$\rightarrow$ Remote rehabilitation};
+\node[anchor=north west,research small,text width=29mm] at (84,46) {\textbf{Body-worn sensors}\\Activity / gait acceleration\\$\rightarrow$ Recovery monitoring};
+\node[anchor=north west,research small,text width=29mm] at (48,32) {Remote postoperative\\follow-up};
+\node[anchor=north west,research small,text width=29mm] at (84,32) {Example: recovery\\after TKA};
+
+\draw[research card,fill=white] (120,26) rectangle (150,65);
+\node[anchor=north west,research heading,text width=26mm] at (122,63) {Recovery\\dashboard};
+\node[anchor=north west,research small,text width=26mm] at (122,53.5) {Illustrative only};
+\draw[draw=slmuted!50,line width=.5pt] (123,42)--(123,50) (123,42)--(147,42);
+\draw[draw=slprimary,line width=.9pt] (124,44)--(129,43)--(134,46)--(140,47)--(146,49);
+\node[anchor=north west,research small,text width=26mm] at (122,40) {\textbf{Longitudinal analysis}\\Functional change\\Follow-up assessment};
+\foreach \panelx in {26.5,62.5,98.5}{
+  \draw[draw=slprimary!50,line width=.5pt] (\panelx,26)--(\panelx,24.5);
+}
+\draw[research arrow] (26.5,24.5)--(117.5,24.5)--(117.5,46)--(120,46);
+\draw[draw=slprimary!50,line width=.5pt] (62.5,24.5)--(98.5,24.5);
+\researchtakeaway{Measure movement and recovery outside hospital; validate each signal before acting.}
+\researchsources{\href{https://doi.org/10.3390/s19235193}{Kayaalp et al. (2019)}; \href{https://doi.org/10.1016/j.compbiomed.2025.110848}{Koul et al. (2025)}; \href{https://doi.org/10.1002/jor.70058}{Ghaffari et al. (2025)}.}
+\end{tikzpicture}
+\note{Orthopedic AI is not limited to X-rays or MRI. Cameras, smartphones, and wearable devices can provide additional information about how patients move and recover outside the hospital. Read this slide as five potential measurement-to-application mappings. Camera-based pose estimation estimates joint positions and angles for range-of-motion assessment, including possible knee or shoulder assessments. Markerless motion capture measures gait and posture parameters for functional assessment, including gait abnormalities. Smartphone sensors provide movement and walking patterns that could support remote rehabilitation and postoperative follow-up. Wearables measure activity and gait acceleration for recovery monitoring, including recovery following total knee arthroplasty, or TKA. Longitudinal analysis describes changes in functional performance to support follow-up assessment. These are potential applications, rather than claims of clinical benefit for every listed technology. All drawings, the dashboard and its unnumbered trend are illustrative schematics; they contain no patient data and are not a validated monitoring system. The source report separates measurement validity, longitudinal observation and clinical utility. Kayaalp and colleagues tested two IMUs against Vicon during controlled walking in 13 healthy adults: waveform correlation was 0.96 and root-mean-square angular error was 5.17 degrees; a separate ten-person repeatability sample had correlation 0.95. This does not establish postoperative home accuracy. Koul and colleagues compared video goniometry against a physiotherapist's universal goniometer in 26 healthy adults, reporting flexion ICC 0.98 and extension ICC 0.87; symptomatic and postoperative patients were not tested. Ghaffari and colleagues monitored thigh acceleration in 31 unilateral TKA patients from two weeks before surgery through 90 days after surgery. Acceleration profiles approached baseline by day 90, but weekly PROM missingness averaged 16.2 percent and only 17 participants had complete weekly PROMs. Exploratory weekly PROM-improvement classifier AUCs around 0.80 to 0.81 do not establish a tested alert or improved rehabilitation. Before clinicians act on any dashboard, sensor placement, movement protocol, reference accuracy, missing data and the response pathway need their own evaluation. Sources: https://doi.org/10.3390/s19235193 ; https://doi.org/10.1016/j.compbiomed.2025.110848 ; https://doi.org/10.1002/jor.70058 .}
+\end{frame}

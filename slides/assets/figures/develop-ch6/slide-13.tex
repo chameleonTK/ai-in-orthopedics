@@ -1,0 +1,29 @@
+\begin{frame}{\fontsize{16}{18}\selectfont The same model can produce very different clinical workloads}
+\begin{tikzpicture}[research canvas]
+\node[anchor=west,research small,text=slwarn] at (10,65) {Illustrative calculation --- not an actual clinical study};
+\node[anchor=west,research text] at (10,60) {Both settings: sensitivity 90\% \quad specificity 90\% \quad 1,000 examinations};
+
+\foreach \x/\prev/\tp/\fp/\fn/\tn/\ppv in {10/10/90/90/10/810/50,82/50/450/50/50/450/90}{
+  \draw[research card,fill=white] (\x,25) rectangle (\x+68,56.5);
+  \node[anchor=west,research heading] at (\x+3,53.5) {\prev\% fracture prevalence};
+  \node[research small] at (\x+33,49) {Fracture +};
+  \node[research small] at (\x+55,49) {Fracture --};
+  \fill[slprimary!10] (\x+22,41) rectangle (\x+44,47);
+  \fill[researchred!10] (\x+44,41) rectangle (\x+66,47);
+  \fill[researchred!10] (\x+22,35) rectangle (\x+44,41);
+  \fill[slprimary!10] (\x+44,35) rectangle (\x+66,41);
+  \node[anchor=west,research small] at (\x+3,44) {AI alert +};
+  \node[anchor=west,research small] at (\x+3,38) {AI alert --};
+  \node[research text] at (\x+33,44) {TP \tp};
+  \node[research text,text=researchred] at (\x+55,44) {FP \fp};
+  \node[research text,text=researchred] at (\x+33,38) {FN \fn};
+  \node[research text] at (\x+55,38) {TN \tn};
+  \node[anchor=west,research text] at (\x+3,30) {Accuracy 90\%};
+  \node[anchor=east,text=slprimary,font=\fontsize{19}{21}\selectfont\bfseries] at (\x+65,30) {\ppv\%};
+  \node[anchor=east,research small] at (\x+48,30) {PPV};
+}
+\researchtakeaway{Clinical usefulness depends partly on the population in which the model is deployed.}
+\researchsources{Synthetic arithmetic, report \S5.1; reporting context: \href{https://doi.org/10.1038/s41591-025-03953-8}{Sounderajah et al., STARD-AI (2025)}.}
+\end{tikzpicture}
+\note{These are illustrative calculations, not an actual clinical study, patient data, or results for a validated fracture detector. We hold sensitivity and specificity at 90 percent in each setting and consider 1,000 examinations. The columns are reference fracture status and the rows are the AI alert result. At 10 percent fracture prevalence, 100 examinations have a fracture: 90 are true positives and 10 are false negatives. Of 900 without fracture, 810 are true negatives and 90 are false positives. Accuracy is (90 + 810) / 1,000 = 90 percent. Positive predictive value is 90 / (90 + 90) = 50 percent: half of the 180 positive alerts are false positives. At 50 percent prevalence, 500 examinations have a fracture, yielding 450 true positives and 50 false negatives; the 500 without fracture yield 450 true negatives and 50 false positives. Accuracy remains (450 + 450) / 1,000 = 90 percent, while positive predictive value becomes 450 / (450 + 50) = 90 percent. Thus identical sensitivity, specificity, and accuracy can produce very different proportions of correct alerts and different absolute false-alert counts. The higher-prevalence setting also has more total alerts and more missed fractures; PPV alone does not describe every part of workload or harm. Clinical usefulness depends partly on the deployment population and on the action triggered by an alert. The arithmetic follows the DEVELOP report, section 5.1 and Table 5. STARD-AI provides reporting context for thresholds and two-by-two cross-tabulation; the synthetic numbers are not empirical findings from that guideline. Source: \href{https://doi.org/10.1038/s41591-025-03953-8}{Sounderajah et al. (2025), STARD-AI}.}
+\end{frame}

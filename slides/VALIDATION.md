@@ -1,3 +1,44 @@
+# RESPONSIBLE AI integration — 30 November 2026
+
+Current deck: **112 pages**. `main-ch7.pdf` pages **77–94** (18 slides, supplied designs 02–19) replace previous main PDF pages **94–100** and occupy final main PDF pages **94–111**. The existing divider stays at page 93; the original Key Takeaways moves from 101 to 112. The Siriraj introduction stays at page 92.
+
+Validation:
+
+- Official `build_check.py`: exit 0, CLEAN, 112 pages. Its inline-frame counter is 90 because 22 frames are supplied through existing inputs; the PDF count and page mapping were verified separately.
+- All 112 mapped pages passed a 60-DPI pixel comparison, masking only the page-number corner, and extracted-text and source-link URL/rectangle comparisons. This includes all 94 retained main-deck pages and all 18 imported chapter 7 pages. No differences were found.
+- Visually inspected all 18 source slides and all imported final slides, plus their section and closing transitions. Copied the chapter 7 title template locally to preserve its original triangle placement and typography; notes, wording, figures and source links are unchanged.
+- All 119 pre-integration main-source comment lines are retained verbatim and in order. The source prefix before the replaced range and final Key Takeaways suffix are byte-identical. `main-ch7.tex` and `main-ch7.pdf` remain byte-identical to their pre-integration copies.
+- Refreshed `presentation-overleaf.zip` with the integrated source and NRCT image assets (196 files). Archive integrity passed. An extracted copy independently compiled with XeLaTeX to 112 pages with identical full-deck extracted text and no overflow or missing glyph warnings.
+
+Temporary comparison evidence: `/private/tmp/orthopedics-ch7-integration/preservation.json`. Independent package build: `/private/tmp/orthopedics-ch7-package/`. The current page map is in `README.md`.
+
+---
+
+# PROTOTYPE and DEVELOP integration — 30 November 2026
+
+Current deck: **101 pages**. Ranges below refer to the pre-integration PDFs, not shifted intermediate page numbers.
+
+| Source / action | Original main pages replaced | Final main pages |
+|---|---|---|
+| `main-ch5.pdf` pages 55–70 (16 slides) | 53–59 | 53–68 |
+| `main-ch6.pdf` pages 66–86 (21 slides) | 62–72 | 71–91 |
+| New Siriraj One / Siriraj AIR introduction | Additional page | 92 |
+
+The original PROTOTYPE divider/gallery remain at 51–52. The original DEVELOP divider/gallery move to 69–70, and the original RESPONSIBLE AI section moves to 93–101. Both chapter comparison sources and PDFs are byte-for-byte unchanged.
+
+Validation:
+
+- Official `build_check.py`: exit 0, CLEAN, 101 pages. Its inline-frame counter reports 79 because chapter 6 frames and an existing research frame are supplied through inputs; the compiled PDF count and explicit page map were checked separately.
+- At 60 DPI, all 63 retained original pages and all 37 imported chapter pages match their source PDF renders pixel-for-pixel after masking only the page-number corner. All 100 final comparisons passed.
+- Inspected source contact sheets for every imported slide; final render fidelity was checked against them. Inspected the new Siriraj slide at full render size and refined its takeaway to one line. No overflow, missing glyph, undefined citation/reference or structure warning.
+- All 103 original main-source comment lines are preserved verbatim and in order. The source prefix before the first replacement and the full RESPONSIBLE AI suffix are unchanged.
+- The Siriraj slide includes two clickable supplied source URLs, verified through PDF annotations. The institutional article names SiAiR, established in 2019; the slide distinguishes projects in clinical use, ready for transfer, and under development. Source provenance is in `siriraj-source.md`.
+- Refreshed `presentation-overleaf.zip` (194 source/asset/documentation files). ZIP integrity passed. An extracted copy compiled independently with XeLaTeX to 101 pages, with identical full-deck extracted text and no overflow or missing glyph warnings. Packaged TeX and visual/font assets match the workspace.
+
+Temporary verification evidence: `/private/tmp/orthopedics-merge-baseline/` and `/private/tmp/orthopedics-package-check/`. Source page ranges are documented in `README.md`.
+
+---
+
 # Filename correction and unused-code cleanup — 25 November 2026
 
 Current deck: **82 pages**, preserved against the user-supplied `main.backup.pdf`. The records below this section describe historical revisions and retain their original page numbers and evidence paths.

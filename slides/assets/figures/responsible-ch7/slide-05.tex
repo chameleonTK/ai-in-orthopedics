@@ -1,0 +1,34 @@
+\begingroup
+\setbeamerfont{frametitle}{size=\fontsize{16}{18}\selectfont}
+\begin{frame}{Patient data protection requires more than choosing a secure AI tool}
+\begin{tikzpicture}[research canvas]
+\node[research heading,anchor=north west,text width=88mm] at (10,69) {PERSONAL DATA PROTECTION ACT B.E. 2562 (2019)};
+\fill[slprimary!4] (9,60.5) rectangle (99,66.0);
+\node[research heading,anchor=north west,text width=30mm] at (10,65.0) {Section 6};
+\node[research text,anchor=north west,text width=58mm] at (41,65.0) {Direct and indirect identifiability};
+\node[research heading,anchor=north west,text width=30mm] at (10,59.5) {Sections 21–23};
+\node[research text,anchor=north west,text width=58mm] at (41,59.5) {Purpose, minimization and notification};
+\fill[slprimary!4] (9,49.5) rectangle (99,55.0);
+\node[research heading,anchor=north west,text width=30mm] at (10,54.0) {Section 24};
+\node[research text,anchor=north west,text width=58mm] at (41,54.0) {Lawful grounds for processing};
+\node[research heading,anchor=north west,text width=30mm] at (10,48.5) {Section 26};
+\node[research text,anchor=north west,text width=58mm] at (41,48.5) {Sensitive data, including health information};
+\fill[slprimary!4] (9,38.5) rectangle (99,44.0);
+\node[research heading,anchor=north west,text width=30mm] at (10,43.0) {Sections 28–29};
+\node[research text,anchor=north west,text width=58mm] at (41,43.0) {International data transfers};
+\node[research heading,anchor=north west,text width=30mm] at (10,37.5) {Section 37};
+\node[research text,anchor=north west,text width=58mm] at (41,37.5) {Security and controller responsibilities};
+\node[research heading,anchor=north west,text width=47mm] at (103,70) {BEFORE TRANSFER};
+\node[research text,anchor=north west,text width=47mm] at (103,65) {Purpose + applicable lawful basis\\Controller, processor, recipients\\Storage, retention and access\\Institutional approval + security};
+\foreach \xx/\txt in {10/{Hospital / PACS},56/{Authorization gate},108/{Approved AI environment}} {
+\fill[slprimary!7,rounded corners=2pt] (\xx,25) rectangle (\xx+40,32);
+\node[research text,align=center,text width=38mm] at (\xx+20,28.5) {\txt};}
+\draw[research arrow] (50,28.5)--(56,28.5);
+\draw[research arrow] (96,28.5)--(108,28.5);
+\node[research small,anchor=north west,text width=47mm] at (103,42) {Gate: PDPA • Ethics\\Hospital policy • Vendor terms};
+\researchtakeaway{Evaluate consent, legal grounds, institutional permission and clinical safety in context.}
+\researchsources{\href{https://ratchakitcha.soc.go.th/documents/17082307.pdf}{Thai PDPA (2019)}; \href{https://mdes.go.th/law/128}{MDES: laws}; \href{https://ratchakitcha.soc.go.th/documents/16521.pdf}{PDPC research safeguards (2023)}.}
+\end{tikzpicture}
+\note{An AI service security feature cannot independently establish PDPA compliance. The hospital must understand the purpose, lawful basis, recipients and processing conditions. The section list is an educational orientation, not a complete legal determination. Section 24 and Section 26 require separate contextual review; health-data exceptions are conditional. Consent is not always the only lawful route. Ethics approval, hospital policy, vendor terms and clinical safety serve different purposes and none automatically replaces the others. Confirm the applicable current legal provisions and institutional requirements for the actual data flow.}
+\end{frame}
+\endgroup

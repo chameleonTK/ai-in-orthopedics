@@ -1,0 +1,39 @@
+\begin{frame}{\fontsize{16}{18}\selectfont A model validated at one hospital may fail at another}
+\begin{tikzpicture}[research canvas]
+\draw[research card] (10,50) rectangle (54,65);
+\node[anchor=north west,research heading] at (12,63.5) {Hospital A: development};
+\node[anchor=north west,research text,text width=40mm] at (12,59) {Internal validation};
+\node[anchor=north west,research small,text width=40mm] at (12,54.5) {Held-out development data};
+\draw[research card] (73,50) rectangle (108,65);
+\node[anchor=north west,research heading] at (75,63.5) {Hospital B};
+\node[anchor=north west,research text] at (75,59) {External validation};
+\node[anchor=north west,research small] at (75,54.5) {Independent setting};
+\draw[research card] (115,50) rectangle (150,65);
+\node[anchor=north west,research heading] at (117,63.5) {Hospital C};
+\node[anchor=north west,research text] at (117,59) {External validation};
+\node[anchor=north west,research small] at (117,54.5) {Independent setting};
+\draw[research arrow] (54,58)--(71,58);
+\draw[research arrow] (54,52)--(63,52)--(63,49)--(132.5,49)--(132.5,50);
+\node[anchor=west,research small] at (10,46.5) {Five dimensions of dataset shift};
+\foreach \x/\label/\detail in {
+10/Population/{Age, severity,\linebreak comorbidities},
+38.4/Equipment/{Scanner,\linebreak image quality},
+66.8/Acquisition/{Protocol,\linebreak positioning},
+95.2/Clinical practice/{Referral,\linebreak workflow},
+123.6/Time/{Equipment, practice,\linebreak patients change}}{
+  \draw[research card] (\x,31) rectangle (\x+26.4,43.5);
+  \node[anchor=north west,research small,text=slprimary,font=\fontsize{8}{9}\selectfont\bfseries,text width=23mm] at (\x+1.5,42) {\label};
+  \node[anchor=north west,research small,text width=23mm] at (\x+1.5,37.5) {\detail};
+}
+\node[anchor=west,research small,text=slprimary,font=\fontsize{8}{9}\selectfont\bfseries] at (10,27) {Post-deployment:};
+\node[anchor=west,research text] at (41,27) {Monitoring};
+\draw[research arrow] (62,27)--(70,27);
+\node[anchor=west,research text] at (72,27) {Review};
+\draw[research arrow] (85,27)--(93,27);
+\node[anchor=west,research text] at (95,27) {Controlled update};
+\draw[research arrow] (127,27)--(146,27)--(146,24)--(52,24)--(52,25);
+\researchtakeaway{External validation is essential; continuous monitoring is still required.}
+\researchsources{\href{https://doi.org/10.1007/s10278-021-00499-2}{Bae et al. (2021)}; \href{https://doi.org/10.1038/s41746-019-0105-1}{Badgeley et al. (2019)}; \href{https://www.imdrf.org/sites/default/files/2025-02/IMDRF_AIML\%20WG_GMLP_N88\%20Final.pdf}{IMDRF, GMLP (2025)}.}
+\end{tikzpicture}
+\note{A model may perform well at the hospital where it was developed because its data resemble the training environment. A different hospital can introduce new patient characteristics, equipment, acquisition protocols, or clinical workflows that change performance. Hospital A, B, and C are a conceptual illustration, not the sites of a particular study. Internal validation evaluates held-out development data. External validation evaluates independent populations or settings and samples some real-world shifts, but cannot anticipate all future changes. The five dimensions here are population, including age, disease severity and comorbidities; equipment, including scanner and image quality; acquisition, including imaging protocol and positioning; clinical practice, including referrals and diagnostic workflow; and time, as equipment, procedures and populations change. Bae and colleagues provide an orthopedic external-validation example. Badgeley and colleagues show how patient and hospital-process information can produce misleading apparent fracture prediction, illustrating why workflow differences matter. Post-deployment monitoring answers a separate question: is performance deteriorating or are new failure patterns appearing during use? The monitoring-to-review-to-controlled-update loop is a proposed governance process, not a validated guarantee of safety. Lock and record model version and threshold; log missing inputs and rejected images, clinician actions and overrides, and later-confirmed false positives and false negatives. Review errors and drift by clinically important subgroup. Assign a reviewer, clinical override route and stop criteria. Any threshold or model change needs an update set, fresh evaluation and approval before release; do not tune on the final test set or update automatically in response to every signal. IMDRF good machine learning practice supports clinically relevant testing and ongoing monitoring. External validation is essential, but it cannot replace continuous monitoring.}
+\end{frame}

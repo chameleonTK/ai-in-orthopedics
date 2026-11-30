@@ -1,0 +1,21 @@
+\begin{frame}{\fontsize{16}{18}\selectfont Foundation models can be adapted to specialized orthopedic tasks}
+\begin{tikzpicture}[research canvas]
+\foreach \x/\value/\label in {10/{1.2M}/{MSK radiographs},58/{15}/{body regions},106/{12}/{downstream diagnostic tasks}}{
+  \draw[research card] (\x,54.5) rectangle (\x+44,65.5);
+  \node[anchor=west,text=slprimary,font=\fontsize{21}{23}\selectfont\bfseries] at (\x+3,61.5) {\value};
+  \node[anchor=west,research small] at (\x+3,56.5) {\label};
+}
+\node[anchor=west,research heading] at (10,50.5) {SKELEX: reusable representations through self-supervised learning};
+\foreach \x/\heading/\detail in {10/{Pretrained SKELEX}/{Reusable\\image features},47/{Local dataset}/{Orthopedic task + labels},84/{Adapt to task}/{Train / fine-tune},121/{Independent evaluation}/{New patients + setting}}{
+  \draw[research card,fill=white] (\x,35.5) rectangle (\x+29,46.5);
+  \node[research text,font=\fontsize{8.5}{10}\selectfont\bfseries,text width=27mm,align=center] at (\x+14.5,43) {\heading};
+  \node[research small,text width=26mm,align=center] at (\x+14.5,38.5) {\detail};
+}
+\foreach \x in {39,76,113}{\draw[research arrow] (\x+1,41)--(\x+7,41);}
+\node[anchor=west,research small] at (10,32.5) {Proposed pathway \enspace\textbullet\enspace Verify permitted adaptation + use; clinical authorization is separate.};
+\node[anchor=west,research text] at (10,27.5) {Fracture detection \enspace\textbullet\enspace OA grading \enspace\textbullet\enspace Bone tumour classification \enspace\textbullet\enspace Abnormality localization};
+\researchtakeaway{Pretraining may reduce development requirements; local validation remains essential.}
+\researchsources{\href{https://www.nature.com/articles/s41746-026-02826-9}{Kim et al., npj Digital Medicine (2026)}; \href{https://github.com/skhoha/SKELEX}{SKELEX official repository}. Original conceptual pathway.}
+\end{tikzpicture}
+\note{SKELEX illustrates the foundation-model approach in musculoskeletal imaging. Instead of training every application independently, researchers can adapt reusable image representations to specialized clinical tasks. The study pretrained the model through self-supervised learning on approximately 1.2 million musculoskeletal radiographs covering 15 body regions, then evaluated it across 12 downstream diagnostic tasks. The official repository describes a masked-autoencoding objective. The applications include fracture detection, osteoarthritis grading and bone tumour classification, with reconstruction-based anomaly maps for abnormality localization. Localization is an unsupervised reconstruction-based capability; the 12-task count refers to downstream diagnostic evaluation and should not be read as 12 clinically authorized products. The four-step diagram is our original conceptual development pathway, not a reproduction or adaptation of the paper's Figure 1. Begin with pretrained SKELEX features, assemble an appropriate local orthopedic dataset, adapt the model to a clearly specified task, and evaluate independently on patients and settings separate from development. The diagram proposes how a local team might develop a task; it does not claim that our team has trained, validated or deployed such a model. Independent evaluation should address the intended population, data leakage, performance and calibration, subgroup differences, workflow and clinically relevant endpoints. The publication's independent external-validity findings specifically concern bone tumour applications; they do not establish external clinical validity for every possible downstream use. Pretraining may reduce task-specific annotation and development requirements, but this is a starting point for development and does not remove the need for local validation or the applicable clinical authorization process. The official repository and Hugging Face checkpoint identify CC-BY-NC-ND-4.0 terms; verify the permissions for the proposed adaptation, use and distribution before proceeding. This diagram does not assert unrestricted adaptation rights. Sources are the 2026 primary publication and its official code repository, linked on the slide.}
+\end{frame}

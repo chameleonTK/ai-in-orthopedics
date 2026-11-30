@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.8.26)  25 NOV 2026 23:38
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.8.26)  30 NOV 2026 14:34
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1792,6 +1792,8 @@ LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/b/n' will be
 File: assets/figures/research/reviewer-public-interface.png Graphic file (type 
 bmp)
 <assets/figures/research/reviewer-public-interface.png>
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8> on input line 34.
 ) [38
 
 ]
@@ -1820,29 +1822,38 @@ File: assets/logos/hermes-slide.png Graphic file (type bmp)
 <assets/logos/hermes-slide.png>
 ) [42
 
-]
-LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/b/n' will be
-(Font)              scaled to size 14.59625pt on input line 504.
- [43
+] [43
 
 ] [44
 
-] [45
+]
+Underfull \hbox (badness 2158) in paragraph at lines 641--641
+[][][]\TU/THSarabunNew(0)/m/n/9 New papers 
+ []
 
-] [46
-
-] [47
+[45
 
 ]
-[48
+LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/m/n' will be
+(Font)              scaled to size 26.65985pt on input line 669.
+LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/b/n' will be
+(Font)              scaled to size 26.65985pt on input line 669.
+ [46
+
+]
+Underfull \hbox (badness 2818) in paragraph at lines 701--701
+[][][]\TU/THSarabunNew(0)/m/n/9 Should this action happen? 
+ []
+
+[47
+
+] [48
 
 ] [49
 
 ] [50
 
 ] [51
-
-] [52
 
 ] (./assets/figures/tools-prototype-gallery.tex
 File: assets/logos/claude-slide.png Graphic file (type bmp)
@@ -1854,7 +1865,12 @@ File: assets/logos/aistudio-slide.png Graphic file (type bmp)
 File: assets/logos/lovable-slide.png Graphic file (type bmp)
 <assets/logos/lovable-slide.png>
 )
-[53
+[52
+
+]
+LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/b/n' will be
+(Font)              scaled to size 14.59625pt on input line 846.
+ [53
 
 ] [54
 
@@ -1870,45 +1886,45 @@ File: assets/logos/lovable-slide.png Graphic file (type bmp)
 
 ] [60
 
-] [61
-
 ]
 (./assets/figures/tools-develop-gallery.tex
 File: assets/logos/medgemma-slide.png Graphic file (type bmp)
 <assets/logos/medgemma-slide.png>
 File: assets/logos/thaillm-slide.png Graphic file (type bmp)
 <assets/logos/thaillm-slide.png>
-) [62
+) [61
+
+] [62
 
 ] [63
 
 ] [64
 
-] [65
-
 ]
-(./assets/figures/06-develop-partition.tex) [66
+(./assets/figures/06-develop-partition.tex) [65
+
+] [66
 
 ] [67
 
 ] [68
 
-] [69
+]
+LaTeX Font Info:    Calculating math sizes for size <9.5> on input line 1043.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <9.5> on input line 1043.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6.64996> on input line 1043.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <4.75> on input line 1043.
+ [69
+
+] [70
 
 ]
-LaTeX Font Info:    Calculating math sizes for size <9.5> on input line 832.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9.5> on input line 832.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6.64996> on input line 832.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <4.75> on input line 832.
- [70
+[71
 
-] [71
-
-]
-[72
+] [72
 
 ] [73
 
@@ -1927,8 +1943,6 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 ] [80
 
 ] [81
-
-] [82
 
 ]
 \tf@nav=\write6
@@ -1949,12 +1963,12 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 025838D5DD18B7F1F0E1AB8F268AFFD5;920.
  ) 
 Here is how much of TeX's memory you used:
- 35873 strings out of 474773
- 809059 string characters out of 5757724
+ 36025 strings out of 474773
+ 812372 string characters out of 5757724
  1957839 words of memory out of 5000000
- 57149 multiletter control sequences out of 15000+600000
- 627497 words of font info for 202 fonts, out of 8000000 for 9000
+ 57299 multiletter control sequences out of 15000+600000
+ 631522 words of font info for 209 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 128i,16n,123p,1518b,1194s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 128i,16n,123p,1797b,1180s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (82 pages, 2241316 bytes).
+Output written on main.xdv (81 pages, 2319064 bytes).

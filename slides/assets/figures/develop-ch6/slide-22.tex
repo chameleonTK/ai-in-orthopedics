@@ -1,0 +1,29 @@
+\begin{frame}{\fontsize{16}{18}\selectfont Not every clinical problem requires developing a new AI model}
+\begin{tikzpicture}[research canvas]
+\node[research heading,anchor=west] at (10,65) {What clinical problem needs improvement?};
+\node[research small,anchor=west,text width=101mm] at (10,60) {Important need; representative data + reliable reference; evaluation;\\maintenance / monitoring owner; expertise + authorization.};
+\draw[research arrow] (113,61)--(119,61);
+\path[research card] (119,57) rectangle (150,65);
+\node[research small,align=center,text width=29mm] at (134.5,61) {Missing a prerequisite?\\\textbf{Defer development}};
+\draw[research arrow] (12,56)--(12,49.5)--(18,49.5);
+\node[research small,anchor=west] at (18,54.7) {If ready, choose the first adequate approach:};
+
+\foreach \y/\condition/\decision in {
+  49.5/{Clinical or software methods solve the need}/{Use conventional solution},
+  42.5/{Relevant AI exists with promising evidence}/{Evaluate existing AI},
+  35.5/{Existing representations suit a specialized task}/{Adapt foundation model},
+  28.5/{Available approaches remain inadequate}/{Develop a new model}} {
+  \path[research card] (18,\y-3) rectangle (101,\y+3);
+  \node[research text,anchor=west,text width=79mm] at (20,\y) {\condition};
+  \draw[research arrow] (101,\y)--(107,\y);
+  \path[research card,fill=slprimary!12] (107,\y-3) rectangle (150,\y+3);
+  \node[research text,align=center,text width=41mm,font=\fontsize{9}{10.5}\selectfont\bfseries] at (128.5,\y) {\decision};
+}
+\draw[research arrow] (18,49.5)--(12,49.5)--(12,42.5)--(18,42.5);
+\draw[research arrow] (18,42.5)--(12,42.5)--(12,35.5)--(18,35.5);
+\draw[research arrow] (18,35.5)--(12,35.5)--(12,28.5)--(18,28.5);
+\researchtakeaway{Choose the simplest approach that addresses the clinical problem safely.}
+\researchsources{\href{https://www.imdrf.org/sites/default/files/2025-02/IMDRF_AIML\%20WG_GMLP_N88\%20Final.pdf}{IMDRF, Good Machine Learning Practice (2025)}; \href{https://airc.nist.gov/airmf-resources/airmf/5-sec-core/}{NIST AI RMF Core (2023)}.}
+\end{tikzpicture}
+\note{Clinical AI development should begin with a genuine, important clinical need and a defined decision to improve. This decision tree is a practical teaching synthesis, not a prescribed regulatory pathway. First check the prerequisites: representative data, reliable and documented reference standards, an appropriate evaluation plan, the necessary expertise and institutional authorization, and an identified owner for maintenance and monitoring. If any essential prerequisite is missing, defer development while addressing that gap. Once the prerequisites are sufficient, read the rows from top to bottom; the left-hand arrows mean otherwise, and the right-hand arrows identify the appropriate option when the condition is met. Use an existing conventional clinical or software solution if it adequately addresses the need. If a relevant AI system already exists with promising evidence, evaluate that system for the intended setting and workflow. Promising published evidence is a reason to evaluate, not proof of local readiness. If existing representations can support the specialized task, consider adapting a foundation model, with task-specific and local validation. Develop a new model when the available approaches cannot address the clinical problem adequately and the prerequisites are in place. These options may require iteration as evidence changes. The report emphasizes specifying a clinical decision and testable outcome, evaluating data, model, clinician interaction and patient effect separately, and keeping multidisciplinary review and monitoring ownership explicit. The five-option tree expresses that practical conclusion. IMDRF 2025 supports representative data, suitable reference standards, independent testing, multidisciplinary expertise and lifecycle monitoring. NIST's AI Risk Management Framework supports contextual assessment, governance, measurement and management of risk; neither source mandates this exact ordering of the five options. The surgeon helps define clinical value and acceptable failure consequences, while data science, engineering and governance colleagues contribute their expertise. Choose the simplest approach capable of addressing the clinical problem safely.}
+\end{frame}

@@ -1,0 +1,45 @@
+\begin{frame}{\fontsize{16}{18}\selectfont Describe, generate, test, refine --- then repeat}
+\begin{tikzpicture}[research canvas]
+\draw[draw=slprimary!12,line width=6mm] (57,47) ellipse[x radius=35mm,y radius=15mm];
+
+\node[research card,minimum width=43mm,minimum height=12mm] at (57,62) {};
+\node[research heading,align=center] at (57,65) {01\enspace DESCRIBE};
+\node[research text,align=center] at (57,59.5) {Problem, users, requirements};
+
+\node[research card,minimum width=32mm,minimum height=15mm] at (92,47) {};
+\node[research heading,align=center] at (92,51) {02\enspace GENERATE};
+\node[research text,align=center] at (92,44.5) {Ask AI for an\\initial implementation};
+
+\node[research card,minimum width=43mm,minimum height=13mm] at (57,33) {};
+\node[research heading,align=center] at (57,36) {03\enspace TEST};
+\node[research text,align=center] at (57,30.5) {Compare with independent\\expected results};
+
+\node[research card,minimum width=31mm,minimum height=15mm] at (26,47) {};
+\node[research heading,align=center] at (26,51) {04\enspace REFINE};
+\node[research text,align=center] at (26,44.5) {Find problems; revise\\requirements + app};
+
+\draw[research arrow] (80,61) .. controls (91,62) and (92,59) .. (92,55.5);
+\draw[research arrow] (92,38.5) .. controls (92,33) and (86,33) .. (80,33);
+\draw[research arrow] (34,33) .. controls (26,33) and (26,35) .. (26,38.5);
+\draw[research arrow] (26,55.5) .. controls (26,62) and (28,62) .. (34,62);
+
+\draw[draw=slprimary!55,fill=white,rounded corners=1pt] (43,40.5) rectangle (71,54.5);
+\fill[slprimary!15] (43.3,51) rectangle (70.7,54.2);
+\node[research small,align=center] at (57,52.6) {Illustrative prototype};
+\fill[slprimary!12] (46,44) rectangle (51,48.5);
+\draw[slmuted!45,line width=.6pt] (54,48)--(68,48) (54,45.5)--(64,45.5);
+\node[research small,align=center] at (57,42.1) {v1 $\rightarrow$ v2 $\rightarrow$ v3};
+
+\draw[draw=slmuted!30,dashed] (113,27)--(113,68);
+\draw[draw=slprimary,line width=.8pt] (132,63.5) circle[radius=2.3mm];
+\draw[draw=slprimary,line width=.8pt] (126.5,56.7) .. controls (127,62) and (137,62) .. (137.5,56.7);
+\node[research heading,align=center] at (132,53) {Human decision-maker};
+\node[research text,align=center,text width=35mm] at (132,44.5) {Set acceptance criteria\\before testing};
+\node[research text,align=center,text width=35mm] at (132,33) {Repeat until the criteria\\are met and reviewed};
+\draw[research arrow,dashed] (116,43)--(109,43);
+
+\researchtakeaway{The first generated application is the beginning of development.}
+\researchsources{\href{https://code.claude.com/docs/en/best-practices}{Anthropic, Claude Code best practices}; \href{https://doi.org/10.6028/NIST.SP.800-218}{Souppaya et al., NIST SSDF (2022)}.}
+\end{tikzpicture}
+\note{AI-assisted development is an iterative process. Describe the problem, intended users, requirements, and expected behavior. Ask AI to generate an initial implementation. Test it against expected results specified independently of the generated application, rather than accepting the application's own output as its answer key. Identify problems, revise the requirements where justified, and refine the implementation. The human decision-maker and acceptance criteria sit outside the loop to emphasize independent judgment. Repeat until the defined criteria are met and the results have been reviewed. The centre is an illustrative editable interface, not a screenshot of an implemented or tested application; v1 to v3 indicates successive revisions, not measured improvement. This four-stage cycle is a teaching synthesis, not a named four-stage process prescribed by either cited source. Anthropic's public best-practices documentation supports explicit specifications and checks against the specification. NIST SSDF provides broader secure-development practices that can be integrated into a development lifecycle; completing this loop alone does not establish clinical validity, security, or readiness for deployment. The first generated application is the beginning of development, not the final product.}
+\end{frame}

@@ -1,0 +1,25 @@
+\begin{frame}
+\frametitle{\fontsize{16}{18}\selectfont Responsible research: transparency and academic integrity}
+\begin{tikzpicture}[research canvas]
+\foreach \stage/\heading/\requirement [evaluate=\stage as \x using {10+23.5*(\stage-1)}] in {
+1/Question/{Assess\\methods\\independently},
+2/Search/{Verify paper\\identities},
+3/{Lit. Review}/{Verify papers\\and scientific\\claims},
+4/{Design \&\\Analysis}/{Check code,\\calculations,\\assumptions},
+5/Manuscript/{Review text\\and figures;\\disclose AI},
+6/Submission/{Peer review:\\protect data;\\follow policy}}{
+\draw[research card] (\x,45) rectangle (\x+22.5,70);
+\fill[slprimary] (\x+3.5,66) circle[radius=1.75mm];
+\node[text=white,font=\fontsize{7.5}{8.5}\selectfont\bfseries] at (\x+3.5,66) {0\stage};
+\node[research heading,anchor=west,font=\fontsize{8}{9}\selectfont\bfseries] at (\x+6.5,66) {\heading};
+\draw[slprimary!25] (\x+2,60.5)--(\x+20.5,60.5);
+\node[research text,anchor=north west,text width=18.5mm] at (\x+2,58.5) {\requirement};}
+\node[research small,anchor=west] at (10,42) {Figures must reflect original data; disclose AI use as required by the journal.};
+\node[research heading,text=researchred,anchor=west] at (10,38) {Avoid these practices};
+\node[research text,anchor=north west,text width=68mm] at (10,34) {Fabricating data, results or references\\Presenting unverified AI findings as evidence\\Uploading confidential material to unauthorized AI};
+\node[research text,anchor=north west,text width=65mm] at (85,34) {Listing AI as an author\\Concealing AI use where disclosure is required};
+\researchtakeaway{AI may assist research; researchers remain responsible for scientific integrity.}
+\researchsources{\href{https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html}{ICMJE AI use}; \href{https://www.wma.net/policies-post/wma-declaration-of-helsinki/}{Helsinki (2024)}; \href{https://www.nrct.go.th/file/ebook/Generative-AI-ebook.pdf}{NRCT (2026)}.}
+\end{tikzpicture}
+\note{AI can assist throughout the research lifecycle. However, its use must preserve the reliability, reproducibility, transparency, and integrity of the resulting scientific work. This reuses the six-stage research pathway from page 21. Literature review requires verification of publications and claims; research design requires independent methodological judgment; analyses require checked code, calculations and assumptions; figures must reflect original data; manuscripts require review and required disclosure; peer review requires confidentiality and journal-policy compliance.}
+\end{frame}

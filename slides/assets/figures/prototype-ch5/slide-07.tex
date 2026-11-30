@@ -1,0 +1,47 @@
+\begin{frame}{\fontsize{16}{18}\selectfont Three environments for orthopedic prototypes}
+\begin{tikzpicture}[research canvas]
+\foreach \cardx/\logofile/\toolname/\purpose in {
+  10/colab/{Google Colab}/{Analyze and visualize data},
+  58/aistudio/{Google AI Studio}/{Explore AI applications},
+  106/lovable/{Lovable}/{Build web interfaces}
+}{
+  \draw[research card] (\cardx,25) rectangle (\cardx+44,69);
+  \node[anchor=west] at (\cardx+3,65) {\includegraphics[width=8mm,height=5mm,keepaspectratio]{assets/logos/\logofile-slide.png}};
+  \node[anchor=west,research heading] at (\cardx+13,65) {\toolname};
+  \node[anchor=west,research text] at (\cardx+3,59) {\purpose};
+  \draw[draw=slprimary!25,fill=white,rounded corners=1pt] (\cardx+3,39) rectangle (\cardx+41,55);
+}
+
+% Native, editable illustrations: these are not product screenshots.
+\fill[slprimary!10] (13,52) rectangle (51,55);
+\node[anchor=west,research small] at (15,53.5) {Recovery notebook};
+\draw[draw=slmuted!45,line width=.4pt] (17,42)--(17,50) (17,42)--(47,42);
+\draw[draw=slprimary,line width=1pt] (18,43)--(24,44)--(31,46)--(38,48)--(46,49);
+\foreach \plotx/\ploty in {18/43,24/44,31/46,38/48,46/49}{\fill[slprimary] (\plotx,\ploty) circle[radius=.55mm];}
+\node[anchor=east,research small] at (49,40.5) {Synthetic data};
+
+\fill[slprimary!10] (61,52) rectangle (99,55);
+\node[anchor=west,research small] at (63,53.5) {Resident learning assistant};
+\fill[slprimary!7,rounded corners=1pt] (63,47) rectangle (93,51);
+\node[anchor=west,research small] at (65,49) {Explain fracture healing};
+\fill[sltake!8,rounded corners=1pt] (67,41) rectangle (97,46);
+\node[anchor=west,research small] at (69,43.5) {Overview + reading links};
+
+\fill[slprimary!10] (109,52) rectangle (147,55);
+\node[anchor=west,research small] at (111,53.5) {Follow-up planner};
+\foreach \dayx in {112,119,126,133,140}{
+  \draw[draw=slprimary!20,fill=slprimary!3] (\dayx,42) rectangle (\dayx+5,50);
+}
+\fill[sltake!25,rounded corners=.5pt] (119.5,46) rectangle (123.5,49);
+\fill[slprimary!25,rounded corners=.5pt] (133.5,43) rectangle (137.5,46);
+\node[anchor=east,research small] at (145,40.5) {Synthetic schedule};
+
+\node[anchor=north west,research text,text width=38mm] at (13,37) {Recovery-data analysis\\PROM trend plots};
+\node[anchor=north west,research text,text width=38mm] at (61,37) {Resident learning tool\\Research-paper explorer};
+\node[anchor=north west,research text,text width=38mm] at (109,37) {Follow-up interface\\Research dashboard};
+
+\researchtakeaway{Illustrative mock-ups only: choose an environment that fits the prototype.}
+\researchsources{\href{https://research.google.com/colaboratory/faq.html}{Google Colab}; \href{https://aistudio.google.com/}{Google AI Studio}; \href{https://docs.lovable.dev/introduction/welcome}{Lovable documentation}.}
+\end{tikzpicture}
+\note{You do not necessarily need to begin with a coding agent. Google Colab is useful for Python-based computational research, statistical calculations and visualization. The two proposed orthopedic examples are analysis of synthetic postoperative recovery data and visualization of patient-reported outcome trends. Google AI Studio supports experimenting with AI-powered applications; proposed examples are an orthopedic resident learning assistant and an interactive research-document exploration tool. Lovable supports building web applications, including forms, dashboards and user-facing interfaces; proposed examples are a follow-up scheduling interface and a research data collection dashboard. The three native drawings are illustrative mock-ups, not screenshots of the current products. The plotted recovery values and schedule are synthetic, without patient data or clinical recommendations. No application was built, executed, tested or deployed for this slide. Product capabilities are summarized at a high level; the linked public documentation supports the choice of environment, not validation of any proposed clinical use.}
+\end{frame}

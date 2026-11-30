@@ -1,3 +1,16 @@
+# Siriraj One and Siriraj AIR introduction — 30 November 2026
+
+Visible slide: main PDF page 92, `assets/figures/siriraj-medical-ai.tex`.
+
+- Siriraj One: https://www.matichon.co.th/publicize/news_5986484 (23 November 2026). The supplied launch report describes a medical AI platform developed by Siriraj's Department of Radiology, integration of patient information across three affiliated hospitals, LLM summarization of records and laboratory results, and AI agents for routine workflows. Present these as reported functions, without adding clinical benefit estimates.
+- Siriraj AIR / SiAiR: https://www2.si.mahidol.ac.th/en/highlights/artificial-intelligence-programs-for-radiological-diagnosis-at-siriraj/ (23 June 2026). Read in the public browser on 30 November 2026 after the web text reader timed out. The institutional article names SiAiR (Siriraj AI in Radiology Laboratory), established in 2019 under the Department of Radiology, Faculty of Medicine Siriraj Hospital, Mahidol University. It describes chest X-ray development with Perceptra and mammography and brain-CT projects. Knee cartilage volume measurement is listed as ready for technology transfer; knee and hip abnormality classification are listed as under development.
+
+The slide introduces local medical AI research capacity. It keeps stages of development distinct and does not infer that every project is deployed, or claim orthopedic clinical effectiveness. Both source links are clickable. The familiar Siriraj AIR label is accompanied by the institutional laboratory name SiAiR.
+
+---
+
+## Historical source boundary
+
 # Verified comparison for the content revision
 
 Primary source inspected on 13 November 2026: Faculty of Medicine Siriraj Hospital, Mahidol University, “โปรแกรมปัญญาประดิษฐ์ในการวินิจฉัยภาพรังสีศิริราช (Siriraj AIR)”.

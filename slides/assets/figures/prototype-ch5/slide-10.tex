@@ -1,0 +1,50 @@
+\begin{frame}{\fontsize{16}{18}\selectfont Prototype tools for orthopedic workflows}
+\begin{tikzpicture}[research canvas]
+\node[anchor=west,research small] at (10,69.5) {Proposed ideas \textbullet\ illustrative interfaces \textbullet\ synthetic data \textbullet\ one defined task each};
+\foreach \x/\y/\appnum/\apptitle/\appdetail in {
+10/66/1/{Pre-op checklist}/{Flag missing\linebreak preparation items},
+58/66/2/{Rehab tracker}/{Approved rehab\linebreak milestones},
+106/66/3/{Follow-up dates}/{Proposed\linebreak review dates},
+10/46/4/{Resident quizzes}/{Draft quizzes from\linebreak approved sources},
+58/46/5/{Journal club}/{Evidence +\linebreak discussion},
+106/46/6/{Research dashboard}/{Study progress\linebreak + outcomes}}{
+  \draw[research card] (\x,\y-18.5) rectangle (\x+44,\y);
+  \node[anchor=north west,research heading,text width=39mm] at (\x+2.5,\y-1.5) {\apptitle};
+  \node[anchor=north west,research text,text width=27mm] at (\x+15,\y-7.5) {\appdetail};
+  \begin{scope}[shift={(\x+3,\y-15.5)},draw=slprimary,line width=.45pt]
+    \filldraw[fill=white,rounded corners=.7pt] (0,0) rectangle (9.5,8);
+    \fill[slprimary!15] (.4,6.6) rectangle (9.1,7.6);
+    \ifcase\appnum\or
+      \foreach \cy in {5,3.2,1.4}{\draw (1,\cy-.45) rectangle (1.9,\cy+.45); \draw[slmuted!55] (3,\cy)--(8,\cy);}
+      \draw[sltake] (1,5)--(1.45,4.65)--(2.2,5.5);
+      \draw[sltake] (1,3.2)--(1.45,2.85)--(2.2,3.7);
+    \or
+      \draw[slmuted!45] (1,2)--(8.5,2);
+      \foreach \cx in {1.7,4.7,7.7}{\fill[slprimary!20] (\cx,2) circle[radius=.65mm];}
+      \fill[sltake] (1.7,2) circle[radius=.65mm];
+      \draw[slprimary!55] (1.2,4.8)--(6.8,4.8) (1.2,3.7)--(5,3.7);
+    \or
+      \foreach \cx in {1.2,3.5,5.8}{\foreach \cy in {2,4.2}{\draw[slprimary!30] (\cx,\cy) rectangle (\cx+1.7,\cy+1.5);}}
+      \fill[slprimary!35] (3.5,2) rectangle (5.2,3.5);
+    \or
+      \draw[slmuted!60] (1,5.4)--(8,5.4);
+      \foreach \cy in {3.7,2.1}{\draw (1.7,\cy) circle[radius=.5mm]; \draw[slmuted!55] (3,\cy)--(7.5,\cy);}
+      \fill[slprimary] (1.7,3.7) circle[radius=.25mm];
+    \or
+      \draw[slprimary!60] (1.2,1.5) rectangle (4.4,5.5);
+      \draw[slmuted!55] (1.8,4.6)--(3.8,4.6) (1.8,3.6)--(3.8,3.6);
+      \draw[rounded corners=.3pt] (5.2,2.8)--(8.3,2.8)--(8.3,4.7)--(5.2,4.7)--cycle;
+      \draw (5.8,2.8)--(5.5,2);
+    \or
+      \draw[slmuted!45] (1,1.3)--(8.5,1.3);
+      \fill[slprimary!35] (1.5,1.3) rectangle (2.8,3.2);
+      \fill[slprimary!60] (3.9,1.3) rectangle (5.2,4.2);
+      \fill[slprimary] (6.3,1.3) rectangle (7.6,5.5);
+    \fi
+  \end{scope}
+}
+\researchtakeaway{Independently verify behavior; clinicians retain treatment decisions.}
+\researchsources{\href{https://www.who.int/publications/i/item/9789241598590}{WHO, Checklist implementation (2009)}; \href{https://www.ahrq.gov/evidencenow/tools/cds-implementation.html}{AHRQ, CDS implementation}; \href{https://www.aaos.org/quality/research-resources/patient-reported-outcome-measures/tools-and-resources/}{AAOS, PROMs resources}.}
+\end{tikzpicture}
+\note{Orthopedic surgeons encounter workflow problems for which existing software may be unavailable or unsuitable. AI-assisted development offers an opportunity to explore customized tools before committing to full-scale development. These six cards are proposed application ideas and illustrative interfaces, not screenshots of built or tested products. Use synthetic data for the first demonstration. A preoperative checklist can organize locally approved preparation requirements and identify incomplete items; the WHO checklist is background on structured safety checks, not an endorsement of this proposed application. A rehabilitation tracker displays milestones approved by clinicians and must not generate an independent treatment plan. A follow-up scheduler calculates proposed dates from explicitly supplied rules; dates require clinician review and no appointment is booked. A resident quiz generator drafts educational exercises from approved materials for faculty review. A journal-club assistant organizes evidence and discussion questions, with source checking. A research dashboard visualizes study progress and collected outcomes, with definitions and calculations independently verified. Begin with a clearly defined problem, independently verifiable behavior, and a synthetic demonstration. None of these tools should independently make treatment decisions. WHO, AHRQ, and AAOS provide relevant workflow, implementation, and outcome-measure background; they do not validate the six proposed software ideas or establish clinical effectiveness.}
+\end{frame}

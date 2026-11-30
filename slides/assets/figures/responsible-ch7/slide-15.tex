@@ -1,0 +1,38 @@
+{\setbeamerfont{frametitle}{size=\fontsize{16}{18}\selectfont}
+\begin{frame}{High-risk AI requires evidence, documentation, and continuous oversight}
+\begin{tikzpicture}[research canvas]
+\node[research heading,anchor=west] at (10,70) {Requirements for qualifying high-risk systems};
+\node[research heading,anchor=west] at (94,70) {Implementation milestones};
+\fill[slprimary!5,rounded corners=1pt] (10,61.7) rectangle (91,66.6);
+\node[research text,anchor=west,text width=79mm] at (11,64.15) {\textbf{Art. 9 Risk management}: lifecycle risks};
+\fill[slprimary!5,rounded corners=1pt] (10,56.050000000000004) rectangle (91,60.95);
+\node[research text,anchor=west,text width=79mm] at (11,58.5) {\textbf{Art. 10 Data governance}: representative data};
+\fill[slprimary!5,rounded corners=1pt] (10,50.400000000000006) rectangle (91,55.300000000000004);
+\node[research text,anchor=west,text width=79mm] at (11,52.85) {\textbf{Art. 11 Technical documentation}: build / limits};
+\fill[slprimary!5,rounded corners=1pt] (10,44.75) rectangle (91,49.65);
+\node[research text,anchor=west,text width=79mm] at (11,47.199999999999996) {\textbf{Art. 12 Record-keeping}: traceable activity};
+\fill[slprimary!5,rounded corners=1pt] (10,39.1) rectangle (91,44.0);
+\node[research text,anchor=west,text width=79mm] at (11,41.55) {\textbf{Art. 13 Transparency}: instructions / limits};
+\fill[slprimary!5,rounded corners=1pt] (10,33.45) rectangle (91,38.35);
+\node[research text,anchor=west,text width=79mm] at (11,35.9) {\textbf{Art. 14 Human oversight}: intervene / override};
+\fill[slprimary!5,rounded corners=1pt] (10,27.799999999999994) rectangle (91,32.699999999999996);
+\node[research text,anchor=west,text width=79mm] at (11,30.249999999999993) {\textbf{Art. 15 Accuracy / robustness}: cybersecurity};
+\draw[slprimary!40,line width=1pt] (96,28)--(96,65);
+\fill[slprimary] (96,64) circle[radius=1mm];
+\node[research text,anchor=north west,text width=51mm] at (99,66) {\textbf{2 February 2025}\\Prohibitions and AI literacy};
+\fill[slprimary] (96,56) circle[radius=1mm];
+\node[research text,anchor=north west,text width=51mm] at (99,58) {\textbf{2 August 2025}\\General-purpose AI obligations};
+\fill[slprimary] (96,48) circle[radius=1mm];
+\node[research text,anchor=north west,text width=51mm] at (99,50) {\textbf{2 August 2026}\\General application; exceptions apply};
+\fill[slwarn] (96,40) circle[radius=1mm];
+\node[research text,anchor=north west,text width=51mm] at (99,42) {\textbf{2 December 2027}\\Annex III high-risk systems};
+\fill[slwarn] (96,32) circle[radius=1mm];
+\node[research text,anchor=north west,text width=51mm] at (99,34) {\textbf{2 August 2028}\\Art. 6(1) product route};
+\node[research small,anchor=west,text width=140mm] at (10,25) {Updated AI Omnibus timetable; checked 30 Nov 2026.};
+\researchtakeaway{Compliance concerns the whole AI lifecycle, not simply model accuracy.}
+\researchsources{\href{https://eur-lex.europa.eu/eli/reg/2024/1689/oj}{EU AI Act, Arts. 9--15, 113} · \href{https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai}{European Commission: implementation timeline}}
+
+\end{tikzpicture}
+\note{The EU AI Act illustrates why clinical AI governance extends beyond technical accuracy. Relevant systems require documented risk management, data governance, transparency, oversight, robustness and ongoing monitoring. Requirements apply to qualifying high-risk systems within scope. The updated dates follow the AI Omnibus timetable verified against the European Commission on 30 November 2026. The Omnibus entered into force on 27 July 2026. Article 15 also includes cybersecurity. Practical requirements include identifying, evaluating and mitigating risks throughout the lifecycle; appropriate and representative datasets; recording development, performance and limitations; traceable activity; communicating instructions, capabilities and limitations; effective intervention and override; and appropriate performance and security controls.}
+\end{frame}
+}

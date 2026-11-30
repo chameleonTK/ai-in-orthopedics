@@ -1,0 +1,25 @@
+{
+  "pages": 85,
+  "revised_pages": "43-54",
+  "retained_original_pages": "1-42, 52-82 (now55-85)",
+  "public_links": 26,
+  "link_counts_by_page": {
+    "44": 2,
+    "45": 2,
+    "46": 2,
+    "47": 2,
+    "48": 3,
+    "49": 2,
+    "50": 4,
+    "51": 2,
+    "52": 3,
+    "53": 2,
+    "54": 2
+  },
+  "official_build_check": "CLEAN",
+  "independent_review": "PASS: all12newpages content and visual",
+  "original_files_unchanged": 138,
+  "unaffected_rendered_pages_identical": 73,
+  "source_sha256": "c572d217f36c70b53d6c007a3351498f2935e4dfcb0eef270d6a4059a3e08a22",
+  "pdf_sha256": "ac928bac946b82f77fc2ecf3068f07483f20a47e54a9526866c0bed1c1f4e3e6"
+}

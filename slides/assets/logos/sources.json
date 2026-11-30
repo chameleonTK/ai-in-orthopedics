@@ -251,10 +251,10 @@
   {
     "tool": "hermes",
     "source_page": "https://hermes-agent.nousresearch.com/",
-    "asset_url": "https://web-assets.nousresearch.com/marketing/efcd9b62d7bee4c15c650dc727c43b285b382213/assets/hermes-agent/icon.png",
-    "original_file": "hermes.png",
+    "asset_url": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/hermes-agent.svg",
+    "original_file": "hermes-agent.svg",
     "rendered_file": "hermes-slide.png",
-    "retrieved": "2026-11-14"
+    "retrieved": "2026-11-30"
   },
   {
     "tool": "reviewer",

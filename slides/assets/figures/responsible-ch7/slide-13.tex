@@ -1,0 +1,24 @@
+\begin{frame}
+\frametitle{\fontsize{18}{21}\selectfont The EU AI Act regulates AI according to its risk}
+\begin{tikzpicture}[research canvas]
+\node[research heading,anchor=west] at (10,70) {European Union Artificial Intelligence Act};
+\node[research small,anchor=west] at (10,65) {Regulation (EU) 2024/1689, as amended};
+\fill[researchred!15] (30,54)--(46,63)--(62,54)--cycle;
+\fill[slwarn!22] (19,44)--(30,54)--(62,54)--(73,44)--cycle;
+\fill[slnote!13] (10,34)--(19,44)--(73,44)--(82,34)--cycle;
+\fill[sltake!12] (1,24)--(10,34)--(82,34)--(91,24)--cycle;
+\node[research heading,text=researchred,align=center] at (46,56) {Unacceptable};
+\node[research heading,text=slwarn,align=center] at (46,48.5) {High risk};
+\node[research heading,align=center] at (46,39) {Transparency risk};
+\node[research heading,text=sltake,align=center] at (46,29) {Minimal or no risk};
+\node[research text,anchor=west,text width=60mm] at (91,58) {Prohibited practices\\e.g., harmful AI-enabled manipulation};
+\node[research text,anchor=west,text width=60mm] at (91,48.5) {Extensive safety / compliance duties\\e.g., qualifying AI medical devices};
+\node[research text,anchor=west,text width=60mm] at (91,39) {Specific disclosure obligations\\e.g., chatbots, certain generated content};
+\node[research text,anchor=west,text width=60mm] at (91,29) {Generally no specific risk-based duties\\under the Act; e.g., spam filtering};
+\draw[draw=slnote!30,fill=slnote!4,rounded corners=2pt] (104,64.5) rectangle (150,71);
+\node[research small,anchor=east,align=right,text=slnote] at (149,67.5) {GPAI providers: additional obligations\\Separate from the four risk tiers};
+\researchtakeaway{Regulation depends on intended use, scope and potential consequences.}
+\researchsources{\href{https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai}{European Commission, AI Act regulatory framework}; \href{https://eur-lex.europa.eu/eli/reg/2024/1689}{Regulation (EU) 2024/1689}.}
+\end{tikzpicture}
+\note{The EU AI Act adopts a risk-based approach. AI systems that create greater risks to health, safety, or fundamental rights face stronger requirements. This is particularly relevant to qualifying medical AI systems. The pyramid is an educational summary, not the structure of the statute. GPAI model-provider duties are a separate layer, not a fifth risk tier. The Act has been amended, including by Regulation (EU) 2026/1744; consult current official text for applicable obligations and dates.}
+\end{frame}

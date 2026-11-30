@@ -10,7 +10,7 @@ The 15 November per-level galleries reuse these local assets without new retriev
 
 Microsoft Word, Excel, and PowerPoint use Microsoft's official Fabric CDN assets. The Scopus assets remain in the source folder for provenance but are no longer used on page 6. All marks remain the property of their respective owners.
 
-The reviewer S mark follows the user-supplied reference. `reviewer-brand.html` preserves the official paperreview.ai brand component's colors, gradient, corner radius, font and layout at six times its website size; its browser rendering is `reviewer-slide.png`. Hermes Agent uses the icon from its official Nous Research website. Page 6 now uses the same booktabs table style as the other content pages.
+The reviewer S mark follows the user-supplied reference. `reviewer-brand.html` preserves the official paperreview.ai brand component's colors, gradient, corner radius, font and layout at six times its website size; its browser rendering is `reviewer-slide.png`. Hermes Agent uses the user-selected SVG from `https://cdn.jsdelivr.net/gh/selfhst/icons/svg/hermes-agent.svg` (30 November 2026), preserved as `hermes-agent.svg` and rendered proportionally with transparency as the shared `hermes-slide.png`. The previous `hermes.png` is retained as a historical source asset. Page 6 now uses the same booktabs table style as the other content pages.
 
 SKELEX and MedSigLIP were added to the overview and DEVELOP gallery on 15 November 2026 as exact text names, with no new or invented logo assets. Their functions and identifiers were checked against https://github.com/skhoha/SKELEX and https://developers.google.com/health-ai-developer-foundations/medsiglip/model-card. The dedicated provenance slide links both official sources.
 

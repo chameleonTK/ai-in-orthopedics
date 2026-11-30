@@ -1,0 +1,37 @@
+\begin{frame}{\fontsize{16}{18}\selectfont Clinical AI development is an iterative evidence-building process}
+\begin{tikzpicture}[research canvas]
+\fill[slprimary!12,rounded corners=1.5pt] (10,61) rectangle (69,65);
+\fill[slnote!12,rounded corners=1.5pt] (70,61) rectangle (89,65);
+\fill[sltake!12,rounded corners=1.5pt] (90,61) rectangle (150,65);
+\node[text=slprimary,font=\fontsize{8}{9}\selectfont\bfseries] at (39.5,63) {Clinical and data preparation};
+\node[text=slnote,font=\fontsize{7}{8}\selectfont\bfseries,align=center] at (79.5,63) {Technical\\development};
+\node[text=sltake,font=\fontsize{8}{9}\selectfont\bfseries] at (120,63) {Clinical evaluation and operation};
+
+\foreach \stagex/\stagecolor/\stageno/\stagelabel/\activity/\result in {
+  10/slprimary/01/Define/{Identify the\\clinical\\problem}/{Intended-use\\specification},
+  30/slprimary/02/Collect/{Obtain\\representative\\clinical data}/{Documented\\dataset},
+  50/slprimary/03/Annotate/{Establish\\reference\\standards}/{Reviewed\\labels},
+  70/slnote/04/Develop/{Train or\\adapt an\\AI model}/{Candidate\\model},
+  90/sltake/05/Validate/{Assess\\independent\\performance}/{Evaluation\\report},
+  110/sltake/06/Integrate/{Evaluate\\clinician--AI\\interaction}/{Workflow\\evidence},
+  130/sltake/07/Monitor/{Identify failures\\and changes\\over time}/{Monitoring \&\\maintenance\\plan}
+}{
+  \draw[research card,draw=\stagecolor!35,fill=\stagecolor!4] (\stagex,29) rectangle (\stagex+19,59);
+  \fill[\stagecolor,rounded corners=1pt] (\stagex+1.5,53) rectangle (\stagex+17.5,57.5);
+  \node[text=white,font=\fontsize{9}{10}\selectfont\bfseries] at (\stagex+9.5,55.25) {\stageno};
+  \node[text=\stagecolor,font=\fontsize{8.5}{10}\selectfont\bfseries] at (\stagex+9.5,50.5) {\stagelabel};
+  \node[anchor=north west,research small,text=slink,text width=17mm,font=\fontsize{7.5}{8}\selectfont] at (\stagex+1,47.5) {\activity};
+  \draw[\stagecolor!25,line width=.4pt] (\stagex+1,38.5)--(\stagex+18,38.5);
+  \node[anchor=north west,research small,text=\stagecolor,text width=17mm,font=\fontsize{7.5}{8}\selectfont\bfseries] at (\stagex+1,37.5) {\result};
+}
+\foreach \joinx in {29,49,69,89,109,129}{
+  \draw[research arrow,line width=.55pt,-{Stealth[length=1mm]}] (\joinx,50.5)--(\joinx+1,50.5);
+}
+\draw[research arrow,draw=sltake!75] (99.5,29)--(99.5,27.5)--(79.5,27.5)--(79.5,29);
+\draw[research arrow,draw=sltake!75] (139.5,29)--(139.5,24.8)--(19.5,24.8)--(19.5,29);
+\node[research small,fill=white,inner sep=.5mm,font=\fontsize{7}{8}\selectfont] at (58,24.8) {Revise the problem, data, labels or model as evidence accumulates};
+\researchtakeaway{Model training represents only one stage of clinical AI development.}
+\researchsources{\href{https://www.imdrf.org/sites/default/files/2025-02/IMDRF_AIML\%20WG_GMLP_N88\%20Final.pdf}{IMDRF (2025): GMLP}; \href{https://doi.org/10.1148/ryai.240300}{Tejani et al. (2024): CLAIM}; \href{https://doi.org/10.1136/bmj-2022-070904}{Vasey et al. (2022): DECIDE-AI}.}
+\end{tikzpicture}
+\note{Developing clinical AI is not simply a matter of collecting images and training a neural network. Every stage contributes evidence that determines whether the resulting system can be used responsibly. This seven-stage roadmap is a teaching synthesis of the development lifecycle, rather than a verbatim framework prescribed by one guideline. First, define the clinical problem and produce an intended-use specification: who will use the system, for which patients, at what point in care, and for which decision. Second, collect representative clinical data and document the dataset, including provenance and the relevant patient population. Third, annotate the data by establishing clinical reference standards and reviewing labels. The shortened card wording ``clinical standards'' means clinical reference standards, not a claim that an AI model establishes a standard of care. Fourth, train or adapt the AI model to produce a candidate model. Fifth, assess independent performance and produce an evaluation report. Sixth, evaluate clinician--AI interaction to generate workflow evidence; model accuracy alone does not establish that human use improves care. Seventh, identify failures and changes over time and prepare a monitoring and maintenance plan. The colors separate clinical and data preparation, technical development, and clinical evaluation and operation. The arrows return evaluation findings to model development and monitoring findings to the initial problem definition; in practice, evidence can also require revising data collection or labels. The seven stages are iterative, with scope and evidence needs revisited as the system changes. GMLP supports lifecycle-wide development and monitoring principles; CLAIM supports transparent imaging-AI reporting; DECIDE-AI addresses early, small-scale live clinical evaluation and human factors. These guidelines do not certify a particular system or supply evidence of clinical benefit by themselves. Model training represents only one stage of clinical AI development.}
+\end{frame}

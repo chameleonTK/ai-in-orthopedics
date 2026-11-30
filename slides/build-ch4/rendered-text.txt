@@ -1,0 +1,1247 @@
+     แนวทางการประยุกต์ใช้ปัญญาประดิษฐ์ (AI) สําหรับศัลยแพทย์ออร์โธปิดิกส์ในเชิงปฏิบัติ
+
+
+     LEVELING UP AS
+     an AI-Powered Orthopedic Surgeon
+     From Asking AI → Using AI → Working with AI → Building with AI
+
+ 1                2               3               4               5            6               7
+
+ASK            INTEGRATE       RESEARCH       AUTOMATE        PROTOTYPE     DEVELOP      RESPONSIBLE AI
+                วันนี้คุณใช้ AI ทําอะไรอยู่?
+
+00 / Journey
+     ASK       INTEGRATE   RESEARCH   AUTOMATE   PROTOTYPE   DEVELOP   RESPONSIBLE AI   2
+         ถาม ChatGPT                       ใช้ Gemini ใน                ใช้ NotebookLM
+    เกี่ยวกับวิธีการรักษา?                 Google Docs                     อ่าน paper?
+                                            ร่างเอกสาร?
+
+
+                   วันนี้คุณใช้ AI ทําอะไรอยู่?
+     ค้นหางานวิจัยด้วย                   ใช้ AI เขียนโปรแกรม             พัฒนาโมเดล AI
+     ResearchRabbit ?                        สําหรับ รพ.?                วิเคราะห์ X-ray?
+
+00 / Journey
+     ASK          INTEGRATE   RESEARCH         AUTOMATE    PROTOTYPE   DEVELOP     RESPONSIBLE AI   3
+Which AI level is right for your problem?
+
+                                                                                                   06 DEVELOP
+                                                                                  05 PROTOTYPE     Build a model
+                                                            04 AUTOMATE              Test new       to support a
+                                         03 RESEARCH         Automatically         ideas using a
+                    02 INTEGRATE                                                                   specific clinical
+      01 ASK                                  Build a          perform             coding agent.      decision.
+                      Work within        traceable record   multi-step tasks
+   Generate a         AI-integrated         of evidence     under controls.
+   reviewable          platforms.          and research.
+ answer or draft.
+
+
+           More Capability → More Autonomy → More Risk → More Governance
+
+00 / Journey
+     ASK            INTEGRATE         RESEARCH        AUTOMATE        PROTOTYPE         DEVELOP       RESPONSIBLE AI   4
+  Start with the problems before choosing a tool
+                                            What is the problem?
+
+
+
+I struggle to write     I am unsure which        I spend too long      Our follow-up data        I struggle to spot
+a clear abstract        treatment is best        compiling data        are hard to collect       subtle X-ray findings
+
+ ASK / INTEGRATE             RESEARCH                AUTOMATE              PROTOTYPE                   DEVELOP
+
+  LOWER CONSEQUENCE                   ESCALATE REVIEW AS RISK INCREASES                      HIGHER CONSEQUENCE
+  00 / Journey
+        ASK           INTEGRATE       RESEARCH         AUTOMATE     PROTOTYPE        DEVELOP          RESPONSIBLE AI     5
+Tools at each AI level
+Level          Tools                                                                                              Responsible AI
+1 ASK                    ChatGPT                          Gemini                        Claude
+                                                                                                                  Privacy
+                                                                                                                  Appropriate data input
+2 INTEGRATE       Docs       Sheets         Slides        Canva          Word         Excel      PowerPoint       Evidence
+3 RESEARCH         STORM              PubMed           Consensus          ResearchRabbit Connected Papers         Original source support
+                                                                                                                  Verification
+               Gemini Notebook        Obsidian           Stanford                                                 Independent checks
+                                                     Agentic Reviewer Journal Finder
+4 AUTOMATE                  Claude Cowork                                       Hermes Agent
+                                                                                                                  Human oversight
+                                                                                                                  Authority to reject
+5 PROTOTYPE       Claude Code              Google Colab            Google AI Studio            Lovable
+                                 Medical
+                                                                                                                  Accountability
+6 DEVELOP      MedGemma          SAM 2           MedSAM3
+                                                                   ThaiLLM
+                                                                                  SKELEX        MedSigLIP         Named decision owner
+
+00 / Journey
+     ASK       INTEGRATE                RESEARCH                   AUTOMATE                PROTOTYPE          DEVELOP             RESPONSIBLE AI   6
+          CHECKPOINT 1 OF 7
+
+
+1         ASK
+          Generate a reviewable answer or draft.
+
+
+
+
+    ASK       INTEGRATE   RESEARCH   AUTOMATE   PROTOTYPE   DEVELOP   RESPONSIBLE AI
+ASK tools
+
+
+
+           ChatGPT                    Gemini                    Claude
+
+
+01 / ASK
+     ASK       INTEGRATE   RESEARCH   AUTOMATE   PROTOTYPE   DEVELOP     RESPONSIBLE AI   8
+Conversational AI supports practical orthopedic work
+                               01                                   02                                  03
+    Learn and teach                       Summarize guidelines                  Compare treatments
+    Concept explanations                  Scope + recommendations               Treatment options
+    and resident quizzes                  Strengths + exclusions                and supporting evidence
+
+                               04                                   05                                  06
+    Prepare discussions                   Draft checklists                      Explain to patients
+    Journal clubs, cases                  Structured drafts                     Plain-language explanations
+    and appraisal questions               for local-policy review               and FAQs
+
+01 / ASK
+     ASK           INTEGRATE        RESEARCH       AUTOMATE         PROTOTYPE     DEVELOP        RESPONSIBLE AI   9
+AI can produce useful drafts, but require verification.
+     Clarity and Reliability                                      Agreement w/ Treatment Plan
+     228 AI-generated hip-fracture                                100 orthopedic vignettes
+     management recommendations
+                                                                  90/100            Agreed with
+     88.2%                 Advice rated
+                           excellent for clarity
+                                                                  78/100
+                                                                                    Selected AAOS Guideline
+                                                                                    Agreed with
+                                                                                    physician’s plan
+                                                                  But errors remain when integrating
+     7.9%                       Fabricated citations
+                                (of 2,556 citations)              multiple factors or assessing disease
+                                                                  severity and progression.
+
+01 / ASK                                                                 Source: McCavitt et al. (2026); Dagher et al. (2024).
+
+     ASK            INTEGRATE          RESEARCH        AUTOMATE        PROTOTYPE          DEVELOP              RESPONSIBLE AI    10
+A structured prompt makes AI outputs easier to inspect
+                    Example prompt: Preparing a journal club
+  1. TASK             Prepare a critical summary of the attached orthopedic                                     A Well-formed
+  What to do          research paper.                                                         5. OUTPUT            Prompt
+                      Write for orthopedic residents preparing for a journal-club             STRUCTURE
+                                                                                              How to format
+                      discussion.                                                             the answer
+  2. AUDIENCE         Use only information reported in the attached paper.                                         Improves
+  Who it is for       Preserve the original numerical results. Do not introduce                                  Inspectability
+                      external evidence or make causal claims unsupported by
+                      the study design.
+                      Create a table with study design, population, intervention/                                     NOT
+  3. ALLOWED          comparator, primary outcome, key findings, and source                   6. UNCERTAINTY   Establish Truth
+  SOURCE
+  Where to obtain
+                      location. Then list three study limitations.                        ?   How to handle
+                      If information is absent, write “not reported.” If its                  missing
+  information                                                                                 information
+                      interpretation is ambiguous, mark it as “uncertain” and
+                      explain why.
+  4. CONSTRAINTS      Review Questions: Which findings, numerical values, or                  7. REVIEW
+  Rules and           interpretations require verification against the original               QUESTION
+  limitations                                                                                 What to check
+                      Methods, Results, or tables?                                            afterward
+01 / ASK
+     ASK            INTEGRATE          RESEARCH            AUTOMATE           PROTOTYPE          DEVELOP       RESPONSIBLE AI     11
+    Makes intermediate claims visible for verification
+
+   01 DEFINE            02 EXTRACT           03 COMPARE                04 CRITIQUE           05 VERIFY            06 HUMAN
+   QUESTION                                                                                                      CONCLUSION
+Frame a focused,      Pull key              Contrast AI output    Identify gaps,          Check with            After review,
+clinically relevant   information from      with the evidence     uncertainty, and        high-quality          synthesize an
+question.             reliable sources.     and guidelines.       potential errors.       sources and           evidence-based
+                                                                                          clinical context.     clinical answer.
+
+
+                      Human review gate 1                                                 Human review gate 2
+
+                               AI self-critique is not independent verification.
+    01 / ASK
+          ASK            INTEGRATE        RESEARCH          AUTOMATE          PROTOTYPE         DEVELOP         RESPONSIBLE AI     12
+          CHECKPOINT 2 OF 7
+
+
+2         INTEGRATE
+          Work within AI-integrated platforms.
+
+
+
+
+    ASK        INTEGRATE   RESEARCH   AUTOMATE   PROTOTYPE   DEVELOP   RESPONSIBLE AI
+INTEGRATE tools
+
+            Google Docs                    Google Sheets                Google Slides
+
+
+
+                 Canva                     Microsoft Word               Microsoft Excel
+
+
+
+                                      Microsoft PowerPoint
+02 / INTEGRATE
+     ASK            INTEGRATE   RESEARCH       AUTOMATE     PROTOTYPE   DEVELOP     RESPONSIBLE AI   14
+AI works inside the tools you already use
+ Documents                        Spreadsheets                  Presentations             Visual designs
+
+
+      Google Docs /                  Google Sheets /                Google Slides /                Canva
+        MS Word                         MS Excel                    MS PowerPoint
+
+ Draft + summarize                Suggest formulas              Draft presentations       Editable designs
+ Rewrite + organize               Summarize tables              Organize content          from supplied text
+                                  Create charts                 Revise slide text
+
+ Resident checklist               Synthetic attendance          Teaching or               Patient infographic
+ or patient FAQ                   summary                       conference deck           or teaching poster
+
+02 / INTEGRATE
+     ASK              INTEGRATE        RESEARCH          AUTOMATE        PROTOTYPE    DEVELOP         RESPONSIBLE AI   15
+These AIs could also make mistakes
+  Wrong cells                     Stale chart                    Wrong anatomy
+
+
+                     !                                                                       !
+  Formulas/charts in              Generated chart may            Generated Image may
+  sheets may use the              not link to the                not be anatomical
+  wrong cells                     updated data                   correct
+
+                                                          Sources: Zhao et al. (2024); Ajmera et al. (2024).
+02 / INTEGRATE
+     ASK         INTEGRATE   RESEARCH    AUTOMATE   PROTOTYPE          DEVELOP              RESPONSIBLE AI     16
+Scientific Figure ̸= Decorative Image
+scientific figures and decorative image require different checks
+  PATIENT HANDOUT                                               SCIENTIFIC FIGURE
+
+
+
+       Approved only: Match every step to                          Correct Anatomy: Verify structures, and
+       approved care guidance                                      sides/orientation.
+       Clear & safe: Use clear/plain language, and                 Data & math: Check all axes, units, and
+       readable layout.                                            labels against source outputs.
+       Comprehension check: Confirm patients                       Source & review: Get qualified expert
+       can interpret it accurately                                 sign-off
+                                                      Sources: ORI image guidelines; Ajmera et al. (2024); ICMJE figure guidance.
+02 / INTEGRATE
+     ASK            INTEGRATE      RESEARCH          AUTOMATE           PROTOTYPE           DEVELOP              RESPONSIBLE AI     17
+A generated image usually fail scientific standard
+                                                                ChatGPT-4-generated musculoskeletal
+                                                                illustrations received below-average ratings
+                                                                for annotation accuracy and research
+Wrong anatomy                                                   usability.
+                                                                From 24 generated illustrations / 4 expert reviewers
+Wrong label
+
+Wrong
+orientation
+
+Wrong implant
+configuration
+
+Sources: Frontiers statement, 16 February 2024
+
+                                                                Sources: Ajmera et al. (2024)
+02 / INTEGRATE
+     ASK                INTEGRATE         RESEARCH   AUTOMATE          PROTOTYPE           DEVELOP           RESPONSIBLE AI   18
+          CHECKPOINT 3 OF 7
+
+
+3         RESEARCH
+          Build a traceable record of evidence and research.
+
+
+
+
+    ASK       INTEGRATE   RESEARCH   AUTOMATE   PROTOTYPE   DEVELOP   RESPONSIBLE AI
+RESEARCH tools
+
+                STORM                       PubMed                           Consensus
+
+
+
+          ResearchRabbit               Connected Papers                  Gemini Notebook
+
+
+
+                Obsidian             Stanford Agentic Reviewer         Elsevier Journal Finder
+03 / RESEARCH
+    ASK             INTEGRATE   RESEARCH      AUTOMATE     PROTOTYPE       DEVELOP     RESPONSIBLE AI   20
+Six stages of research: From clinical uncertainty to publication
+ 01 Question        02 Search                03 Lit. Review
+                                                                        Design &
+                                                                 04 Analysis               05 Manuscript        06 Submission
+
+ Frame a research   Find and retrieve        Extract, compare    Develop protocol          Draft, critique      Shortlist journals
+ question           relevant literature      and synthesize      and analysis plan         and verify claims    and check rules
+
+
+
+
+     Question          Search log            Evidence matrix          Analysis plan          Claim ledger      Submission checklist
+03 / RESEARCH
+    ASK             INTEGRATE             RESEARCH         AUTOMATE            PROTOTYPE           DEVELOP           RESPONSIBLE AI   21
+Discover a right tool for you (1)
+    01 QUESTION              02 SEARCH             03 LIT. REVIEW      04 DESIGN / ANALYSIS       05 MANUSCRIPT        06 SUBMISSION
+
+  Tool                           Key features                           Best used for                Main limitation
+             STORM               Multi-perspective exploration          Explore a topic              Does not establish novelty
+                                 Questions and outlines
+
+             PubMed              Biomedical retrieval:                  Reproducible retrieval       Requires careful search design
+                                 MeSH and Advanced Search
+
+             Consensus           Natural-language search                Preliminary exploration      May misinterpret findings
+                                 Citation-linked AI summaries
+                            Citation networks                                                        Cannot guarantee coverage
+             ResearchRabbit Related papers and authors                  Find additional studies
+             Connected           Related-paper graphs                   Understand paper links       Graph ≠ systematic search
+             Papers              Visual exploration
+Source: Shao et al. (2024); NLM (2026); Consensus (2026); ResearchRabbit; Connected Papers.
+03 / RESEARCH
+     ASK                 INTEGRATE           RESEARCH            AUTOMATE            PROTOTYPE          DEVELOP          RESPONSIBLE AI   22
+Discover a right tool for you (2)
+    01 QUESTION                02 SEARCH             03 LIT. REVIEW           04 DESIGN / ANALYSIS     05 MANUSCRIPT        06 SUBMISSION
+
+  Tool                             Key features                               Best used for               Main limitation
+           Gemini                  Source-grounded chat                       Literature matrices         Extraction and interpretation
+           Notebook                Citations and comparison                   and evidence synthesis      errors remain possible
+
+           Obsidian                Backlinks                                  Research notes              Not a validated clinical
+                                   Markdown research notes                    and decisions               data or analysis platform
+
+           Stanford Agentic        Reviewer-style critique                    Pre-submission              Lacks validation for
+           Reviewer                Related-paper retrieval                    manuscript review           orthopedic peer review
+
+           Elsevier                Journal matching                           Identifying                 No acceptance or
+           Journal Finder          Manuscript information                     candidate journals          compliance guarantee
+
+Source: Google (2026); Obsidian (2026); Jiang & Ng (2026); Elsevier (2026).
+03 / RESEARCH
+     ASK                    INTEGRATE           RESEARCH            AUTOMATE               PROTOTYPE         DEVELOP           RESPONSIBLE AI   23
+Start with clinical uncertainty
+    01 QUESTION              02 SEARCH             03 LIT. REVIEW    04 DESIGN / ANALYSIS       05 MANUSCRIPT        06 SUBMISSION
+
+Clinical uncertainty                                                       FINER framework
+   Which postoperative rehabilitation approach provides                     Feasible          Enough patients and accessible data?
+   better functional recovery after total knee arthro-
+   plasty?                                                                  Interesting       Meaningful to researchers and clini-
+     Clinical problem        Postoperative recovery                                           cians?
+                                                                            Novel             An unresolved issue?
+     Decision to inform Which rehabilitation to offer
+                                                                            Ethical           Can the study be ethical?
+     Outcome                 Patient-reported function at 12
+                             months
+                                                                            Relevant          Could findings inform practice?
+     Comparison              Structured home vs.
+                             supervised outpatient rehabilitation
+
+Source: Stark and Woods (2023); Covvey et al. (2024).
+03 / RESEARCH
+     ASK                 INTEGRATE           RESEARCH           AUTOMATE          PROTOTYPE           DEVELOP             RESPONSIBLE AI   24
+Use PICOTS to define an answerable question
+    01 QUESTION             02 SEARCH       03 LIT. REVIEW        04 DESIGN / ANALYSIS     05 MANUSCRIPT     06 SUBMISSION
+
+           Population                              Intervention                                Comparator
+   P Adults undergoing primary
+     total knee arthroplasty
+                                             I Structured
+                                               tion
+                                                          home rehabilita-                 C Supervised
+                                                                                             bilitation
+                                                                                                        outpatient reha-
+
+           Outcome
+   O Patient-reported
+     recovery
+                      functional            T Timing
+                                              12 months after surgery                      S Setting
+                                                                                             A single orthopedic center
+
+  Synthetic research question
+  Among adults undergoing primary total knee arthroplasty, how does structured home rehabilitation compare
+  with supervised outpatient rehabilitation in terms of patient-reported function at 12 months?
+
+  Use PICOTS to guide literature searching, eligibility, data collection, and analysis.
+Source: Stark and Woods (2023).
+03 / RESEARCH
+     ASK                INTEGRATE       RESEARCH          AUTOMATE             PROTOTYPE         DEVELOP       RESPONSIBLE AI   25
+Explore your research questions with STORM
+    01 QUESTION              02 SEARCH           03 LIT. REVIEW    04 DESIGN / ANALYSIS     05 MANUSCRIPT   06 SUBMISSION
+
+STORM explores a topic through multiple                                   Refine your research question
+expert perspectives to build a sourced outline.                             (1) Enter a topic
+
+                                                                            (2) Inspect the generated outline
+                                                                                  Explore overlooked aspects
+                                                                            (3) of the clinical problem
+
+                                                                            (4) Build a broader understanding
+
+                                                                            (5) Refine PICOTS
+
+                                                                            (6) Choose a more focused topic
+Source: Shao et al. (2024); STORM Project.
+03 / RESEARCH
+     ASK                 INTEGRATE           RESEARCH         AUTOMATE          PROTOTYPE         DEVELOP      RESPONSIBLE AI   26
+Literature discovery and systematic retrieval
+    01 QUESTION            02 SEARCH       03 LIT. REVIEW    04 DESIGN / ANALYSIS     05 MANUSCRIPT       06 SUBMISSION
+
+            Database search              Semantic and AI-assisted search                 Citation-network search
+          Retrieve studies with an         Explore natural-language questions            Find related studies through
+          explicit search strategy            and find candidate evidence                  references and citations
+                     PubMed                                                                       ResearchRabbit
+                                                            Consensus
+                                                                                                 Connected Papers
+
+
+                                                  Candidate studies
+
+                         Human review     Eligibility screening and original-source verification
+
+
+03 / RESEARCH
+    ASK                 INTEGRATE      RESEARCH         AUTOMATE          PROTOTYPE         DEVELOP          RESPONSIBLE AI   27
+Build a reproducible PubMed search strategy
+    01 QUESTION             02 SEARCH          03 LIT. REVIEW    04 DESIGN / ANALYSIS     05 MANUSCRIPT        06 SUBMISSION
+
+1 Identify concepts                2 Combine terms                                               3 Validate the search
+ Population                         Use OR within concepts and AND between concepts.
+ Total knee arthroplasty,           Use both MeSH headings and title/abstract keywords.
+ total knee replacement,                                                                            Advanced Search
+ TKA                                ("Arthroplasty, Replacement, Knee"[MeSH Terms]
+                                                                                                    History → Search Details
+ Intervention                        OR "total knee arthroplasty"[Title/Abstract]
+                                     OR "total knee replacement"[Title/Abstract])
+ Home rehabilitation,               AND
+                                                                                                   Inspect the translation.
+ home exercise,                     ("Rehabilitation"[MeSH Terms]
+                                                                                                   Test for known studies.
+ home-based rehabilitation           OR rehabilitat*[Title/Abstract]                               Justify any restrictions.
+ Comparator                          OR physiotherap*[Title/Abstract]                              Save the final query.
+ Outpatient physiotherapy,           OR "home exercise"[Title/Abstract])
+ supervised rehabilitation
+  Test that PubMed interprets your query as intended and retrieves known relevant studies.
+Source: PubMed User Guide
+03 / RESEARCH
+     ASK               INTEGRATE          RESEARCH          AUTOMATE          PROTOTYPE         DEVELOP           RESPONSIBLE AI   28
+Explore evidence with natural-language questions
+    01 QUESTION                02 SEARCH       03 LIT. REVIEW    04 DESIGN / ANALYSIS     05 MANUSCRIPT   06 SUBMISSION
+
+    Consensus                                                     Consensus provides:
+                                                                       Candidate papers.
+                                                                       Citation-linked summaries.
+                                                                       A literature overview.
+
+                                                                  Researchers must:
+                                                                       Match the study to your PICOTS.
+  Illustrative query                                                   Check summaries against study design and re-
+  After total knee arthroplasty, how does                              sults.
+  structured home rehabilitation compare with                          Look for missing evidence.
+  supervised outpatient rehabilitation for
+  function at 12 months?                                               Save eligible studies with DOI or PMID.
+Source: Consensus (2026);
+03 / RESEARCH
+     ASK                    INTEGRATE      RESEARCH         AUTOMATE          PROTOTYPE         DEVELOP      RESPONSIBLE AI   29
+Expand the literature landscape with citation networks
+    01 QUESTION            02 SEARCH             03 LIT. REVIEW    04 DESIGN / ANALYSIS     05 MANUSCRIPT          06 SUBMISSION
+
+       ResearchRabbit                                                        Connected Papers
+                                   Start with one verified seed                                       Start with one verified seed
+                                   paper.                                                             paper.
+                                   Explore citation and author                                        Explore related papers and
+                                   relationships                                                      neighboring themes.
+
+
+
+
+Backward Follow references the seed cites.                          Forward Find later papers that cite the seed.
+     Verified seed              Explore links            Select candidates         Screen originals         Repeat with new seeds
+
+Source: ResearchRabbit (2025) and • Connected Papers
+03 / RESEARCH
+     ASK               INTEGRATE            RESEARCH          AUTOMATE          PROTOTYPE         DEVELOP             RESPONSIBLE AI   30
+ResearchRabbit and Connected Papers: Choose your focus
+    01 QUESTION        02 SEARCH       03 LIT. REVIEW    04 DESIGN / ANALYSIS     05 MANUSCRIPT   06 SUBMISSION
+
+          ResearchRabbit                                          Connected Papers
+  Follow researchers                                           Understand the knowledge landscape
+    Who works on this topic?                                    Which works are connected to this paper?
+    What else has this researcher published?                    Which studies use similar concepts
+    Which papers cite one another?                              or methods?
+    Who coauthors papers with whom?                             Which works are foundational?
+                                                                How does the research branch
+    What new related studies are available?                     into different directions?
+
+
+
+03 / RESEARCH
+    ASK             INTEGRATE      RESEARCH         AUTOMATE          PROTOTYPE         DEVELOP     RESPONSIBLE AI   31
+Compare studies, not individual publications
+    01 QUESTION               02 SEARCH        03 LIT. REVIEW    04 DESIGN / ANALYSIS     05 MANUSCRIPT       06 SUBMISSION
+
+Essential evidence-matrix fields
+  Evidence matrix                     Information to extract                                    Missing information
+  Study characteristics               Study ID, design, setting, sample size                    Not measured
+  Population                          Eligibility and baseline characteristics                  No measurement taken
+  Intervention / comparator           Components, intensity, adherence                          Measured but not reported
+                                      Instrument, time point, analyzed population               Omitted from reports
+  Outcomes
+  Results                             Effect estimate, denominator, confidence interval         Unavailable
+                                                                                                Source or data inaccessible
+  Study limitations                   Missing data, risk of bias, funding                       Not applicable
+  Traceability                        DOI, page, table, figure or source passage                Field does not apply
+
+   Use one matrix row per study and link every report to that row.
+Source: Page et al. (2021).
+03 / RESEARCH
+     ASK                  INTEGRATE       RESEARCH          AUTOMATE          PROTOTYPE         DEVELOP          RESPONSIBLE AI   32
+Build a source-grounded literature matrix
+    01 QUESTION           02 SEARCH        03 LIT. REVIEW    04 DESIGN / ANALYSIS     05 MANUSCRIPT      06 SUBMISSION
+
+   Gemini Notebook
+ Select study PDFs               Extraction Prompt                                        Literature matrix
+ Create a TKA notebook.          Use only selected papers. Make one row per
+ Add screened papers             TKA study on 12-month function.                           ID    Extracted fields
+                                 Extract Design, population, sample size, in-              S1    Not reported at 12 mo
+          [S1]                   tervention, comparator, function instrument,              S2    Retrospective
+                                 follow-up, effect estimate, CI and missing data.                n = 240 p. 4, Table 2
+                                 Trace Cite each numeric result by page or
+          [S2]                   table if available. Mark absent data “not re-
+                                 ported.” Never infer numbers. Flag overlapping
+                                 reports.
+
+
+
+03 / RESEARCH
+    ASK             INTEGRATE          RESEARCH         AUTOMATE          PROTOTYPE         DEVELOP         RESPONSIBLE AI   33
+A research gap must be justified
+      01 QUESTION             02 SEARCH             03 LIT. REVIEW    04 DESIGN / ANALYSIS     05 MANUSCRIPT       06 SUBMISSION
+Illustrative evidence matrix
+  Study Design                     Outcome and follow-up                                                Main limitation
+  S1        Randomized,  n  = 80   Function at 3 months: +4 points (95% CI −2 to +10)                   Short follow-up, imprecise
+  S2        Retrospective, n = 240 Function at 12 months: adjusted +7 points (95% CI +1 to +13)         Potential confounding
+ S3         Randomized, n = 60          Return to activity at 12 months: 31/30 vs. 24/30                Impossible numerator. Fix.
+Four reasons evidence may leave a gap
+ Insufficient evidence                Biased evidence                  Inconsistent evidence            Indirect evidence
+ Evidence is absent or                Studies have important           Findings cannot be               Different population,
+ imprecise.                           methodological limitations.      reconciled.                      comparison or outcome.
+   Justify the gap with verified evidence and explain what limits the available studies.
+Source: Robinson et al. (2011); Sterne et al. (2019);
+03 / RESEARCH
+      ASK                 INTEGRATE            RESEARCH          AUTOMATE          PROTOTYPE         DEVELOP         RESPONSIBLE AI   34
+Source-grounded AI can still extract the wrong information
+    01 QUESTION             02 SEARCH           03 LIT. REVIEW       04 DESIGN / ANALYSIS       05 MANUSCRIPT            06 SUBMISSION
+
+  Konet et al. (2024)                                                      Mahmoudi et al. (2025)
+  157 prespecified fields from 10 articles                                 60 human-coded items, 10 COVID-19 modeling papers
+  Correct Extraction                                                       Model: GPT-4
+  Claude 2                                              96.3%              Explicit study-setting elements                     93.3%
+
+  GPT-4                                                 68.8%              More subjective behavioral elements                   50%
+
+  0%                                               100%                    0%                                                    100%
+  Supplying selected source text directly improved                         Interpretive fields were harder to extract.
+  reported correctness to 98.7% and 100%, respectively
+
+Source: Konet et al. (2024) • Mahmoudi et al. (2025).
+03 / RESEARCH
+     ASK                INTEGRATE          RESEARCH             AUTOMATE            PROTOTYPE         DEVELOP              RESPONSIBLE AI   35
+Obsidian: Maintain a connected research knowledge base
+    01 QUESTION              02 SEARCH          03 LIT. REVIEW   04 DESIGN / ANALYSIS    05 MANUSCRIPT   06 SUBMISSION
+
+       Obsidian
+  Research question                        Data dictionary
+   PICOTS revisions                       Variable definitions
+
+      Literature               TKA          Analysis plan
+    Notes and links        Rehabilitation Statistical methods
+                             Research
+    Methodology                           Research decisions
+  Design and protocol                     Issues and rationale
+
+
+
+Source: Obsidian (2026)
+03 / RESEARCH
+     ASK                  INTEGRATE        RESEARCH          AUTOMATE        PROTOTYPE         DEVELOP     RESPONSIBLE AI   36
+Can AI help me write the menuscript?
+    01 QUESTION               02 SEARCH             03 LIT. REVIEW     04 DESIGN / ANALYSIS       05 MANUSCRIPT           06 SUBMISSION
+
+  Bhattacharyya et al. (2023)                   Walters and Wilder (2023)                     Does the paper exist?
+  115 references from 30 medical                636 citations from 84 generated               Bibliographic verification
+  papers generated by ChatGPT-3.5               literature reviews                            Match authors, title, journal, year
+                                                                                              and DOI or PMID.
+                                                Share fabricated
+   47% Fabricated                               GPT-3.5                 55%                   Does it support the claim?
+   46% Real, inaccurate details                 GPT-4            18%                          Evidence verification
+   7% Real, accurate details                                                                  Read the original study.
+                                                           0%                   100%          Check support for the precise claim.
+
+
+                                       Original publication                   Gemini Notebook                   Manual verification
+ Verify reference in PubMed                Open the full text                Locate the passage                 Confirm the exact claim
+
+Source: Bhattacharyya et al. (2023); Walters and Wilder (2023).
+03 / RESEARCH
+     ASK                  INTEGRATE           RESEARCH            AUTOMATE          PROTOTYPE            DEVELOP              RESPONSIBLE AI   37
+Use AI review as a preliminary scientific critique
+    01 QUESTION             02 SEARCH             03 LIT. REVIEW    04 DESIGN / ANALYSIS     05 MANUSCRIPT          06 SUBMISSION
+
+      Stanford Agentic Reviewer                           Liang et al. (2024) survey
+                                                          57.4% of 308 researchers in AI and computational biology rated
+                                                          GPT-4 feedback helpful or very helpful.
+
+                                                          ICLR 2025                                          147 test submissions
+                                                          Measure                                              AI        Human
+                                                          Score vs. human (Spearman)                          0.42         0.41
+                                                          Acceptance (AUC)                                    0.75         0.84
+
+
+Review topics Contribution, methodological completeness, unsupported interpretations and literature gaps.
+Source: Stanford Agentic Reviewer • Liang et al. (2024)
+03 / RESEARCH
+     ASK                 INTEGRATE           RESEARCH          AUTOMATE          PROTOTYPE         DEVELOP            RESPONSIBLE AI   38
+Identify candidate journals
+    01 QUESTION                02 SEARCH         03 LIT. REVIEW       04 DESIGN / ANALYSIS     05 MANUSCRIPT     06 SUBMISSION
+
+  Manuscript title and abstract                        Elsevier Journal Finder                       Candidate journals
+  Home-Based versus Supervised
+  Outpatient Rehabilitation Following                                                                    A      B          C
+  Total Knee Arthroplasty: A Comparative
+  Study of Functional Outcomes
+
+
+Independently verify each candidate                                                                       Then select a journal
+Aims and scope            Official journal website                Publication charges    Official journal fee information
+Article type              Guide for Authors                       Reporting requirements Guide for Authors
+Research audience         Recent journal articles                 AI-use policy          Current journal and publisher rules
+Indexing                  Authoritative indexing database
+Source: Elsevier Journal Finder;
+03 / RESEARCH
+     ASK                  INTEGRATE         RESEARCH          AUTOMATE             PROTOTYPE         DEVELOP        RESPONSIBLE AI   39
+Disclose AI assistance for the target journal
+    01 QUESTION              02 SEARCH             03 LIT. REVIEW      04 DESIGN / ANALYSIS       05 MANUSCRIPT       06 SUBMISSION
+
+  AI application               What to document                 Possible location             Illustrative AI-use declaration
+  Language editing             Tool, purpose,                   Declaration or
+                               author review                    acknowledgment                “We used [tool and version] for
+                               Tool, search role,               Methods or                    language editing and organization. We
+  Literature assistance        source verification              declaration                   reviewed and revised its output and
+                               Model, procedure,                                              take responsibility for the manuscript’s
+  Data extraction              validation                       Methods                       accuracy, originality and integrity.”
+  Statistical analysis         Model, code, tests,
+  and coding                   reproducibility                  Methods
+  Manuscript critique          Tool, purpose,                   Declaration
+                               author revisions                 where required                             AI ̸= Author
+   Check current journal policy, disclosure placement, confidentiality and AI figure rules.
+Source: ICMJE, Use of AI by Authors • Elsevier, Generative AI Policies for Journals • Leopold et al. (2023).
+03 / RESEARCH
+     ASK                 INTEGRATE           RESEARCH            AUTOMATE            PROTOTYPE           DEVELOP         RESPONSIBLE AI   40
+          CHECKPOINT 4 OF 7
+
+
+4         AUTOMATE
+          Automatically perform multi-step tasks under controls.
+
+
+
+
+    ASK       INTEGRATE   RESEARCH   AUTOMATE   PROTOTYPE   DEVELOP   RESPONSIBLE AI
+AUTOMATE tools
+
+
+
+                Claude Cowork                          Hermes Agent
+
+
+04 / AUTOMATE
+    ASK           INTEGRATE   RESEARCH   AUTOMATE   PROTOTYPE   DEVELOP   RESPONSIBLE AI   42
+          CHECKPOINT 4 OF 7
+
+
+4         AUTOMATE
+          Automatically perform multi-step tasks under controls.
+
+
+
+
+    ASK       INTEGRATE   RESEARCH   AUTOMATE   PROTOTYPE   DEVELOP   RESPONSIBLE AI
+Automation changes who decides the next step
+   Chatbot                                           Fixed workflow                                 AI agent
+                                                           Input               Step 1                  Goal                Action
+    Human             AI          Answer
+                                                          Output               Step 2               Next action          Observation
+
+   Control: Human                                    Control: Predefined                            Control: Model
+   Sequence: Prompt–response                         Sequence: Fixed                                Sequence: Adaptive
+   Tools: Optional                                   Tools: Preconfigured                           Tools: Dynamic
+   Next step: Human                                  Next step: Program                             Next step: AI proposes
+   Paper summary                                     Monthly report                                 Daily research briefing
+
+   An agent selects actions toward a goal, within the controls we set.
+Source: Anthropic: Building effective agents; Yao et al.: ReAct (2023).
+04 / AUTOMATE
+     ASK                   INTEGRATE           RESEARCH             AUTOMATE            PROTOTYPE        DEVELOP              RESPONSIBLE AI   44
+An AI agent can plan, act, observe, and adapt
+           Web search                                                   Plan                            Documents / files
+                                                                      Divide task
+
+                                             Adapt                     Agent             Act            Complete
+     Human goal                                                       decision
+                                         Revise or retry                              Use tools         Result orhuman input
+    Task + boundaries                                                  loop
+                                                                      Observe
+           Apps / APIs                                            Check results                             Code execution
+Literature briefing:                Search → Read → Extract → Compare → Brief
+   The next action depends on what the agent observes.
+Source: Yao et al., ReAct (2023); Schick et al., Toolformer (2023).
+04 / AUTOMATE
+     ASK                   INTEGRATE            RESEARCH               AUTOMATE     PROTOTYPE     DEVELOP           RESPONSIBLE AI   45
+Different automation tools offer different degrees of control
+ Tool                           Capabilities                              Best used for         Control
+                                Natural language; files;                  Personal and          Set task scope and
+ Claude Cowork                  connected apps;                           professional          review outputs
+                                scheduled tasks                           automation
+ OpenAI                         Custom tools and logic;                   Specialist            Customizable;
+ Agents SDK                     approvals and tracing                     organizational        development
+                                                                          agents                expertise needed
+                                Predefined sequence;                      Stable, repeated      Predictable steps;
+ Fixed workflows                explicit rules                            tasks                 limited adaptation
+
+  Not every task needs an agent: choose the control that the task requires.
+Source: Anthropic: Claude Cowork product overview; OpenAI: Agents SDK.
+04 / AUTOMATE
+     ASK                INTEGRATE           RESEARCH           AUTOMATE          PROTOTYPE   DEVELOP         RESPONSIBLE AI   46
+AI agents can take over repetitive research
+and administrative tasks
+                                    01                                        02                                     03
+  Research monitoring                            Journal club                             Literature review
+  New papers                                     Read + compare papers                    Predefined study fields
+  Daily briefing                                 Evidence matrix + questions              Extraction table
+                                    04                                        05                                     06
+  Research administration                        Document management                      Academic updates
+  Protocol + journal rules                       Organize research                        Progress updates
+  Requirements checklist                         Files + summaries                        Draft report / presentation
+Proposed applications; outputs require human verification.
+  Begin with independently reviewable outputs.
+Source: Claude Cowork product guide; Frutuoso (2025), proposed methodology.
+04 / AUTOMATE
+     ASK                INTEGRATE           RESEARCH           AUTOMATE       PROTOTYPE       DEVELOP        RESPONSIBLE AI   47
+Wake up to a new orthopedic research briefing every morning
+    Schedule                Search                    Select           Summarize               Create video         Morning review
+
+My Daily Orthopedic Research Briefing
+                                                                          Today’s Orthopedic Research
+                                                                          in 3 Minutes
+06:00               Daily schedule
+                    Proposed workflow
+                                                                          Expected video: 2–3 minutes
+                                                                          Article link • Findings + limitations
+PubMed: recent studies; select and read.                                  Source-linked evidence summary
+Extract: question, methods, findings, limitations.                        Illustrative mock-up; not actual output
+Save a source-linked evidence summary.
+
+Requires a configured video tool. Cowork scheduling + Remotion rendering must be configured and tested separately.
+  Prepare the briefing automatically; review the original evidence each morning.
+Source: Cowork scheduled tasks; Remotion Claude Code plugin; PubMed.
+04 / AUTOMATE
+     ASK                INTEGRATE          RESEARCH            AUTOMATE          PROTOTYPE           DEVELOP          RESPONSIBLE AI   48
+Every AI-generated research finding should be traceable to its
+source
+ SYNTHETIC EXAMPLE: invented teaching data, not findings from a real paper
+
+   Briefing video                        Field                               Extracted value                       Source location
+                                         Study design                        RCT                                   Methods p. 2
+                                         Sample                              120                                   Table 1
+   Illustrative mock-up                  Primary outcome                     Functional outcome score              Methods p. 3
+                                         Follow-up                           12 months                             Results p. 4
+   Original source                       Complications                       Not reported                          Requires review
+            Check the actual           Reviewer checklist
+            passage                       Original passage supports claim                      Numbers and denominators
+                                          Limitations retained                                 Missing data never invented
+   A polished video may still be inaccurate: verify every finding against its source.
+Source: Konet et al. (2024); Vivekanantha et al. (2026). Table and visuals are synthetic teaching examples.
+04 / AUTOMATE
+     ASK                  INTEGRATE           RESEARCH            AUTOMATE            PROTOTYPE               DEVELOP        RESPONSIBLE AI   49
+AI can assist individual research tasks,
+but autonomous review remains unproven
+  Data extraction                      Data extraction                      Full-text screening         Note classification
+  96.3%                                315/384                              93.3–100%                   0.624
+  vs 68.8%                             Fields where                         GPT-5 sensitivity           Best macro-F1
+  Claude 2 PDF vs                      both were correct                    across 3 topics             against one expert
+  GPT-4 + plugin                       Vivekanantha (2026)                  Vivekanantha (2026)         Williamson (2026)
+  Konet (2024)                         8 pediatric revision-ACL             Orthopedic studies          800 operative notes
+  10 articles                          papers; 48 fields each               Third reviewer; humans      74 procedure classes
+  Different ingestion paths            GPT-5.2 + Gemini 3 Pro               retained
+
+Different datasets, models and methods; component tasks only. No improved patient outcome demonstrated.
+   Task-level results do not validate an autonomous end-to-end review.
+Source: Konet (2024); Vivekanantha: extraction (2026); screening (2026); Williamson (2026).
+04 / AUTOMATE
+     ASK                  INTEGRATE            RESEARCH             AUTOMATE            PROTOTYPE    DEVELOP         RESPONSIBLE AI   50
+Human oversight must be an explicit decision point
+Human-in-the-loop (HITL): humans review, approve, correct, or reject selected actions or outputs.
+
+  Content review                                                        Action approval
+  Check findings, citations, interpretation,                            Should this action happen?
+  and uncertainty against original sources.                             Gate files, messages, publication.
+
+  AI                   Prepares output / action
+                                                                                                  Approve
+  Human                                                              Reviews evidence             Revise / Reject
+Daily research video: prepare automatically → clinician verifies content → separate approval to share.
+  Define who reviews what, when approval is required, and how an action is stopped.
+Source: Gaube et al. (2021); OpenAI Agents SDK: Human-in-the-loop.
+04 / AUTOMATE
+       ASK               INTEGRATE          RESEARCH            AUTOMATE       PROTOTYPE       DEVELOP        RESPONSIBLE AI   51
+An agent harness controls how an AI agent operates
+                  HARNESS                                    The harness supplies and controls:
+                     Agent                                   Tools                    Files, web, apps and APIs
+                                                             Context + state          Retain task context and progress
+                      LLM                                    Execution                Provide an environment for actions
+                                                             Permissions              Limit access and actions
+                  Decision loop
+                                                             Control mechanisms       Approvals, retries, limits and stop
+                                                             Observability            Log actions, errors and traces
+    Resources: files / web / apps / APIs
+   Model: reasoning             Agent: goal pursuit Harness: environment and controls
+Source: Anthropic: Building effective agents; OpenAI: Agents SDK; SDK tracing.
+04 / AUTOMATE
+     ASK                  INTEGRATE            RESEARCH            AUTOMATE      PROTOTYPE      DEVELOP       RESPONSIBLE AI   52
+Governance determines what an AI agent is allowed to do
+Policies, responsibilities, decision processes and oversight
+Governance decides the rules                                                           Harness enforces the rules
+  Purpose: Orthopedic research briefings                                                  Permission policy
+  Authority: Designated institutional owner                                               Technical access restrictions
+  Data: Public research papers only                                                       Accountability requirements
+  Accountability: Reviewing clinician                                                     Action logs + review records
+  Validation: Source accuracy + completeness                      Who approves, and when
+  Monitoring: Periodic review + incident reporting                Approval mechanism
+          AI agent: prepares the briefing within these boundaries; sharing requires approval
+  Governance defines the rules; the harness implements and enforces them.
+Source: NIST AI Risk Management Framework (2023); WHO, Ethics and governance of AI for health (2021).
+04 / AUTOMATE
+     ASK                 INTEGRATE          RESEARCH            AUTOMATE           PROTOTYPE            DEVELOP   RESPONSIBLE AI   53
+Start with the simplest automation that solves the problem
+                 What does the task require?                                  Before adopting an agent
+                                                                               1   Bound the task
+     Answer or                   Known                 Changing info +
+       draft                    sequence                tool selection         2   Grant the least access
+                                                                               3   Define the deliverable
+      Chatbot                    Fixed                     AI agent
+                                workflow                                       4   Test quality and failure
+                                                                               5   Assign human review
+First: daily briefing before consequential tasks.                                  and accountability
+        Start small                               Test                        Review                Expand carefully
+   Choose the simplest effective approach; expand only after testing and human review.
+Source: Anthropic: Building effective agents; NIST: AI RMF Playbook.
+04 / AUTOMATE
+     ASK                  INTEGRATE           RESEARCH             AUTOMATE    PROTOTYPE     DEVELOP       RESPONSIBLE AI   54
+          CHECKPOINT 5 OF 7
+
+
+5         PROTOTYPE
+          Test new ideas using a coding agent.
+
+
+
+
+    ASK       INTEGRATE   RESEARCH   AUTOMATE   PROTOTYPE   DEVELOP   RESPONSIBLE AI
+PROTOTYPE tools
+
+                  Claude Code                             Google Colab
+
+
+
+                 Google AI Studio                                Lovable
+
+05 / PROTOTYPE
+    ASK            INTEGRATE   RESEARCH   AUTOMATE   PROTOTYPE      DEVELOP   RESPONSIBLE AI   56
+A prototype makes assumptions testable
+CLAUDE CODE / COLAB / AI STUDIO / LOVABLE
+
+             Describe                                                        Test
+            intended                          Generate                  independently                  Refine
+            behavior
+
+       Follow-up form or preoperative checklist.
+       PROM check, resident quiz or dashboard.                                 TEST ORACLE
+                                                                               Independent result
+                                                                               Clinicians specify normal and
+                                                                               failure behavior.
+Source: Anthropic (n.d.) • Murugiah Souppaya et al. (2022)
+05 / PROTOTYPE
+     ASK                 INTEGRATE           RESEARCH        AUTOMATE        PROTOTYPE       DEVELOP        RESPONSIBLE AI   57
+Choose a prototype surface and inspect its
+output
+Tool                                        Reviewable output and check
+Claude Code                                 Local function and tests; inspect diff and command logs
+Google Colab                                Cells and calculation trace; compare independent values
+Google AI Studio                            Form preview and project; inspect code and services
+Lovable                                     App preview and history; inspect errors, access and publishing
+
+Source: Anthropic (n.d.) • Google (n.d.) • Ammaar Reshi et al. (2026) • Lovable (n.d.)
+
+
+05 / PROTOTYPE
+     ASK                  INTEGRATE           RESEARCH             AUTOMATE              PROTOTYPE   DEVELOP   RESPONSIBLE AI   58
+Pick a narrow orthopedic prototype candidate
+Candidate menu                                                  Boundary to specify
+Clinical / PROM calculator; sepsis screen   Exact validated rule, version, units and interpreta-
+                                            tion
+Preoperative checklist; guideline / SOP as- Approved content, escalation and no invented
+sistant                                     rules
+Rehab countdown; scheduler                  Clinician-authored interval; no automatic booking
+Resident quiz; journal-club helper          Original sources and human teaching review
+CRF / research dashboard                    Variables, denominators, provenance and permis-
+                                            sions
+Source: FDA (2023) • AAOS (n.d.) • Murugiah Souppaya et al. (2022)
+
+05 / PROTOTYPE
+     ASK                 INTEGRATE           RESEARCH           AUTOMATE     PROTOTYPE   DEVELOP   RESPONSIBLE AI   59
+A correct formula can be the wrong clinical
+tool
+Fixture                     Expected
+                                                                               INTENDED USE
+PF 4a v2.0                  Exact manual
+Raw score 10                T-score 34.4; SE 2.3                               Separate checks
+Missing item                Rule or no score                                   Instrument, version, permission
+                                                                               Interpreter and action
+
+
+    Key Takeaway Instrument validity does not validate the app.
+Source: HealthMeasures (2023) • Stephen Lyman et al. (2016) • IMDRF (2017)
+05 / PROTOTYPE
+     ASK                INTEGRATE           RESEARCH           AUTOMATE      PROTOTYPE    DEVELOP       RESPONSIBLE AI   60
+Specify independent acceptance cases
+Case                                                Expected evidence
+Normal / boundary                                   Known value and limits
+Missing / invalid                                   Explicit no-result or review state
+Formula / units / version                           Independent arithmetic and source rule
+Security / usability                                Access denied; result understood
+Errors / recovery                                   Visible failure; no silent action
+
+    Key Takeaway Synthetic date test: 1 Nov + 14 calendar days = 15 Nov; no booking.
+Source: Murugiah Souppaya et al. (2022) • FDA (2023) • IMDRF (2017)
+
+05 / PROTOTYPE
+     ASK                 INTEGRATE          RESEARCH            AUTOMATE   PROTOTYPE   DEVELOP   RESPONSIBLE AI   61
+Clinical use needs a new handoff decision
+           Synthetic                        Verified                        Usability and                Clinical /
+           prototype                    implementation                     security review             institutional
+                                                                                                         decision
+
+
+    Key Takeaway A preview, published demo or arithmetic pass does not authorize clinical
+    use.
+
+Source: FDA (2023) • IMDRF (2017) • Murugiah Souppaya et al. (2022)
+
+
+05 / PROTOTYPE
+     ASK                 INTEGRATE          RESEARCH            AUTOMATE         PROTOTYPE   DEVELOP           RESPONSIBLE AI   62
+Hand over evidence, ownership and known
+failures
+Handoff owner                                       Artifact or decision
+Clinician / domain owner                            Intended use, source/version, data flow and clinical limits
+Engineer / IT                                       Code version, tests, security and deployment boundary
+Clinical / institutional reviewer                   Usability and clinical evidence; explicit go/no-go
+Maintenance owner                                   Known failures, monitoring, updates and recovery
+
+    Key Takeaway A running demo becomes a candidate for review, not a clinical release.
+Source: FDA (2023) • Murugiah Souppaya et al. (2022) • IMDRF (2017)
+05 / PROTOTYPE
+     ASK                 INTEGRATE          RESEARCH            AUTOMATE   PROTOTYPE     DEVELOP       RESPONSIBLE AI   63
+          CHECKPOINT 6 OF 7
+
+
+6         DEVELOP
+          Build a model to support a specific clinical decision.
+
+
+
+
+    ASK       INTEGRATE   RESEARCH   AUTOMATE   PROTOTYPE   DEVELOP   RESPONSIBLE AI
+DEVELOP tools
+
+                                           Medical SAM 2                        MedSAM3
+               MedGemma
+
+
+                                                  SKELEX                        MedSigLIP
+
+ Gemma / ThaiLLM family marks; other models use exact text names.
+06 / DEVELOP
+    ASK             INTEGRATE       RESEARCH        AUTOMATE        PROTOTYPE   DEVELOP   RESPONSIBLE AI   65
+Begin with the clinical decision
+             Patient                            User and                   Output           Comparator and
+           and setting                        decision time              and action           failure path
+
+
+
+     Key Takeaway Freeze intended use before choosing a model or interpreting a metric.
+
+Source: Tejani et al. (2024) • IMDRF (2025)
+
+
+06 / DEVELOP
+     ASK                  INTEGRATE            RESEARCH       AUTOMATE      PROTOTYPE   DEVELOP     RESPONSIBLE AI   66
+Define the clinical task before choosing AI
+Clinical task menu                                                 Output to define
+Fracture detection / OA grading             Target finding or grade and decision threshold
+Segmentation / landmarks / alignment        Mask overlap; landmark / degree error; no-output
+                                            rate
+Implant identification / preoperative plan- Catalog coverage; exact planning output and clini-
+ning                                        cal check
+Gait / posture / range of motion            Movement, measurement unit and reference
+Monitoring / rehabilitation                 Who acts on change and what outcome is evalu-
+                                            ated
+Source: Tejani et al. (2024) • IMDRF (2025) • Koul et al. (2025)
+
+06 / DEVELOP
+      ASK                 INTEGRATE            RESEARCH             AUTOMATE    PROTOTYPE   DEVELOP   RESPONSIBLE AI   67
+Measurement agreement is not rehabilitation
+benefit
+                                                                               Reference                 Clinical
+       Sensor / video                     Motion estimate                      agreement                outcome
+
+
+        Specify device, movement, reference and no-output cases.
+        Angle agreement does not demonstrate better rehabilitation.
+Source: Kayaalp et al. (2019) • Koul et al. (2025) • Mehta et al. (2020)
+
+06 / DEVELOP
+     ASK                  INTEGRATE            RESEARCH             AUTOMATE      PROTOTYPE   DEVELOP         RESPONSIBLE AI   68
+Keep related images in one patient partition
+            Patient                                                  One partition            Locked
+            and all                       Examinations                                        test or
+           episodes                        and views                  per patient
+                                                                                           external site
+                       Threshold tuning stays outside the final test
+
+COVERAGE: VIEWS, SITES / DEVICES, AGE, SEVERITY AND IMPLANTS
+
+
+     Key Takeaway Retain the label protocol, exclusions, no-output cases and coverage record.
+Source: Tejani et al. (2024) • Bradshaw et al. (2023)
+06 / DEVELOP
+     ASK                  INTEGRATE            RESEARCH   AUTOMATE        PROTOTYPE   DEVELOP     RESPONSIBLE AI   69
+Show the errors behind aggregate accuracy
+1,000 SYNTHETIC EXAMINATIONS — ARITHMETIC, NOT A DETECTOR STUDY
+Fixed sensitivity / specificity: 90% / 90%           10% prevalence         50% prevalence
+True positive / false negative                       90 / 10                450 / 50
+False positive / true negative                       90 / 810               50 / 450
+Positive predictive value                            50%                    90%
+
+     Key Takeaway Use the local prevalence, threshold, full error table and uncertainty.
+
+Source: Sounderajah et al. (2025)
+
+
+06 / DEVELOP
+     ASK                 INTEGRATE   RESEARCH   AUTOMATE        PROTOTYPE   DEVELOP    RESPONSIBLE AI   70
+Match the evaluation to the task
+Dimension                                      Retain in the evaluation
+Detection                                      Sensitivity, specificity, PPV, NPV; error counts
+Probability / subgroups                        Calibration, subgroup errors and uncertainty
+Failures                                       No-output, rejected inputs and missed cases
+Transport                                      External validation, shift and monitoring
+Workflow                                       Comparator, corrections, workload and decisions
+
+     Key Takeaway AUC or aggregate accuracy alone cannot establish clinical value.
+Source: Sounderajah et al. (2025) • Collins et al. (2024) • IMDRF (2025)
+
+06 / DEVELOP
+     ASK                  INTEGRATE           RESEARCH             AUTOMATE   PROTOTYPE   DEVELOP   RESPONSIBLE AI   71
+Evaluate clinicians using the AI
+Study / endpoint                                    Result                                 Limit
+Anderson: 24 clinicians; 175 cases AUC 0.90 → 0.94 with AI                           Reader performance; not pa-
+                                                                                     tient benefit
+Prucker: two-reader study                           Faster reads; no significant AUC No patient outcomes tested
+                                                    change
+
+     Key Takeaway Compare model alone, human alone and human+AI; retain errors, workload
+     and harms.
+Source: Anderson et al. (2023) • Prucker et al. (2026) • Vasey et al. (2022)
+
+06 / DEVELOP
+     ASK                  INTEGRATE            RESEARCH            AUTOMATE    PROTOTYPE           DEVELOP   RESPONSIBLE AI   72
+Identify medical models by exact provenance
+Exact model / project                          Source function                                       Orthopedic limit
+MedGemma 1.5 4B                                Image/text → text developer                           Adapt and validate
+                                               model                                                 independently
+MedSAM2 / Medical SAM 2                        Distinct segmentation projects                        Do not merge names or results
+MedSAM3                                        Text-promptable segmentation                          Release / clinical status
+                                               preprint                                              unverified
+ThaiLLM medical strand                         Thai medical-language initiative                      “Medical ThaiLLM” is
+                                                                                                     version-ambiguous
+SKELEX                                         MSK X-ray MAE; anomaly maps                           Fine-tune and test locally
+MedSigLIP                                      Image/text embeddings for                             Validate orthopedic task/site
+                                               retrieval
+Source: Google (2026) • Ma et al. (2025) • Zhu et al. (2024) • Liu et al. (2025) • Big Data Institute (2026) • SKELEX repository • Google: MedSigLIP
+
+06 / DEVELOP
+      ASK                 INTEGRATE            RESEARCH             AUTOMATE             PROTOTYPE             DEVELOP             RESPONSIBLE AI      73
+Keep later information out of model inputs
+Candidate input                                        Check before combining
+X-ray / CT / MRI                                       View, sequence and acquisition time
+Notes / labs                                           Available at the intended decision?
+PROMs / gait / video                                   Instrument, task, time and missingness
+Wearables / monitoring                                 Device, sampling period and reference
+
+     Key Takeaway Freeze decision time: later PROMs or readmission cannot become predictor
+     inputs.
+Source: Badgeley et al. (2019) • Tejani et al. (2024) • IMDRF (2025)
+
+06 / DEVELOP
+     ASK                  INTEGRATE            RESEARCH            AUTOMATE   PROTOTYPE    DEVELOP   RESPONSIBLE AI   74
+The surgeon defines the problem and
+reference
+Surgeon’s role                                           Decision to document
+Clinical problem                                         Intended use, user and meaningful action
+Annotations / ground truth                               Label rules, disagreement and adjudication
+Clinical evaluation                                      Consequential errors and human workflow
+Build / evaluate existing / defer                        Choose from the problem, data and evidence
+
+     Key Takeaway Work with methodologists and engineers; a reference is not infallible truth.
+Source: Tejani et al. (2024) • IMDRF (2025)
+06 / DEVELOP
+     ASK                  INTEGRATE           RESEARCH        AUTOMATE     PROTOTYPE    DEVELOP       RESPONSIBLE AI   75
+Siriraj AIR: a non-orthopedic service comparison
+
+            Radiology                         Train /                                                      Permission-
+           AI program                     validate / test                     Cloud service                controlled
+                                                                                                             access
+
+       Siriraj AIR: chest radiographs and brain CT.
+       Non-orthopedic comparison: a model becomes an institutional service.
+Source: Faculty of Medicine Siriraj Hospital, Mahidol University; accessed 13 Nov 2026
+
+
+06 / DEVELOP
+     ASK                 INTEGRATE           RESEARCH            AUTOMATE            PROTOTYPE   DEVELOP          RESPONSIBLE AI   76
+          CHECKPOINT 7 OF 7
+
+
+7         RESPONSIBLE AI
+          Own the decision, its evidence and the release record.
+
+
+
+
+    ASK       INTEGRATE   RESEARCH   AUTOMATE   PROTOTYPE   DEVELOP   RESPONSIBLE AI
+Review privacy before data reaches the tool
+                                         Identifiers and                       Access,
+           Purpose and                                                     retention and                    Transfer decision
+            data class                      recipients                      permissions
+
+
+    Key Takeaway Use genuinely synthetic teaching cases; map the real data flow before trans-
+    fer.
+
+Source: Government of Thailand (2019) • DICOM Standards Committee (2026) • Simson Garfinkel et al. (2023)
+
+
+07 / RESPONSIBLE AI
+     ASK                INTEGRATE           RESEARCH           AUTOMATE           PROTOTYPE          DEVELOP          RESPONSIBLE AI   78
+Inspect identifiers and minimize the input
+Identifier or input                                          Check / alternative
+HN / AN / national ID / birth date                           Direct identifiers and necessity
+Notes / images / metadata                                    Context, overlays, DICOM and indirect identifiers
+Demonstration                                                Genuinely synthetic case
+Lower-data task                                              Assessed anonymous summary, variables, protocol
+                                                             or aggregate
+
+    Key Takeaway Removing a name does not establish anonymity or permission.
+Source: Government of Thailand (2019) • DICOM Standards Committee (2026) • Simson Garfinkel et al. (2023)
+
+07 / RESPONSIBLE AI
+     ASK                INTEGRATE           RESEARCH           AUTOMATE           PROTOTYPE          DEVELOP   RESPONSIBLE AI   79
+Verify the exact claim against the original
+            Classify                       Open original                 Match               Keep, qualify
+           the claim                         source                    population             or remove
+                                                                      and outcome
+
+       Check wording and recommendation
+       strength.                                                            INDEPENDENT CHECK
+       Record uncertainty and source location.                              Review evidence
+                                                                            The same model checking itself is
+                                                                            not independent source review.
+Source: ICMJE (2026) • David McCavitt et al. (2026)
+07 / RESPONSIBLE AI
+     ASK                  INTEGRATE           RESEARCH     AUTOMATE       PROTOTYPE    DEVELOP       RESPONSIBLE AI   80
+Give the reviewer authority to reject or stop
+
+           Independent                        Compare                       Verify evidence              Decide /
+            initial view                      AI advice                                                reject / stop
+
+
+
+     Key Takeaway Name who can correct, override, halt and escalate the action.
+
+Source: Susanne Gaube et al. (2021) • Sarah Jabbour et al. (2023) • Ethan Goh et al. (2024)
+
+
+07 / RESPONSIBLE AI
+     ASK                 INTEGRATE           RESEARCH            AUTOMATE            PROTOTYPE   DEVELOP       RESPONSIBLE AI   81
+Keep clinical and institutional approvals
+distinct
+Decision                                      Accountable responsibility
+Clinical care                                 Clinician owns patient decision and explanation
+Research protocol                             Investigators and ethics process have separate duties
+Manuscript / disclosure                       Human authors resolve claims and report AI use
+Data transfer / deployment                    Institution defines permissions, validation and release
+
+    Key Takeaway Ethics, model performance and data permissions need separate decisions.
+Source: World Medical Association (2024) • ICMJE (2026) • Government of Thailand (2019)
+07 / RESPONSIBLE AI
+     ASK                 INTEGRATE          RESEARCH            AUTOMATE           PROTOTYPE   DEVELOP   RESPONSIBLE AI   82
+Check law, ethics and operating permission
+Layer                                              Question for the actual data flow
+Thai PDPA / subordinate rules                      Purpose, authority, controller, recipient and duties
+Research ethics                                    Protocol, consent and ethics review?
+Hospital policy                                    Approved account, roles, flow and release owner?
+Vendor terms                                       Processing, retention, access, training and transfers?
+
+    Key Takeaway Technical performance does not replace required authorization.
+
+Source: Government of Thailand (2019) • World Medical Association (2024) • Thailand (2023)
+
+07 / RESPONSIBLE AI
+     ASK                 INTEGRATE          RESEARCH            AUTOMATE           PROTOTYPE   DEVELOP      RESPONSIBLE AI   83
+Strengthen five checks as consequences rise
+       Privacy: permitted input and data flow?                  Oversight: who can approve or
+       Evidence: original source or validation?                 stop?
+       Verification: independent error check?                   Accountability: who owns the
+                                                                record?
+    Key Takeaway At every level: require evidence, a check and a named release decision.
+
+Source: NIST (2023) • WHO (2023)
+
+
+07 / RESPONSIBLE AI
+     ASK                INTEGRATE   RESEARCH   AUTOMATE   PROTOTYPE    DEVELOP      RESPONSIBLE AI   84
+Key Takeaways
+       State the task and the artifact you need.
+       Choose the capability the task requires.
+       Name the evidence, independent check and reviewer.
+       Keep a draft or defer when evidence or authority is missing.
+
+    Key Takeaway What am I trying to do?
+
+Source: NIST (2023) • WHO (2023)
+
+
+07 / RESPONSIBLE AI
+     ASK                INTEGRATE   RESEARCH   AUTOMATE   PROTOTYPE   DEVELOP   RESPONSIBLE AI   85
+

@@ -1,0 +1,24 @@
+{
+  "report": "/Users/imtk/Desktop/AI in Orthopedics/06-develop/report/main.tex",
+  "report_pdf": "/Users/imtk/Desktop/AI in Orthopedics/06-develop/report/main.pdf",
+  "guide": "/Users/imtk/Desktop/AI in Orthopedics/slide-guideline-latex/main.tex",
+  "baseline": "/Users/imtk/Desktop/AI in Orthopedics/slides/main.tex",
+  "output": "/Users/imtk/Desktop/AI in Orthopedics/slides/main-ch6.tex",
+  "replacement_original_pages": [
+    65,
+    75
+  ],
+  "new_design_count": 22,
+  "new_page_range": [
+    65,
+    86
+  ],
+  "outline_status": "User supplied design; authorized for implementation",
+  "checks": [
+    "XeLaTeX compile",
+    "official build_check.py",
+    "high-effort independent content and style review",
+    "original hashes",
+    "unchanged page raster comparison"
+  ]
+}

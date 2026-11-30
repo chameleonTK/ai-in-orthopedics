@@ -1,0 +1,2 @@
+\beamer@sectionintoc {1}{06 / DEVELOP}{1}{0}{1}
+\beamer@sectionintoc {2}{06 / DEVELOP}{1}{0}{2}

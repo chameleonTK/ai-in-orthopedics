@@ -897,6 +897,11 @@ INPUT ./assets/logos/reviewer-slide.png
 INPUT ./assets/figures/research/reviewer-public-interface.png
 INPUT ./assets/figures/research/reviewer-public-interface.png
 INPUT ./assets/figures/research/reviewer-public-interface.png
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/rm-lmr8.tfm
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/lmmi8.tfm
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/lm/lmsy8.tfm
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT ./assets/figures/research/page-39.tex
 INPUT ./assets/figures/research/page-39.tex
 INPUT assets/figures/research/page-39.tex

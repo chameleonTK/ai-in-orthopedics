@@ -1,0 +1,29 @@
+\begin{frame}{\fontsize{16}{18}\selectfont Detecting a fracture is not the same as understanding its anatomy}
+\begin{tikzpicture}[research canvas]
+\node[anchor=west,research small] at (10,64.5) {External evaluation: 188 patients from two trauma centres. Images below are manual references, not AI predictions.};
+
+\foreach \x in {10,57.5,105}{\draw[research card] (\x,27.5) rectangle (\x+45,61);}
+\node[research heading] at (32.5,58) {Fracture detection};
+\node[research heading] at (80,58) {Bone segmentation};
+\node[research heading] at (127.5,58) {Fracture segmentation};
+
+\node at (32.5,45.5) {\includegraphics[height=21.5mm,trim=400bp 140bp 866bp 650bp,clip]{assets/figures/develop-ch6/wrist-figure1.jpg}};
+\node at (80,45.5) {\includegraphics[height=21.5mm,trim=1252bp 610bp 3bp 170bp,clip]{assets/figures/develop-ch6/wrist-figure1.jpg}};
+\node at (127.5,45.5) {\includegraphics[height=21.5mm,trim=1204bp 120bp 3bp 640bp,clip]{assets/figures/develop-ch6/wrist-figure1.jpg}};
+
+\node[research small,font=\fontsize{6.5}{7.5}\selectfont] at (32.5,33.5) {Unannotated reference radiograph};
+\node[research small,font=\fontsize{6.5}{7.5}\selectfont] at (80,33.5) {Manual radius / ulna masks};
+\node[research small,font=\fontsize{6.5}{7.5}\selectfont] at (127.5,33.5) {Manual fracture ROI in yellow};
+\node[research text,font=\fontsize{10}{11.5}\selectfont\bfseries] at (32.5,30.9) {AUC 0.88};
+\node[research small,font=\fontsize{7}{8}\selectfont] at (32.5,28.7) {Sensitivity 82\%\quad Specificity 89\%};
+\node[research text,font=\fontsize{9}{10.5}\selectfont\bfseries] at (80,30.9) {Radius $\approx$92\%\quad Ulna $\approx$89\%};
+\node[research small,font=\fontsize{7}{8}\selectfont] at (80,28.7) {Segmentation AP50};
+\node[text=researchred,font=\fontsize{10}{11.5}\selectfont\bfseries] at (127.5,30.9) {$\approx$25\% AP50};
+\node[research small,font=\fontsize{7}{8}\selectfont] at (127.5,28.7) {Fracture polygon segmentation};
+
+\node[research small,anchor=west,font=\fontsize{7}{8}\selectfont] at (10,25) {AP50 uses 50\% overlap, not pixel accuracy. Subtle, nondisplaced intra-articular fractures remained challenging.};
+\researchtakeaway{An AI model may identify an abnormality without accurately representing its anatomy.}
+\researchsources{\href{https://doi.org/10.1007/s00068-024-02731-4}{Oude Nijhuis et al. (2025), Fig. 1 (cropped)}; \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\end{tikzpicture}
+\note{A model may correctly identify that a fracture exists while struggling to delineate its precise boundary. Oude Nijhuis and colleagues evaluated their wrist-fracture model externally in 188 patients from two trauma centres. Detection AUC was 0.88, sensitivity 82 percent, and specificity 89 percent. The separate segmentation endpoints tell a different story: AP50 was approximately 92 for the radius and 89 for the ulna, but only 25 for the fracture polygon. AP50 evaluates average precision at a 50 percent overlap criterion; it is not the percentage of correctly classified pixels. Subtle, nondisplaced intra-articular fractures remained difficult. The three crops come from Figure 1 of the original article. The first is an unannotated fracture reference radiograph, the second shows manual bone masks, and the third includes a manual fracture region of interest in yellow, with its rectangle and polygon. These are human reference annotations, not model predictions or examples of a particular model success or failure. The study metrics are aggregate results and are not assigned to these individual images. This distinction matters when considering measurements or surgical planning: detecting a fracture does not establish that the anatomy has been segmented accurately enough for a downstream task. Figure credit: Oude Nijhuis et al., An Open Source Convolutional Neural Network to Detect and Localize Distal Radius Fractures on Plain Radiographs, European Journal of Trauma and Emergency Surgery (2025), DOI 10.1007/s00068-024-02731-4, Figure 1, licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/. Images cropped from the original; no model output is added.}
+\end{frame}

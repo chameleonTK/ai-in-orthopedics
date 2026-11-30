@@ -1,0 +1,42 @@
+\begin{frame}{\fontsize{16}{18}\selectfont Build a connected research workflow with AI}
+\begin{tikzpicture}[research canvas]
+\node[anchor=west,research heading] at (10,67) {Knee Arthroplasty Research Platform};
+\node[anchor=east,research small,text=slwarn] at (150,67) {Illustrative UI \textbullet\ synthetic data};
+
+\foreach \x/\label in {10/{01 Capture},46/{02 Validate},82/{03 Analyze},118/{04 Visualize}}{
+  \draw[research card,fill=white] (\x,40) rectangle (\x+32,62);
+  \fill[slprimary!9] (\x,56) rectangle (\x+32,62);
+  \node[anchor=west,research heading] at (\x+2,59) {\label};
+}
+\foreach \x in {42,78,114}{
+  \draw[research arrow] (\x+0.5,51)--(\x+3.5,51);
+}
+
+\node[anchor=west,research text] at (12,53) {CRF: flexion (\(^{\circ}\))};
+\node[anchor=west,research text] at (12,49) {A01 \quad 100};
+\node[anchor=west,research text] at (12,45) {A02 \quad 110};
+\node[anchor=west,research text] at (12,41.5) {A03 \quad missing};
+
+\node[anchor=west,research text] at (48,53) {Required / allowed};
+\node[anchor=west,research text] at (48,49) {Units / visit dates};
+\node[anchor=west,research text] at (48,45) {3 eligible rows};
+\node[anchor=west,research text,text=slwarn] at (48,41.5) {1 missing value};
+
+\node[anchor=west,research text] at (84,53) {Recorded: 2 of 3};
+\node[anchor=west,research text] at (84,49) {Mean: 105\(^{\circ}\)};
+\node[anchor=west,research text] at (84,45) {Missing excluded};
+\node[anchor=west,research text] at (84,41.5) {Rule / code version};
+
+\node[anchor=west,research text] at (120,53) {Flexion recorded: 2/3};
+\fill[slprimary!12] (120,47.5) rectangle (148,49.5);
+\fill[slprimary] (120,47.5) rectangle (138.67,49.5);
+\node[anchor=west,research text] at (120,44.5) {Mean flexion: 105\(^{\circ}\)};
+\node[anchor=west,research small] at (120,41) {Source: A01--A03};
+
+\node[anchor=west,research text,text width=140mm] at (10,34.5) {Trace every displayed result back to the original CRF and its transformations.};
+\node[anchor=west,research text,text width=140mm] at (10,28) {Predefine variables, units, inclusion / exclusion criteria, and reproducible calculations.};
+\researchtakeaway{Preserve the definitions, denominators, and missing-data rules that give results meaning.}
+\researchsources{\href{https://doi.org/10.1016/j.jbi.2008.08.010}{Harris et al., REDCap (2009)}; \href{https://www.cdisc.org/standards/foundational/cdash/cdash-2-1}{CDISC CDASH}; \href{https://www.cdisc.org/standards/data-exchange/odm-xml/odm-v2-0}{CDISC ODM v2.0}.}
+\end{tikzpicture}
+\note{AI-assisted coding can help research teams prototype customized data collection systems and dashboards. These four connected interfaces illustrate a proposed Knee Arthroplasty Research Platform; they are editable teaching mock-ups, not screenshots of a built, tested, or deployed application. Every identifier and number shown is synthetic. The example uses one predefined visit and knee flexion in degrees, with a single measurement definition across collection, analysis, and display. A01 has 100 degrees, A02 has 110 degrees, and A03 has a missing value. All three rows are assumed eligible solely for this arithmetic illustration, after applying the study's prespecified inclusion and exclusion criteria. The recorded-measurement denominator is therefore 2 of 3 eligible records; this is not proof that all follow-up activities are complete. The mean is (100 + 110) / 2 = 105 degrees, with the missing value excluded rather than replaced by zero. A production research plan must state its missing-data method in advance and preserve the original value, any correction, the reason, and the transformation history. Validation should flag required fields, allowed values, units, and visit-date inconsistencies for review; the mock-up does not claim these checks were run. Retain the CRF data dictionary, source record links, validation decisions, and analysis rule or code version so another researcher can reproduce the dashboard. A larger dashboard could show study progress, follow-up completion, and outcome trends, with explicit denominators at each visit; three illustrative rows do not support a clinical outcome trend. REDCap describes metadata-driven research data capture; CDASH supports consistent variable definitions and acquisition metadata, and ODM includes study data, metadata, and audit information. Citing these sources does not claim that this mock-up implements their standards or has been validated.}
+\end{frame}

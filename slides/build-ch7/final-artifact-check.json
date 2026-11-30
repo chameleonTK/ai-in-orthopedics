@@ -1,0 +1,45 @@
+{
+  "pages": 96,
+  "new_pages": [
+    76,
+    95
+  ],
+  "source_baseline_frames": 83,
+  "original_pdf_pages": 84,
+  "new_page_link_counts": {
+    "76": 0,
+    "77": 3,
+    "78": 4,
+    "79": 4,
+    "80": 4,
+    "81": 4,
+    "82": 4,
+    "83": 3,
+    "84": 4,
+    "85": 4,
+    "86": 4,
+    "87": 4,
+    "88": 3,
+    "89": 3,
+    "90": 3,
+    "91": 7,
+    "92": 3,
+    "93": 3,
+    "94": 3,
+    "95": 1
+  },
+  "text_out_of_page": [],
+  "pdf_sha256": "0a004370fe6c75e3fd5e8430a9fc08e881948ed19b40881fbbdd6aa38ebe8e5a",
+  "source_matches_validated_copy": true,
+  "original_file_hash_matches": {
+    "slides/main.tex": true,
+    "slides/main.pdf": true,
+    "slides/main-ch5.tex": true,
+    "slides/main-ch5.pdf": true,
+    "slides/main-ch6.tex": false,
+    "slides/presentation-overleaf.zip": true
+  },
+  "independent_changes_left_untouched": [
+    "slides/main-ch6.tex"
+  ]
+}

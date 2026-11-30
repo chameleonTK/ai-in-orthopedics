@@ -1,0 +1,32 @@
+\begingroup
+\setbeamerfont{frametitle}{size=\fontsize{16}{18}\selectfont}
+\begin{frame}{Responsible AI is a safety framework across all six levels}
+\begin{tikzpicture}[research canvas]
+% Editable staircase reuses the original six ascending steps and palette.
+\foreach \x/\h/\shade/\ink/\num/\lab in {10/17/7/slink/01/ASK,20.2/19/13/slink/02/INTEGRATE,30.4/21/23/slink/03/RESEARCH,40.6/23/38/slink/04/AUTOMATE,50.8/25/65/slaccent/05/PROTOTYPE,61/27/100/white/06/DEVELOP} {
+\fill[slprimary!\shade,rounded corners=1mm] (\x,38) rectangle (\x+9.3,38+\h);
+\node[text=\ink,font=\fontsize{7.5}{9}\selectfont\bfseries,rotate=90] at (\x+4.65,49.5) {\lab};
+\node[text=\ink,font=\fontsize{7.5}{9}\selectfont\bfseries] at (\x+4.65,40) {\num};}
+\foreach \y/\col in {31/slprimary,32.2/slnote,33.4/sltake,34.6/slwarn,35.8/researchred} {
+\draw[\col,line width=.7pt] (10,\y)--(70.3,\y);}
+\node[research heading,anchor=north west,text width=61mm] at (10,69) {SIX LEVELS, FIVE CONTINUOUS CHECKS};
+\node[research small,anchor=north west,text width=61mm] at (10,29) {Apply to every tool, model and level of technical complexity.};
+\fill[slprimary!4] (75,59.6) rectangle (151,67.0);
+\node[research heading,anchor=north west,text width=27mm] at (76,66.0) {Privacy};
+\node[research text,anchor=north west,text width=47mm] at (104,66.0) {May I provide this information?};
+\node[research heading,anchor=north west,text width=27mm] at (76,58.6) {Evidence};
+\node[research text,anchor=north west,text width=47mm] at (104,58.6) {What supports this output?};
+\fill[slprimary!4] (75,44.800000000000004) rectangle (151,52.2);
+\node[research heading,anchor=north west,text width=27mm] at (76,51.2) {Verification};
+\node[research text,anchor=north west,text width=47mm] at (104,51.2) {How can I independently check it?};
+\node[research heading,anchor=north west,text width=27mm] at (76,43.8) {Human oversight};
+\node[research text,anchor=north west,text width=47mm] at (104,43.8) {Who approves, rejects or stops AI?};
+\fill[slprimary!4] (75,30.0) rectangle (151,37.4);
+\node[research heading,anchor=north west,text width=27mm] at (76,36.4) {Accountability};
+\node[research text,anchor=north west,text width=47mm] at (104,36.4) {Who owns the final decision?};
+\researchtakeaway{Responsible AI is a continuous requirement, not a separate technical capability.}
+\researchsources{\href{https://www.who.int/publications/i/item/9789240029200}{WHO (2021)}; \href{https://doi.org/10.6028/NIST.AI.100-1}{NIST AI RMF (2023)}. Rails: teaching synthesis.}
+\end{tikzpicture}
+\note{As we progress from asking AI to developing clinical models, the same five questions remain relevant. What changes is the level of evidence, verification and human oversight required. The original editable staircase is reused here. The five rails are a teaching synthesis informed by WHO and NIST; neither source validates this exact orthopedic framework.}
+\end{frame}
+\endgroup

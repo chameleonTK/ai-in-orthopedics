@@ -1,0 +1,23 @@
+\begin{frame}{\fontsize{16}{18}\selectfont Medical calculators need more than arithmetic}
+\begin{tikzpicture}[research canvas]
+\node[anchor=west,research heading] at (10,68) {Six potential failure points};
+\draw[draw=slprimary!25,line width=.7pt] (13,62)--(13,32);
+\foreach \calcy/\calclabel in {62/{Correct clinical instrument},56/{Required input variables},50/{Units and transformations},44/{Authoritative formula},38/{Missing or invalid values},32/{Score interpretation}}{
+  \fill[slwarn!12,draw=slwarn,line width=.5pt] (10.5,\calcy-1.8)--(15.5,\calcy-1.8)--(13,\calcy+2.3)--cycle;
+  \node[text=slwarn,font=\fontsize{7.5}{9}\selectfont\bfseries] at (13,\calcy-.2) {!};
+  \node[anchor=west,research text,text width=66mm] at (19,\calcy) {\calclabel};
+}
+
+\draw[research card] (91,29) rectangle (150,68);
+\node[research heading,align=center] at (120.5,63) {MedCalc-Bench (2024)};
+\node[text=slprimary,font=\fontsize{32}{34}\selectfont\bfseries,align=center] at (120.5,53.5) {50.9\%};
+\node[research text,align=center] at (120.5,45.5) {Best reported baseline accuracy};
+\node[research text,align=center] at (120.5,40.5) {1,047 instances\enspace\textbullet\enspace55 tasks};
+\node[research small,text width=53mm,align=center] at (120.5,33.8) {GPT-4, one-shot CoT (2024).\\LLM calculation benchmark; not a\\current coding-agent or app error rate.};
+
+\node[anchor=west,research text,text=slwarn,font=\fontsize{9}{10.5}\selectfont\bfseries] at (10,25.8) {Do not let AI invent clinical formulas or thresholds.};
+\researchtakeaway{Use authoritative rules and independently verified expected results.}
+\researchsources{\href{https://arxiv.org/abs/2406.12036}{Khandekar et al., MedCalc-Bench (2024)}; \href{https://doi.org/10.1136/bmj-2023-078378}{Collins et al., TRIPOD+AI (2024)}.}
+\end{tikzpicture}
+\note{Developing a clinical calculator is not simply a programming problem. Six distinct checks are needed: choose the correct clinical instrument and version; identify every required input; apply the correct units and transformations; implement the authoritative formula or lookup rules; define behavior for missing or invalid values; and interpret the resulting score using the appropriate evidence and population. These are potential failure points, not six measured error categories. Do not allow an AI model to invent formulas or clinical thresholds. Obtain authoritative specifications and independently verified expected values before testing the implementation. The original 2024 MedCalc-Bench contains 1,047 instances across 55 medical calculation tasks. Its best reported baseline, GPT-4 with one-shot chain-of-thought prompting, achieved 50.9 percent accuracy. This is a historical result for the specific benchmark setup, not an error rate for present-day models, coding agents, or calculator applications, and not evidence that a proposed application has been tested. The study highlights challenges with rule selection, variable extraction, and calculation. TRIPOD+AI concerns transparent reporting of prediction-model studies; it does not itself certify a calculator or establish a universal clinical validation threshold.}
+\end{frame}

@@ -1,0 +1,4 @@
+note: 69 frames in source but 95 pages; page→frame titles may be offset
+PDF: /Users/imtk/Desktop/AI in Orthopedics/slides/main-ch6.pdf  (95 pages)
+Contact sheets for visual review (6 pages each): /Users/imtk/Desktop/AI in Orthopedics/slides/build/pages/sheet-*.png
+CLEAN: no overflow, missing glyph, undefined citation/reference, text-heavy frame, or structure problem.

@@ -1,0 +1,61 @@
+\begin{frame}{\fontsize{16}{18}\selectfont AI can support multiple types of orthopedic imaging tasks}
+\begin{tikzpicture}[research canvas]
+\foreach \x in {27,62.3,97.6,132.9}{
+  \node[research card,minimum width=33.5mm,minimum height=20mm] at (\x,58) {};
+}
+\foreach \x in {33,80,127}{
+  \node[research card,minimum width=44.5mm,minimum height=19mm] at (\x,36.5) {};
+}
+\node[research heading,font=\fontsize{8}{9}\selectfont\bfseries] at (27,65.5) {Fracture detection};
+\node[research heading,font=\fontsize{8}{9}\selectfont\bfseries] at (62.3,65.5) {Osteoarthritis assessment};
+\node[research heading,font=\fontsize{8}{9}\selectfont\bfseries] at (97.6,65.5) {Anatomical segmentation};
+\node[research heading,font=\fontsize{8}{9}\selectfont\bfseries] at (132.9,65.5) {Anatomical landmarks};
+\node[research heading,font=\fontsize{8}{9}\selectfont\bfseries] at (33,43.5) {Alignment assessment};
+\node[research heading,font=\fontsize{8}{9}\selectfont\bfseries] at (80,43.5) {Implant identification};
+\node[research heading,font=\fontsize{8}{9}\selectfont\bfseries] at (127,43.5) {Preoperative planning};
+
+% Illustrative output schematics, not patient images or measured results.
+\fill[slmuted!12,rounded corners=.5pt] (18,57.5) rectangle (26,62.5);
+\draw[slmuted,line width=1pt] (22,58)--(22,62);
+\draw[researchred,line width=.6pt] (20,59) rectangle (24,61);
+\node[research small,font=\fontsize{6.5}{7.5}\selectfont] at (31,60) {$p$ + box};
+\foreach \n in {0,...,4}{
+  \fill[slprimary!15] ({53.3+\n*3.6},58.5) rectangle ({56.3+\n*3.6},61.5);
+  \node[research small,font=\fontsize{6}{7}\selectfont] at ({54.8+\n*3.6},60) {\n};
+}
+\draw[slprimary,line width=.7pt] (59.9,58.3) rectangle (63.3,61.7);
+\fill[slprimary!35] (96,57.5) .. controls (92,58) and (95,59) .. (95,60) -- (95,62) .. controls (95,63) and (100,63) .. (100,62) -- (100,60) .. controls (100,59) and (103,58) .. (99,57.5) -- cycle;
+\draw[slmuted!65,line width=1pt] (130,58)--(132.9,62)--(136,58);
+\foreach \x/\y in {130/58,132.9/62,136/58}{\fill[researchred] (\x,\y) circle[radius=.65mm];}
+\draw[slprimary,line width=.8pt] (28,36.5)--(33,40.5)--(36.5,36.5);
+\draw[researchred,line width=.5pt] (30.8,38.7) arc[start angle=220,end angle=315,radius=2.8mm];
+\draw[slmuted,dashed] (33,35.7)--(33,41);
+\draw[slprimary,line width=1.2pt] (73.5,40.5)--(77.5,40.5)--(77.5,36.5);
+\draw[research arrow] (80,38.5)--(83,38.5);
+\node[research small,font=\fontsize{7}{8}\selectfont] at (88,38.5) {Model A};
+\draw[slprimary,line width=.7pt] (116,36.5)--(119,40.5)--(121,36.5);
+\fill[researchred] (119,40.5) circle[radius=.6mm];
+\draw[research arrow] (123,38.5)--(126,38.5);
+\draw[slprimary,fill=white] (128,36) rectangle (136,41);
+\draw[slprimary!55,line width=.5pt] (129.5,39.5)--(134.5,39.5) (129.5,38)--(133,38);
+
+\node[research small,align=center,font=\fontsize{7}{8}\selectfont] at (27,55) {Classification / detection};
+\node[research small,align=center,font=\fontsize{7}{8}\selectfont] at (62.3,55) {Ordinal classification};
+\node[research small,align=center,font=\fontsize{7}{8}\selectfont] at (97.6,55) {Segmentation};
+\node[research small,align=center,font=\fontsize{7}{8}\selectfont] at (132.9,55) {Keypoint detection};
+\node[research text,align=center,font=\fontsize{7.5}{8.5}\selectfont] at (27,51) {Fracture probability\& location};
+\node[research text,align=center,font=\fontsize{7.5}{8.5}\selectfont] at (62.3,51) {Kellgren--Lawrence\\grade};
+\node[research text,align=center,font=\fontsize{7.5}{8.5}\selectfont] at (97.6,51) {Bone / anatomical\\masks};
+\node[research text,align=center,font=\fontsize{7.5}{8.5}\selectfont] at (132.9,51) {Landmark\\coordinates};
+\node[research small,font=\fontsize{7}{8}\selectfont] at (33,34) {Measurement};
+\node[research small,font=\fontsize{7}{8}\selectfont] at (80,34) {Classification};
+\node[research small,font=\fontsize{7}{8}\selectfont] at (127,34) {Multiple AI tasks};
+\node[research text,font=\fontsize{7.5}{8.5}\selectfont] at (33,30) {Joint angles \& distances};
+\node[research text,font=\fontsize{7.5}{8.5}\selectfont] at (80,30) {Implant model};
+\node[research text,align=center,font=\fontsize{7.5}{8.5}\selectfont] at (127,30) {Information supporting\\a surgical plan};
+\node[research small,anchor=east,font=\fontsize{6.5}{7.5}\selectfont] at (150,24.5) {All schematics are illustrative};
+\researchtakeaway{Different clinical tasks require different model outputs, labels, and evaluation methods.}
+\researchsources{\href{https://doi.org/10.1148/ryai.2021200183}{Patel et al. (2021)}; \href{https://doi.org/10.1016/j.ocarto.2025.100580}{Vaattovaara et al. (2025)}; \href{https://doi.org/10.3390/diagnostics12112679}{Erne et al. (2022)}.}
+\end{tikzpicture}
+\note{Orthopedic imaging AI is not a single technology. Detecting a fracture, segmenting a bone, identifying an implant, and measuring alignment are fundamentally different computational problems. Read each card as application, computational task, and expected output. Fracture classification or detection can return a fracture probability and location, shown here by a symbolic probability and box. Osteoarthritis assessment uses ordinal classification to return a Kellgren--Lawrence grade; the highlighted grade is only a schematic example. Anatomical segmentation returns a bone or anatomical mask, whereas keypoint detection returns landmark coordinates. Alignment measurement derives joint angles and distances, often from upstream segmentation and landmark stages. Implant classification returns an identity within the trained model catalog; Patel and colleagues' study does not establish coverage of every implant. Preoperative planning combines multiple tasks into information that supports a surgeon's plan. The last card deliberately shows a reviewed information sheet rather than an autonomous operative recommendation. Vaattovaara and colleagues demonstrate why ordered OA grades and a binary OA split are different targets with different evaluation implications. Erne and colleagues demonstrate the pipeline from anatomy and landmarks to measurements, including cases in which a parameter cannot be computed. A good component score does not establish the validity of a complete surgical plan. All seven drawings are illustrative teaching schematics, not patient radiographs, actual model outputs, study results, or evidence that any local application exists. Different clinical tasks require different model outputs, labels, and evaluation methods.}
+\end{frame}

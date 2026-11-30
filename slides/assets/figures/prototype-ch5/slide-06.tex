@@ -1,0 +1,26 @@
+\begin{frame}{\fontsize{16}{18}\selectfont Let AI challenge your idea before coding}
+\begin{tikzpicture}[research canvas]
+\node[anchor=north west,research small] at (10,70) {Illustrative interview: a community skill helps uncover assumptions before implementation.};
+
+\draw[research card] (10,34) rectangle (48,66);
+\node[anchor=north west,research heading] at (13,63.5) {1. Start with an idea};
+\fill[slaccent,rounded corners=2pt] (13,38) rectangle (45,58.5);
+\node[anchor=north west,text=white,font=\ttfamily\fontsize{9}{10.5}\selectfont] at (15,56.5) {/grill-me};
+\node[anchor=north west,text width=28mm,text=white,font=\fontsize{9}{10.5}\selectfont] at (15,50.5) {I want an orthopedic postoperative follow-up app.};
+
+\draw[research arrow] (49,50)--(53,50);
+\draw[research card,fill=white] (54,34) rectangle (107,66);
+\node[anchor=north west,research heading] at (57,63.5) {2. Interview the idea};
+\node[anchor=north west,research text,text width=47mm] at (57,58) {Users? Interval authority?\\Required inputs?\\Weekend rule?\\Calculate or book visits?\\Store patient data?\\Unacceptable errors?};
+
+\draw[research arrow] (108,50)--(112,50);
+\draw[research card] (113,34) rectangle (150,66);
+\node[anchor=north west,research heading] at (116,63.5) {3. Refine the spec};
+\node[anchor=north west,research text,text width=31mm] at (116,58) {Users + inputs\\Interval authority\\Weekend rule\\Booking boundary\\Data constraints\\Acceptance criteria};
+
+\node[anchor=north west,research small,text width=140mm] at (10,31) {Third-party skill: install or configure before use; not a built-in Claude Code command.\\An interview helps clarify requirements; it does not guarantee clinical completeness or correctness.};
+\researchtakeaway{Make unresolved decisions explicit before asking AI to implement them.}
+\researchsources{\href{https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md}{Matt Pocock, grill-me skill}; \href{https://code.claude.com/docs/en/best-practices}{Anthropic, Claude Code best practices}.}
+\end{tikzpicture}
+\note{When we have a software idea, we often have not considered all the necessary design decisions. Instead of immediately asking Claude to build an orthopedic follow-up application, invoke an installed or configured third-party grill-me skill and describe the goal. The current public Matt Pocock grill-me wrapper delegates the interview to a grilling skill; the command is not a standard built-in Claude Code command, and installation and configuration determine its availability. This slide is an illustrative conversation, not a screenshot or a transcript of an actual run. The questions shown are examples of decisions the interview should elicit, not a promise that every run will ask this exact list. Ask who will use the application and whether the intended users are surgeons, clinic staff, or others. Ask who determines and approves the follow-up interval; do not let the software invent a clinical interval. Ask which information users must provide, for example the index date and the user-supplied interval. Ask what happens when the calculated date falls on a weekend and who authorizes that rule. Ask whether the tool only calculates dates or actually books appointments; those have different scope and integration needs. Ask whether patient information should be stored, which fields are necessary, and what data constraints apply. Ask what constitutes an unacceptable error and translate the answer into explicit acceptance criteria. The refined specification should record intended users, functional requirements, constraints, unresolved questions, and acceptance criteria. No specific answers are asserted here, and no scheduler has been built, tested, deployed, or connected to a booking system. The expected benefit is a clearer specification before development, not a guarantee of clinical completeness, correctness, or safety. Human review is still needed to resolve clinical and operational requirements.}
+\end{frame}

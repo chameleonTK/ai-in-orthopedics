@@ -1,0 +1,37 @@
+\begin{frame}{\fontsize{16}{18}\selectfont A validated instrument still needs a verified application}
+\begin{tikzpicture}[research canvas]
+\foreach \fixturex/\fixturelabel in {10/{Published manual},47/{AI-generated app},84/{Calculated result},121/{Independent check}}{
+  \node[research card,minimum width=29mm,minimum height=6mm,research text,align=center,anchor=west] at (\fixturex,65) {\fixturelabel};
+}
+\foreach \fixturex in {40,77,114}{\draw[research arrow] (\fixturex,65)--(\fixturex+5,65);}
+
+\fill[research card] (10,39) rectangle (88,60);
+\fill[slprimary!12,rounded corners=2pt] (10,55) rectangle (88,60);
+\node[anchor=west,research heading] at (13,57.5) {PROMIS Physical Function};
+\node[anchor=north west,research small] at (13,54) {Adult Short Form 4a v2.0 \enspace|\enspace Illustrative interface};
+\node[anchor=west,research text] at (13,48.5) {Example raw score: \textbf{10}};
+\node[anchor=west,text=slprimary,font=\fontsize{17}{19}\selectfont\bfseries] at (55,48.5) {34.4};
+\node[anchor=west,research small] at (73,48.5) {T-score};
+\node[anchor=west,research text] at (13,42) {SE: \textbf{2.3}\qquad 95\% interval: \textbf{29.9--38.9}};
+
+\node[anchor=west,research heading] at (94,58) {Manual fixture (transcribed)};
+\draw[draw=slprimary!25,fill=white,rounded corners=2pt] (94,40) rectangle (150,55.5);
+\fill[slprimary!10] (95,49.5) rectangle (149,54.5);
+\foreach \fixturex/\fixturelabel in {103/Raw,122/T-score,141/SE}{
+  \node[research text,align=center] at (\fixturex,52) {\fixturelabel};
+}
+\fill[sltake!10] (95,41) rectangle (149,49);
+\foreach \fixturex/\fixturelabel in {103/10,122/34.4,141/2.3}{
+  \node[research heading,align=center] at (\fixturex,45) {\fixturelabel};
+}
+\node[anchor=west,research small] at (94,38) {Exact form + version; independent lookup.};
+
+\node[anchor=west,research text] at (10,34.5) {Correct version + scoring rules \enspace\textbullet\enspace Missing-response rules \enspace\textbullet\enspace Licensing \enspace\textbullet\enspace Uncertainty};
+\node[anchor=west,research text] at (10,29.5) {\textbf{Instrument:} measures intended construct?};
+\node[anchor=west,research text] at (82,29.5) {\textbf{Application:} implements rules correctly?};
+\node[anchor=west,research small,text=slwarn] at (10,25) {Published scoring fixture; not a patient observation or a treatment threshold.};
+\researchtakeaway{Verify the implementation independently of the instrument's measurement evidence.}
+\researchsources{\href{https://healthmeasures.net/wp-content/uploads/2026/05/PROMIS-Physical-Function-User-Manual-and-Scoring-Instructions_24Nov2025.pdf}{HealthMeasures, Physical Function manual (2025)}; \href{https://healthmeasures.net/implement/steps-to-license/}{HealthMeasures, Licensing}.}
+\end{tikzpicture}
+\note{An established instrument may already have substantial validation evidence. However, when we implement that instrument in a new application, we must independently verify that the application reproduces the intended scoring rules and does not introduce new errors. This is the published HealthMeasures scoring example for PROMIS Adult Physical Function Short Form 4a version 2.0: raw score 10 corresponds to a T-score of 34.4 and standard error 2.3. The manual reports the corresponding 95 percent interval as 29.9 to 38.9. These numbers are a reference fixture, not an observed patient, a diagnostic cutoff or a treatment recommendation. The app shown is an illustrative interface, not an implemented or tested application. Compare its output with the authoritative table and independently specified expected results. Confirm the exact form and version, response coding and scoring method; apply the official missing-response rules rather than treating missing answers as zero. Check licensing and administration requirements for the intended implementation and display the uncertainty and appropriate score interpretation. Instrument measurement validity asks whether the instrument measures its intended construct. Implementation verification asks whether this particular application applies the specified rules correctly; it does not by itself establish usability, security, clinical validation or fitness for an intended clinical use. The original 2023 and legacy 2024 manual URLs are currently unavailable from the live server. The current official manual dated 24 November 2025, page 12, preserves this exact form, version and numerical example and has been checked against the source report. The native table is a source-faithful transcription, not a screenshot of an accessed application or manual page. No KOOS, JR figures are used here.}
+\end{frame}

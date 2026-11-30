@@ -1,0 +1,9 @@
+# Per-page implementation instructions
+
+Workspace: /Users/imtk/Desktop/AI in Orthopedics
+
+You own ONLY the numbered fragment assigned to you in slides/assets/figures/develop-ch6/slide-NN.tex (complete Beamer frame, not standalone document). Read matching slides/build-ch6/spec-NN.md and source slides/build-ch6/develop-report.txt (extracted from 06-develop/report/main.pdf). The user's supplied design governs content; new additions outside report may use official primary sources with precise links. Preserve exact study populations, metrics and endpoint limitations. Include full presenter script in \note and clickable per-frame sources.
+
+Reuse theme and components from slides/main.tex, slides/assets/figures/research/components.tex, and closest layouts in slides/assets/figures/prototype-ch5/. No custom class. Use existing research canvas, research card/text/small/heading/arrow, researchtakeaway and researchsources. A long title may use \fontsize{16}{18}\selectfont as existing comparison slides do. Canvas coordinates in mm from page southwest; body x10..150 y27..68; takeaway at y17.5..22.5; sources at y11.5. Long two-line titles require body top <=65. Keep typography readable, no clipping, avoid dense tiny text. Existing theme teal/navy and green takeaway. Visual-first diagrams with purposeful spacing. Synthetic interfaces/radiographs/values explicitly labeled illustrative, never real patient or validated system. Use medical imagery from primary paper if provided, otherwise simple schematics acceptable. No imagegen required for scientific diagrams.
+
+You are not alone in the codebase. Do not revert others. Edit only owned fragment, no original/shared file edits. Preserve existing comments. Parent assembles and compiles; don't compile entire deck or write shared build outputs. Deliver concise completion with any content deviations. Act now without questions.

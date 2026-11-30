@@ -1,0 +1,43 @@
+\begin{frame}{\fontsize{16}{18}\selectfont Start with the clinical problem, not the AI model}
+\begin{tikzpicture}[research canvas]
+\foreach \x/\heading/\question in {
+10/Patient/{Who is eligible?},
+33.7/Input/{What is available?},
+57.4/Decision/{What needs support?},
+81.1/Output/{What is produced?},
+104.8/Action/{What changes?},
+128.5/Risk/{What if it is wrong?}}{
+  \node[research card,minimum width=21.5mm,minimum height=12mm] at (\x+10.75,62) {};
+  \node[research heading,font=\fontsize{9}{10.5}\selectfont\bfseries,align=center] at (\x+10.75,65) {\heading};
+  \node[research small,align=center,text width=20mm] at (\x+10.75,59.6) {\question};
+}
+\foreach \x in {31.5,55.2,78.9,102.6,126.3}{\draw[research arrow] (\x,62)--(\x+2.2,62);}
+
+\node[research heading,anchor=west,font=\fontsize{9}{10.5}\selectfont\bfseries] at (10,52) {Example: suspected wrist fracture in emergency care};
+
+\node[research card,minimum width=43mm,minimum height=22mm] at (31.5,38) {};
+\fill[slink,rounded corners=1pt] (12,30) rectangle (29,47);
+\draw[white!70!slink,line width=2.5pt] (18,31)--(18.8,39)--(17.7,41.5) (24,31)--(23.8,40)--(25,42);
+\foreach \x/\y in {17/44,20/43.2,23/44.5,26/44.5}{\fill[white!65!slink] (\x,\y) ellipse[x radius=1.2mm,y radius=.9mm];}
+\draw[white!65!slink,line width=1.6pt] (17,46)--(16.5,47) (21,45.5)--(21,47) (25,46)--(25.7,47);
+\node[research text,anchor=west,text width=21mm] at (31,41) {Wrist\\radiographs};
+\node[research small,anchor=west,text width=21mm] at (31,32.5) {Schematic\\teaching image};
+
+\draw[research arrow] (54,38)--(59,38);
+\node[research card,minimum width=40mm,minimum height=22mm] at (80,38) {};
+\node[research heading,align=center] at (80,45) {AI output};
+\node[research text,align=center,text width=36mm] at (80,38.5) {Suspected fracture\\+ location};
+\node[research small,align=center] at (80,30.5) {A finding to review};
+
+\draw[research arrow] (101,38)--(106,38);
+\node[research card,minimum width=43mm,minimum height=22mm] at (128.5,38) {};
+\node[research heading,align=center] at (128.5,45) {Clinician review};
+\node[research small,align=center,text width=40mm] at (128.5,39.5) {Emergency physician /\\orthopedic surgeon};
+\node[research text,align=center,text width=40mm] at (128.5,32) {Review highlighted finding};
+
+\node[research small,anchor=west,text width=140mm] at (10,24.8) {Decision: is a fracture present?\quad Risk: missed fracture or unnecessary investigation.};
+\researchtakeaway{Define the clinical decision before selecting a model or evaluation metric.}
+\researchsources{\href{https://doi.org/10.1148/ryai.240300}{Tejani et al., CLAIM 2024 Update (2024)}; \href{https://www.imdrf.org/sites/default/files/2025-02/IMDRF_AIML\%20WG_GMLP_N88\%20Final.pdf}{IMDRF, Good Machine Learning Practice (2025)}.}
+\end{tikzpicture}
+\note{Instead of asking which AI model is best, we should ask which clinical decision needs improvement. That decision determines the required data, model output, and evidence. Intended clinical use begins with six questions: who is the eligible patient, what input is available at the decision time, which clinical decision should receive support, what output will the system produce, what will the clinician do differently, and what happens if the system is wrong? In this synthetic example, the patients have suspected wrist fractures in emergency care. The input is wrist radiographs; the decision is whether a fracture is present. The system would flag a suspected fracture and its location for review by an emergency physician or orthopedic surgeon. The action is to review that highlighted finding in the context of the original examination. A missed fracture and unnecessary investigation are different consequential errors that should shape evaluation. Specify the eligible radiographic views and the timing of the output; an isolated image may provide less context than the complete examination. Detection and localization also require distinct labels and evaluation. The drawn wrist is explicitly a schematic teaching image, not a patient radiograph or an evaluated AI result. This workflow is an illustrative intended-use definition, not evidence that such a local system has been built, validated, or deployed. CLAIM 2024 supports transparent specification of population, input, target, and reference methods. IMDRF Good Machine Learning Practice supports intended-use definition, representative data, fit-for-purpose reference standards, and assessment of the human--AI team. Define the clinical decision before choosing the model or metric.}
+\end{frame}
