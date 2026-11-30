@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.8.26)  30 NOV 2026 14:34
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.8.26)  1 DEC 2026 04:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1265,48 +1265,6 @@ LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/m/n' will be
 (Font)              scaled to size 18.6619pt on input line 230.
 LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/m/n' will be
 (Font)              scaled to size 11.99693pt on input line 230.
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 2
-30.
-
-(/usr/local/texlive/2024/texmf-dist/tex/latex/lm/ot1lmr.fd
-File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 2
-30.
-
-(/usr/local/texlive/2024/texmf-dist/tex/latex/lm/omllmm.fd
-File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-230.
-
-(/usr/local/texlive/2024/texmf-dist/tex/latex/lm/omslmsy.fd
-File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-230.
-
-(/usr/local/texlive/2024/texmf-dist/tex/latex/lm/omxlmex.fd
-File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 230.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 230.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 230.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 230
-.
-
-(/usr/local/texlive/2024/texmf-dist/tex/latex/amsfonts/umsa.fd
-File: umsa.fd 2013/01/14 v3.01 AMS symbols A
-)
-LaTeX Font Info:    Trying to load font information for U+msb on input line 230
-.
-
-(/usr/local/texlive/2024/texmf-dist/tex/latex/amsfonts/umsb.fd
-File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
 LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/m/n' will be
 (Font)              scaled to size 10.66394pt on input line 230.
 LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/b/n' will be
@@ -1325,10 +1283,10 @@ LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/m/n' will be
 ]
 LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/m/n' will be
 (Font)              scaled to size 15.99591pt on input line 252.
+ [3
 
-[3
-
-] (./assets/figures/07-responsible-ai-safety-rail.tex
+]
+(./assets/figures/07-responsible-ai-safety-rail.tex
 LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/b/n' will be
 (Font)              scaled to size 11.99693pt on input line 37.
 LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/m/n' will be
@@ -1336,13 +1294,48 @@ LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/m/n' will be
 LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/b/n' will be
 (Font)              scaled to size 14.66292pt on input line 40.
 LaTeX Font Info:    Calculating math sizes for size <11> on input line 40.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 4
+0.
+
+(/usr/local/texlive/2024/texmf-dist/tex/latex/lm/ot1lmr.fd
+File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 4
+0.
+
+(/usr/local/texlive/2024/texmf-dist/tex/latex/lm/omllmm.fd
+File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
+40.
+
+(/usr/local/texlive/2024/texmf-dist/tex/latex/lm/omslmsy.fd
+File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
+40.
+
+(/usr/local/texlive/2024/texmf-dist/tex/latex/lm/omxlmex.fd
+File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <11> on input line 40.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <7.69997> on input line 40.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5.5> on input line 40.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 40.
+
+
+(/usr/local/texlive/2024/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
+LaTeX Font Info:    Trying to load font information for U+msb on input line 40.
+
+
+(/usr/local/texlive/2024/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+))
 LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/m/n' will be
 (Font)              scaled to size 23.99387pt on input line 260.
  [4
@@ -1373,6 +1366,8 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10> on input line 12.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <7> on input line 12.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 12.
 File: assets/logos/chatgpt-slide.png Graphic file (type bmp)
 <assets/logos/chatgpt-slide.png>
 LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/m/n' will be
@@ -1794,6 +1789,8 @@ bmp)
 <assets/figures/research/reviewer-public-interface.png>
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <8> on input line 34.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6> on input line 34.
 ) [38
 
 ]
@@ -1847,7 +1844,10 @@ Underfull \hbox (badness 2818) in paragraph at lines 701--701
 
 [47
 
-] [48
+]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <9> on input line 735.
+ [48
 
 ] [49
 
@@ -1867,68 +1867,118 @@ File: assets/logos/lovable-slide.png Graphic file (type bmp)
 )
 [52
 
+] [53
+
 ]
-LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/b/n' will be
-(Font)              scaled to size 14.59625pt on input line 846.
- [53
+File: assets/logos/claude-slide.png Graphic file (type bmp)
+<assets/logos/claude-slide.png>
+File: assets/logos/colab-slide.png Graphic file (type bmp)
+<assets/logos/colab-slide.png>
+File: assets/logos/aistudio-slide.png Graphic file (type bmp)
+<assets/logos/aistudio-slide.png>
+File: assets/logos/lovable-slide.png Graphic file (type bmp)
+<assets/logos/lovable-slide.png>
+ [54
 
-] [54
+]
+File: assets/logos/claude-slide.png Graphic file (type bmp)
+<assets/logos/claude-slide.png>
+File: assets/logos/colab-slide.png Graphic file (type bmp)
+<assets/logos/colab-slide.png>
+LaTeX Font Info:    Font shape `TU/DejaVuSansMono(0)/m/n' will be
+(Font)              scaled to size 9.35007pt on input line 931.
+ [55
 
-] [55
-
-] [56
+]
+File: assets/logos/aistudio-slide.png Graphic file (type bmp)
+<assets/logos/aistudio-slide.png>
+File: assets/logos/lovable-slide.png Graphic file (type bmp)
+<assets/logos/lovable-slide.png>
+ [56
 
 ] [57
 
 ] [58
 
-] [59
-
-] [60
+]
+LaTeX Font Info:    Font shape `TU/DejaVuSansMono(0)/m/n' will be
+(Font)              scaled to size 7.65005pt on input line 1091.
+ [59
 
 ]
-(./assets/figures/tools-develop-gallery.tex
-File: assets/logos/medgemma-slide.png Graphic file (type bmp)
-<assets/logos/medgemma-slide.png>
-File: assets/logos/thaillm-slide.png Graphic file (type bmp)
-<assets/logos/thaillm-slide.png>
-) [61
+File: assets/figures/prototype-ch5/juno-logo.png Graphic file (type bmp)
+<assets/figures/prototype-ch5/juno-logo.png>
+File: assets/figures/prototype-ch5/juno-symptoms.png Graphic file (type bmp)
+<assets/figures/prototype-ch5/juno-symptoms.png>
+ [60
 
-] [62
+]
+LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/m/n' will be
+(Font)              scaled to size 42.65576pt on input line 1239.
+LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/b/n' will be
+(Font)              scaled to size 42.65576pt on input line 1239.
+ [61
+
+]
+Underfull \hbox (badness 1237) in paragraph at lines 1345--1345
+[][][]\TU/THSarabunNew(0)/b/n/10 Does it work 
+ []
+
+
+Underfull \hbox (badness 4242) in paragraph at lines 1345--1345
+[][][]\TU/THSarabunNew(0)/b/n/9 Usability 
+ []
+
+
+Underfull \hbox (badness 4608) in paragraph at lines 1345--1345
+[][][]\TU/THSarabunNew(0)/b/n/9 Security 
+ []
+
+[62
 
 ] [63
 
 ] [64
 
-]
-(./assets/figures/06-develop-partition.tex) [65
+] [65
 
 ] [66
 
-] [67
-
-] [68
+] (./assets/figures/tools-develop-gallery.tex
+File: assets/logos/medgemma-slide.png Graphic file (type bmp)
+<assets/logos/medgemma-slide.png>
+File: assets/logos/thaillm-slide.png Graphic file (type bmp)
+<assets/logos/thaillm-slide.png>
+) [67
 
 ]
-LaTeX Font Info:    Calculating math sizes for size <9.5> on input line 1043.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9.5> on input line 1043.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6.64996> on input line 1043.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <4.75> on input line 1043.
+[68
+
+]
+File: assets/figures/develop-ch6/normal-wrist-ap-aliem.jpg Graphic file (type b
+mp)
+<assets/figures/develop-ch6/normal-wrist-ap-aliem.jpg>
  [69
 
 ] [70
 
 ]
-[71
+File: assets/figures/develop-ch6/wrist-figure1.jpg Graphic file (type bmp)
+<assets/figures/develop-ch6/wrist-figure1.jpg>
+File: assets/figures/develop-ch6/wrist-figure1.jpg Graphic file (type bmp)
+<assets/figures/develop-ch6/wrist-figure1.jpg>
+File: assets/figures/develop-ch6/wrist-figure1.jpg Graphic file (type bmp)
+<assets/figures/develop-ch6/wrist-figure1.jpg>
+ [71
 
 ] [72
 
 ] [73
 
-] [74
+]
+File: assets/figures/develop-ch6/wrist-figure1.jpg Graphic file (type bmp)
+<assets/figures/develop-ch6/wrist-figure1.jpg>
+ [74
 
 ] [75
 
@@ -1938,11 +1988,91 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 ] [78
 
-] [79
+]
+File: assets/figures/foundation-model-examples/medsam2-femur.png Graphic file (
+type bmp)
+<assets/figures/foundation-model-examples/medsam2-femur.png>
+File: assets/figures/foundation-model-examples/medical-sam2-ct.png Graphic file
+ (type bmp)
+<assets/figures/foundation-model-examples/medical-sam2-ct.png>
+File: assets/figures/foundation-model-examples/medsam3-input.png Graphic file (
+type bmp)
+<assets/figures/foundation-model-examples/medsam3-input.png>
+File: assets/figures/foundation-model-examples/medsam3-mask.png Graphic file (t
+ype bmp)
+<assets/figures/foundation-model-examples/medsam3-mask.png>
+ [79
 
-] [80
+]
+File: assets/figures/foundation-model-examples/medgemma15-ct-example.png Graphi
+c file (type bmp)
+<assets/figures/foundation-model-examples/medgemma15-ct-example.png>
+File: assets/figures/foundation-model-examples/skelex-oa-input.png Graphic file
+ (type bmp)
+<assets/figures/foundation-model-examples/skelex-oa-input.png>
+File: assets/figures/foundation-model-examples/skelex-oa-map.png Graphic file (
+type bmp)
+<assets/figures/foundation-model-examples/skelex-oa-map.png>
+File: assets/figures/foundation-model-examples/medsiglip-classification.png Gra
+phic file (type bmp)
+<assets/figures/foundation-model-examples/medsiglip-classification.png>
+ [80
 
 ] [81
+
+] [82
+
+]
+[83
+
+] (./assets/figures/siriraj-medical-ai.tex
+LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/m/n' will be
+(Font)              scaled to size 19.99489pt on input line 16.
+LaTeX Font Info:    Font shape `TU/THSarabunNew(0)/b/n' will be
+(Font)              scaled to size 19.99489pt on input line 16.
+ [84
+
+]) [85
+
+] [86
+
+] [87
+
+] [88
+
+]
+[89
+
+] [90
+
+] [91
+
+] [92
+
+] [93
+
+] [94
+
+] [95
+
+]
+File: assets/figures/responsible-ch7/nrct-cover.png Graphic file (type bmp)
+<assets/figures/responsible-ch7/nrct-cover.png>
+File: assets/figures/responsible-ch7/nrct-qr.png Graphic file (type bmp)
+<assets/figures/responsible-ch7/nrct-qr.png>
+ [96
+
+] [97
+
+] [98
+
+] [99
+
+] [100
+
+] [101
+
+] [102
 
 ]
 \tf@nav=\write6
@@ -1954,7 +2084,8 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 \tf@snm=\write8
 \openout8 = `main.snm'.
 
- (./main.aux)
+
+(./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
@@ -1963,12 +2094,12 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 025838D5DD18B7F1F0E1AB8F268AFFD5;920.
  ) 
 Here is how much of TeX's memory you used:
- 36025 strings out of 474773
- 812372 string characters out of 5757724
- 1957839 words of memory out of 5000000
- 57299 multiletter control sequences out of 15000+600000
- 631522 words of font info for 209 fonts, out of 8000000 for 9000
+ 36506 strings out of 474773
+ 826454 string characters out of 5757724
+ 1958839 words of memory out of 5000000
+ 57757 multiletter control sequences out of 15000+600000
+ 619531 words of font info for 199 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 128i,16n,123p,1797b,1180s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 128i,16n,123p,2504b,1066s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (81 pages, 2319064 bytes).
+Output written on main.xdv (102 pages, 3264112 bytes).

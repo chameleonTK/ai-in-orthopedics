@@ -14,3 +14,12 @@
 The SKELEX Figure 1 was inspected in `build-ch6/skelex-figure1-reference.png` but is not reproduced or adapted as an image. The SKELEX slide's original schematic communicates the supplied factual development pathway; paper and official repository are linked.
 
 Other diagrams and interfaces are editable illustrative schematics. They do not depict an implemented clinical system, real patient data, or measured performance unless explicitly tied to a cited study.
+
+## Normal wrist AP image
+
+- File: `normal-wrist-ap-aliem.jpg` (1023 x 1024 pixels).
+- Source: ALiEM; image supplied by the user for the wrist-radiograph input example.
+- Download: https://i2.wp.com/www.aliem.com/wp-content/uploads/2019/12/Normal-wrist-AP.jpg?fit=1023%2C1024&ssl=1
+- Changes: uniformly scaled in LaTeX; no cropping or diagnostic overlay.
+- Interpretation: normal wrist example illustrating the input, not a fracture-positive case or an AI prediction.
+- Accessed: 1 December 2026.

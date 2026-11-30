@@ -1,3 +1,5 @@
+Historical record: the comparison source and generation scripts described below were removed during consolidation. Use `../main.tex` for the current deck; `../main-ch7.pdf` and review records remain available.
+
 # Responsible AI comparison deck
 
 Final source: `../main-ch7.tex`.

@@ -1,5 +1,7 @@
 # Chapter 6 comparison deck
 
+Historical record: the comparison source, slide fragments and finalizer described below were removed during consolidation. Edit and compile `main.tex` for the current deck. `main-ch6.pdf`, baseline PDF snapshots, image assets and validation records are retained. The commands below describe the former comparison workflow.
+
 Entry point: `main-ch6.tex`. Output: `main-ch6.pdf`.
 
 The 22 supplied DEVELOP designs replace original PDF pages 65–75 and occupy pages 65–86 in the comparison deck. The complete deck has 95 pages. Original pages 1–64 precede the replacement; original pages 76–84 follow as pages 87–95. The original DEVELOP divider and tools gallery on pages 63–64 remain, so the supplied new checkpoint is intentionally repeated at page 65.
