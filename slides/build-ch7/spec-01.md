@@ -1,9 +1,0 @@
-- **Page title:** RESPONSIBLE AI
-- **Objective of this page:** Introduce responsible AI as an overarching principle applicable to every level.
-- **Content Outline:**
-  - CHECKPOINT 7 OF 7
-  - RESPONSIBLE AI
-  - Use AI safely, ethically, transparently, and accountably.
-  - Greater capability requires stronger governance.
-- **Visual / Layout Suggestion:** Retain the existing checkpoint divider design. Display a large number 7 alongside RESPONSIBLE AI. Highlight the final stage in the navigation footer.
-- **Short script for presenter:** “Responsible AI is not simply the final or most advanced level. It is a foundation that must accompany every level of AI use, from asking a simple question to developing a clinical AI system.”

@@ -1,5 +1,0 @@
-NOTICE: main-ch6.tex was updated independently during this task; left untouched.
-PASS: original main.tex/PDF, Chapter5 comparison and original archive are byte-identical.
-PASS: source prefix, final takeaway and historical comments preserved.
-PASS: all 20 designs included, with notes and the requested source links.
-PASS: current source 83 -> comparison 96 frames (7 replaced by 20).

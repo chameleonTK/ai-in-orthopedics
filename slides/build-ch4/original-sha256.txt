@@ -1,3 +1,0 @@
-c2e3e0ce58d23f1a2b22a8677b5d09c50e4a61f90ba60a0d728bb5e94ec51f6a  slides/main.tex
-7891e4bcdafce6ddd9dcec4646c92e4bdd16dafcf6b9252c7505f0ba5425ddfd  slides/main.pdf
-85cd7b920e908864260058189c8118c3f744b280caf0568b7be25096e5074397  slides/presentation-overleaf.zip

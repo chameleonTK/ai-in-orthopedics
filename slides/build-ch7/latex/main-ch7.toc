@@ -1,8 +1,0 @@
-\beamer@sectionintoc {1}{00 / Journey}{1}{0}{1}
-\beamer@sectionintoc {2}{01 / ASK}{7}{0}{2}
-\beamer@sectionintoc {3}{02 / INTEGRATE}{13}{0}{3}
-\beamer@sectionintoc {4}{03 / RESEARCH}{19}{0}{4}
-\beamer@sectionintoc {5}{04 / AUTOMATE}{41}{0}{5}
-\beamer@sectionintoc {6}{05 / PROTOTYPE}{53}{0}{6}
-\beamer@sectionintoc {7}{06 / DEVELOP}{62}{0}{7}
-\beamer@sectionintoc {8}{07 / RESPONSIBLE AI}{75}{0}{8}

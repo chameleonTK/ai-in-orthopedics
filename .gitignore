@@ -1,0 +1,22 @@
+# LaTeX compiler outputs
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.nav
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+/0[1-7]-*/report/main.log
+/0[1-7]-*/report/main.out
+/slide-guideline-latex/main.log
+/slide-guideline-latex/main.out
+
+# Local build directories
+/slide-guideline-latex/build/
+/slides/build-ch[4-7]/
